@@ -15,6 +15,11 @@ export const business = {
   phoneRaw: "5555555555",          // digits only — used in tel: links
   email: "hello@yourbusiness.com",
 
+  // ── Hours (optional) ──
+  // Schema.org format, one entry per range, for example ["Mo-Fr 08:00-17:00", "Sa 09:00-13:00"].
+  // Leave [] to leave hours out of the search-engine data.
+  hours: [] as string[],
+
   // ── Location ──
   // Service-area businesses often have no public street address.
   // Fill city/state/zip for local SEO without exposing a home address.
@@ -54,6 +59,9 @@ export const business = {
   reviewCount: 200,           // shown in hero and trust bar ("200+ reviews")
   rating: "4.9",              // shown as "Rated 4.9/5"
   guaranteeText: "100% Satisfaction Guaranteed",
+  // Short claims shown under the main buttons (separated by dots). Only list what is TRUE for you.
+  // Examples: "Free estimate", "No obligation", "Licensed & insured", "Same-day response".
+  ctaProof: ["Free estimate", "No obligation"],
 
   // ── Quick-stats (homepage stat band) ──
   stats: {

@@ -39,6 +39,9 @@ import { business } from "@/config/business";
             Call {business.phone}
           </a>
         </div>
+        {business.ctaProof.length > 0 && (
+          <p class="text-neutral-500 text-sm mt-4">{business.ctaProof.join(" · ")} · Rated {business.rating}/5 by {business.reviewCount}+ customers</p>
+        )}
       </div>
     </div>
   </section>

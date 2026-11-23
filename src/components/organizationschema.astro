@@ -29,7 +29,7 @@ const schema = {
     latitude: business.lat,
     longitude: business.lng,
   },
-  areaServed: `${business.city}, ${business.state} — ${business.serviceRadius}`,
+  areaServed: `${business.city}, ${business.state} (${business.serviceRadius})`,
   aggregateRating: {
     "@type": "AggregateRating",
     ratingValue: String(business.rating),
@@ -37,6 +37,9 @@ const schema = {
     bestRating: "5",
     worstRating: "1",
   },
+  ...(business.hours.length > 0 && {
+    openingHours: business.hours,
+  }),
   ...(sameAs.length > 0 && { sameAs }),
 };
 ---

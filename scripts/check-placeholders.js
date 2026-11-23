@@ -80,7 +80,7 @@ function walkHtml(dir) {
     const full = path.join(dir, entry.name);
     if (entry.isDirectory()) {
       files.push(...walkHtml(full));
-    } else if (entry.name.endsWith(".html")) {
+    } else if ((entry.name.endsWith(".html") || entry.name === "llms.txt")) {
       files.push(full);
     }
   }

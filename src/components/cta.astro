@@ -31,7 +31,7 @@ import { business } from "@/config/business";
       </div>
 
       <p class="text-white/60 text-sm mt-6" data-aos="fade-up" data-aos-delay="300">
-        {business.guaranteeText} · Licensed & Insured · Serving {business.city} and {business.serviceRadius}
+        {[business.guaranteeText, ...business.ctaProof].join(" · ")} · Serving {business.city} and {business.serviceRadius}
       </p>
     </div>
   </div>
