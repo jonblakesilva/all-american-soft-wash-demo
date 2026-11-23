@@ -11,6 +11,8 @@ This guide sets up four extras that come with the template:
 
 The forms are not built into the site. You build each one in whatever form tool or CRM you already use (your CRM, HubSpot, Jotform, Typeform, Tally, Google Forms and so on), copy its embed code, and paste it into the site. That way the leads go wherever you already manage them.
 
+**Need a CRM?** HighLevel handles contacts, forms, surveys, texting, missed-call text back, review requests, booking calendars and the social planner in one place, and its forms paste straight into this template. [Start HighLevel with an extended free trial](https://heyjonathanblake.com/go/highlevel). *(Affiliate link: the template's creator may earn a commission, at no extra cost to you.)*
+
 ## Part 1: Fill in your links
 
 1. Open `src/config/business.ts`.
