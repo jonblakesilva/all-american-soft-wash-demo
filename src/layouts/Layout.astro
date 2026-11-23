@@ -14,11 +14,15 @@ import "../styles/global.css";
 export interface Props {
   title: string;
   description?: string;
+  /** Adds a noindex tag so search engines skip the page (survey, link-in-bio). */
+  noindex?: boolean;
+  /** Hides the site header, footer, call bar and exit popup (link-in-bio page). */
+  minimal?: boolean;
 }
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site).toString();
 const resolvedImageWithDomain = new URL("/opengraph.jpg", Astro.site).toString();
-const { title, description } = Astro.props;
+const { title, description, noindex = false, minimal = false } = Astro.props;
 
 const makeTitle = title
   ? `${title} | ${business.name}`
@@ -39,6 +43,8 @@ const makeDescription =
       title={makeTitle}
       description={makeDescription}
       canonical={canonicalURL}
+      noindex={noindex}
+      nofollow={noindex}
       openGraph={{
         basic: {
           url: canonicalURL,
@@ -79,13 +85,13 @@ const makeDescription =
     )}
   </head>
   <body>
-    <Navbar />
+    {!minimal && <Navbar />}
     <main>
       <slot />
     </main>
-    <Footer />
-    <MobileCallBar />
-    <ExitPopup />
+    {!minimal && <Footer />}
+    {!minimal && <MobileCallBar />}
+    {!minimal && <ExitPopup />}
 
     <script is:inline>
       (function () {

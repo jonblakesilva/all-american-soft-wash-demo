@@ -22,16 +22,27 @@ A modern, production-ready Astro website template built for local service busine
 
 ---
 
-## Quick Start
+## Quick Start (start here)
 
-Requires **Node.js 24** (22.23+ also works).
+Follow these steps in order. Each one is short.
 
-```bash
-npm install
-npm run dev
-```
-
-Click **Use this template** at the top of this page to get your own copy (it can be private), or download the ZIP.
+1. **Get the code.** Click **Use this template** at the top of this page to make your own copy (it can be private). Then download it to your computer (`git clone <your copy's address>`), or download the ZIP and unzip it.
+2. **Install the tools.** Install [Node.js 24](https://nodejs.org) (22.23 or newer also works). In a terminal, open the project folder and run `npm install`.
+3. **Edit the ONE file.** Open `src/config/business.ts` and replace the placeholder values:
+   - `name`, `tagline`, `niche`: your business name, one-line pitch and trade (for example "Roofing").
+   - `phone` and `phoneRaw`: your number, nicely formatted and digits only.
+   - `city`, `state`, `zip`, `serviceRadius`: where you work.
+   - `primaryServices`: the list of your main services (shown in the footer and contact form).
+   - `bookingUrl`: the link to your online booking calendar for free estimates.
+   - `reviewUrl`: your direct Google review link.
+   - `storeUrl`: your online store, or leave `""` to hide that button.
+   - `socials`: full web addresses of your Facebook, Instagram, TikTok, YouTube, Google and Nextdoor pages. Leave any blank to hide it.
+   - Colors: edit the `--color-primary-*` (navy) and `--color-accent-*` (orange) values in `src/styles/global.css`.
+   - Full list of every setting: [SETUP-CHECKLIST.md](SETUP-CHECKLIST.md).
+4. **Preview it.** Run `npm run dev` and open the address it prints (usually http://localhost:4321). Click around and check every page.
+5. **Check for leftovers.** Run `npm run build`, then `npm run check-placeholders`. It lists any placeholder text you forgot to replace (like "Your Business Name" or a sample phone number). Fix them and run both again until it says no placeholders were found.
+6. **Put it online.** Cloudflare Pages, Netlify and Vercel all work, and Cloudflare Pages is free. Settings: build command `npm run build`, output folder `dist`. Step-by-step Cloudflare instructions are in the [Deploy](#deploy) section below. Set `site:` in `astro.config.mjs` to your real domain first.
+7. **Connect your forms.** The survey, quiz and link-in-bio pages use forms you build in your own form tool or CRM, then paste in as embed code. Follow [SETUP-FORMS-AND-MARKETING.md](SETUP-FORMS-AND-MARKETING.md) to set up the **/survey**, **/quiz** and **/links** pages and the **social media content kit**.
 
 ---
 

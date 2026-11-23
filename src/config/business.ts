@@ -32,12 +32,22 @@ export const business = {
   // Set GOOGLE_PLACES_API_KEY and PUBLIC_GOOGLE_MAPS_KEY in Cloudflare env vars.
   placeId: "",      // e.g. "ChIJN1t_tDeuEmsRUsoyG83frY4"
 
+  // ── Links used by /quiz, /survey and /links ──
+  // bookingUrl: your online booking calendar (free estimate). Used by the quiz result screen and /links.
+  // reviewUrl:  your direct Google review link (Google Business Profile > "Ask for reviews" > copy link).
+  // storeUrl:   optional. Leave "" and the "Visit our store" button on /links is hidden.
+  bookingUrl: "https://yourbusiness.com/book",
+  reviewUrl: "https://g.page/r/REPLACE_WITH_REVIEW_ID/review",
+  storeUrl: "",
+
   // ── Social ──
   socials: {
     facebook:  "",   // full URL: https://facebook.com/yourbusiness
     instagram: "",   // full URL: https://instagram.com/yourbusiness
     google:    "",   // Google Business Profile URL (for review link CTA)
     nextdoor:  "",   // Nextdoor business page URL
+    tiktok:    "",   // full URL: https://tiktok.com/@yourbusiness
+    youtube:   "",   // full URL: https://youtube.com/@yourbusiness
   },
 
   // ── Trust / SEO signals ──

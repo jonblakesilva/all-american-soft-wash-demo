@@ -7,7 +7,8 @@ import icon from "astro-icon";
 // https://astro.build/config
 export default defineConfig({
   site: "https://yourdomain.com", // CUSTOMIZE: replace with your actual domain
-  integrations: [mdx(), sitemap(), icon()],
+  // /survey and /links are noindex, so keep them out of the sitemap too.
+  integrations: [mdx(), sitemap({ filter: (page) => !/\/(survey|links)\/?$/.test(page) }), icon()],
   vite: {
     plugins: [tailwindcss()],
   },
