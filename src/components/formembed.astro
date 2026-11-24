@@ -1,10 +1,13 @@
 ---
 // Renders form embed code pasted into src/config/forms.ts.
+// - Option A (formProvider "web3forms" plus an access key): a native form from web3form.astro.
+// - Option B (formProvider "embed"): the code pasted into the slot, as below.
 // - Empty slot, dev server: a clearly styled setup box.
 // - Empty slot, live site: a simple "Call us" box (no setup text ever shows to visitors).
 // - Filled slot: the pasted HTML. Any <script> tags in it are re-created in the browser so they run.
 import { business } from "@/config/business";
-import { forms } from "@/config/forms";
+import { forms, formProvider, web3formsReady } from "@/config/forms";
+import Web3Form from "@/components/web3form.astro";
 
 interface Props {
   slot: keyof typeof forms;
@@ -13,22 +16,28 @@ interface Props {
 }
 
 const { slot, fallbackText = "The best way to reach us is by phone." } = Astro.props;
-const code = (forms[slot] ?? "").trim();
+const variants = { contactEmbed: "contact", surveyEmbed: "survey", quizEmbed: "quiz", linksContactEmbed: "links" } as const;
+const useWeb3 = formProvider === "web3forms" && web3formsReady;
+const code = formProvider === "embed" ? (forms[slot] ?? "").trim() : "";
 const isDev = import.meta.env.DEV;
 ---
 
-{code ? (
+{useWeb3 ? (
+  <Web3Form variant={variants[slot]} />
+) : code ? (
   <div data-form-embed class="w-full" set:html={code} />
 ) : isDev ? (
-  <div class="border-2 border-dashed border-accent-400 bg-accent-50 rounded-xl p-6 text-center">
+  <div data-form-placeholder class="border-2 border-dashed border-accent-400 bg-accent-50 rounded-xl p-6 text-center">
     <p class="font-semibold text-accent-800 mb-1">Form not set up yet</p>
     <p class="text-sm text-accent-800">
-      Paste your form embed code in <code class="font-mono bg-white/70 px-1 rounded">src/config/forms.ts</code> ({slot}).
+      {formProvider === "web3forms"
+        ? <>Paste your Web3Forms access key in <code class="font-mono bg-white/70 px-1 rounded">src/config/forms.ts</code> (web3formsAccessKey).</>
+        : <>Paste your form embed code in <code class="font-mono bg-white/70 px-1 rounded">src/config/forms.ts</code> ({slot}).</>}
       This box is only visible while developing. On the live site visitors see a Call us button instead.
     </p>
   </div>
 ) : (
-  <div class="bg-neutral-50 border border-neutral-200 rounded-xl p-6 text-center">
+  <div data-form-placeholder class="bg-neutral-50 border border-neutral-200 rounded-xl p-6 text-center">
     <p class="text-neutral-600 mb-4">{fallbackText}</p>
     <a
       href={`tel:${business.phoneRaw}`}

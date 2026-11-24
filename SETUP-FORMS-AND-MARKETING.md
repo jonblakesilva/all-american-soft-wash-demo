@@ -9,9 +9,59 @@ This guide sets up four extras that come with the template:
 | Link in bio | `/links` | A simple mobile page of buttons for your Instagram, Facebook, TikTok and Google profiles |
 | Social content kit | `marketing/social-content/` | 30 everyday posts plus holidays, as a file you upload to your social planner |
 
-The forms are not built into the site. You build each one in whatever form tool or CRM you already use (your CRM, HubSpot, Jotform, Typeform, Tally, Google Forms and so on), copy its embed code, and paste it into the site. That way the leads go wherever you already manage them.
+## Choose how your forms work
 
-**Need a CRM?** HighLevel handles contacts, forms, surveys, texting, missed-call text back, review requests, booking calendars and the social planner in one place, and its forms paste straight into this template. [Start HighLevel with an extended free trial](https://heyjonathanblake.com/go/highlevel). *(Affiliate link: the template's creator may earn a commission, at no extra cost to you.)*
+Every form on the site (the quote forms on the home and contact pages, plus survey, quiz and link in bio) uses ONE of two options. You pick in `src/config/forms.ts` with the `formProvider` setting.
+
+| | Option A: Web3Forms | Option B: CRM plus snapshot |
+| --- | --- | --- |
+| Setting | `formProvider = "web3forms"` | `formProvider = "embed"` |
+| Cost | Free plan | Free trial, then a monthly CRM plan |
+| Setup time | About 5 minutes | A few hours the first time |
+| What happens to a lead | An email lands in your inbox | The lead is saved in your CRM, and follow-up starts on its own |
+| Texting and automation | None. You follow up by hand | Missed-call text back, instant text replies, appointment reminders, review requests and more |
+| Who it is for | You just want leads in your email and nothing else to manage | You want leads followed up fast, automatically, with everything in one place |
+
+You can start with A and move to B later. Nothing else on the site changes.
+
+Until the option you picked is set up, visitors see a friendly "Call us" box in place of each form. While developing (`npm run dev`) you see a dashed "Form not set up yet" box that says what is missing.
+
+### Option A: Web3Forms (free, no CRM)
+
+1. Go to [web3forms.com](https://web3forms.com) and enter your email. They email you an **access key**.
+2. Open `src/config/forms.ts`. Set `formProvider = "web3forms"` and paste the key between the quotes of `web3formsAccessKey`.
+3. Run `npm run dev` and send a test from `/contact`, `/survey`, `/quiz` and `/links`. Confirm each test arrives in your email. Each email subject names the form it came from.
+
+Good to know:
+
+- **The access key is public on purpose.** Web3Forms designed it to sit in the page code. It can only send email to you, nothing else. You do not need to hide it.
+- Spam is blocked by a hidden "botcheck" field that people never see, plus Web3Forms' own filters. Their free plan has monthly limits, so check their current plan page.
+- Each form has an optional, unticked text-message consent box with plain wording and no "Reply STOP" line. Web3Forms does not send texts for you. The box only records that the person agreed, in your email.
+- It works on any static host (Cloudflare Pages, Netlify, Vercel). No server needed.
+- With Option A, the `*Embed` slots below are ignored.
+
+### Option B: CRM plus done-for-you snapshot ("everything together")
+
+HighLevel is the CRM this template recommends. [Sign up through this link](https://affiliates.gohighlevel.com/?fp_ref=jonathan-blake-llc64&share=kJiKrOhBkfUYhybyo9JL). Signing up through it gives you the extended free trial and loads a ready-made local service **snapshot**, which is a copy of a finished setup. It comes with:
+
+- **Missed-call text back:** if you cannot pick up, the caller gets a text right away.
+- **Speed to lead:** a new inquiry gets a text and email within seconds.
+- **Appointment reminders:** fewer no-shows.
+- **Review requests:** happy customers are asked for a Google review.
+- **Referrals, estimates and more.**
+
+*(Affiliate link: the template's creator may earn a commission, at no extra cost to you.)*
+
+Steps:
+
+1. Sign up through the link above. The snapshot loads into your account.
+2. Fill in the snapshot's **custom values**: business name, phone number, booking link and review link.
+3. Build or copy the forms (survey, quiz, link in bio contact, and a contact or quote form) using the field names in Part 2 below.
+4. For each form, copy its **embed code** ("Embed", "Share" or "Website code").
+5. Paste each code between the backticks of its slot in `src/config/forms.ts`: `contactEmbed`, `surveyEmbed`, `quizEmbed`, `linksContactEmbed`. Keep `formProvider = "embed"`.
+6. Before you send any texts, connect a phone number and register for **A2P** (the carrier approval US businesses need to text customers). Texting will not work well until that is approved.
+
+Any other form tool (Jotform, Typeform, Tally, Google Forms) also works with Option B. Just paste its embed code.
 
 ## Part 1: Fill in your links
 
@@ -20,13 +70,13 @@ The forms are not built into the site. You build each one in whatever form tool 
 3. Fill in `socials` with the full address of each profile you have. Blank ones are hidden.
 4. Run `npm run build` then `npm run check-placeholders`. It warns you if a sample link is still in place.
 
-## Part 2: Connect each form
+## Part 2: Connect each form (Option B)
 
-For each form, do these four steps:
+For each form, do these four steps. (With Option A, skip this part. The forms are already built in.)
 
 1. In your form tool, build a form with the questions listed below.
 2. Copy its embed code (look for "Embed", "Share" or "Website code"). An iframe or a script snippet both work.
-3. Paste it between the backticks of the matching slot in `src/config/forms.ts`.
+3. Paste it between the backticks of the matching slot in `src/config/forms.ts` (the quote form on `/contact` is `contactEmbed`).
 4. Run `npm run dev` and check the page.
 
 Until a slot is filled, you will see a dashed setup box while developing. On the live site, visitors see a simple "Call us" button instead, never setup text.
@@ -95,7 +145,7 @@ If a choice value in your form matches a dropdown option in your CRM exactly, th
 
 1. Run `npm run dev` and open `/survey`, `/quiz` and `/links`.
 2. Submit each form once with test details (use your own phone and email).
-3. Confirm the test lead shows up in your form tool or CRM, with every answer in the right field.
+3. Confirm the test lead shows up in your email (Option A) or your form tool or CRM (Option B), with every answer in the right field.
 4. Confirm the thank-you message works and that the "Leave us a Google review" button on `/survey` opens your real review page.
 5. Delete your test leads.
 

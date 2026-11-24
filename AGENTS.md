@@ -7,7 +7,10 @@ The owner may not be technical. Explain what you changed in plain English.
 ## The files you edit
 
 - `src/config/business.ts`: the ONE file for business details (name, phone, city, services list, hours, booking and review links, socials, trust claims). Pages, schema and `llms.txt` all read from it.
-- `src/config/forms.ts`: embed code for the survey, quiz and link-in-bio contact forms.
+- `src/config/forms.ts`: how every form works. Two options, pick ONE with `formProvider`:
+  - **Option A, `"web3forms"`:** free, no CRM, submissions are emailed to the owner. Needs `web3formsAccessKey` (free key from web3forms.com). The key is public by design, it is fine in client code. Contact, quote (home hero), survey, quiz and link-in-bio render as native forms (`src/components/web3form.astro`, posting to `https://api.web3forms.com/submit` with a `botcheck` honeypot and an unticked `sms_consent` checkbox).
+  - **Option B, `"embed"` (default):** CRM plus done-for-you snapshot. Owner signs up for HighLevel via `crmSnapshotLink` (affiliate link, keep the disclosure), then pastes embed codes into `contactEmbed`, `surveyEmbed`, `quizEmbed`, `linksContactEmbed`. The home hero quote form uses the `PUBLIC_GHL_WEBHOOK_URL` webhook in this mode.
+  - Unconfigured forms show a "Call us" box live and a "Form not set up yet" box in dev (`data-form-placeholder`), never a broken form. SMS consent text must never include "Reply STOP". Details and comparison table: `SETUP-FORMS-AND-MARKETING.md`.
 - `src/content/services/*.md`, `src/content/locations/*.md`, `src/content/blog/*.md`: service pages, service-area pages and blog posts.
 - `src/styles/global.css`: colors (`--color-primary-*`, `--color-accent-*`) and fonts.
 - Full list of settings: `SETUP-CHECKLIST.md`. Forms and marketing: `SETUP-FORMS-AND-MARKETING.md`.
