@@ -14,6 +14,8 @@ The owner may not be technical. Explain what you changed in plain English.
 - `src/content/services/*.md`, `src/content/locations/*.md`, `src/content/blog/*.md`: service pages, service-area pages and blog posts.
 - `src/styles/global.css`: colors (`--color-primary-*`, `--color-accent-*`) and fonts.
 - Full list of settings: `SETUP-CHECKLIST.md`. Forms and marketing: `SETUP-FORMS-AND-MARKETING.md`.
+- Marketing guides (plain English, templates use `{{business}}`, `{{city}}`, `{{trade}}` placeholders): `marketing/GROWTH-PLAYBOOK.md` (Facebook groups, Nextdoor, Google Business Profile, review and phone scripts), `marketing/RANK-AND-RENT.md` (selling or renting leads to contractors, switching phone and form routing to a renter), `marketing/LAUNCH-CHECKLIST.md`. No guaranteed rankings or income claims in these docs.
+- Call tracking: if `phone` is a tracking number, put the real main line in `schemaPhone` (used for search-engine data).
 
 ## Commands
 

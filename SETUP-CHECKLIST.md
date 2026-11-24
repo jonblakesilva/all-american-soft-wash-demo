@@ -35,6 +35,10 @@ This is the single source of truth. Every page, schema, and meta tag derives fro
 
 - [ ] `licenseNumber` — Contractor license or cert number; set to `""` to hide it everywhere (About page, service-area sidebar, Terms of Service)
 - [ ] `placeId` — Google Maps Place ID; enables live Google Reviews and precise map pin; requires Places API (New) in Google Cloud Console
+- [ ] `schemaPhone`: If `phone` is a call-tracking number, the real main line (schema `telephone`); `""` uses `phone`
+- [ ] `googleMapsUrl`: Google Maps listing link (schema `hasMap`); `""` to skip
+- [ ] `priceRange`: Search-engine price hint, `"$"` to `"$$$$"` (default `"$$"`)
+- [ ] `reviewUrl`: Direct Google review link; also used for the testimonials review link
 - [ ] `socials.facebook` / `instagram` / `google` / `nextdoor` — Full profile URLs; the schema `sameAs` array is auto-populated from non-empty values only; safe to leave any blank
 
 ---

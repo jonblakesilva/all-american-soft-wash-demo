@@ -13,6 +13,10 @@ export const business = {
   // ── Contact ──
   phone: "(555) 555-5555",
   phoneRaw: "5555555555",          // digits only — used in tel: links
+  // Optional. If `phone` above is a call-tracking number (for example a rented-site or ad number),
+  // put the business's REAL main line here. Search engines (the LocalBusiness data) will use it, so it
+  // matches the Google Business Profile. Leave "" to use `phone`. Format it the same way as `phone`.
+  schemaPhone: "",
   email: "hello@yourbusiness.com",
 
   // ── Hours (optional) ──
@@ -36,6 +40,9 @@ export const business = {
   // Enable "Places API (New)" and "Maps Embed API" in Google Cloud Console.
   // Set GOOGLE_PLACES_API_KEY and PUBLIC_GOOGLE_MAPS_KEY in Cloudflare env vars.
   placeId: "",      // e.g. "ChIJN1t_tDeuEmsRUsoyG83frY4"
+  // Optional: your Google Maps listing link (Google Maps > your business > Share > copy link).
+  // Added to the search-engine data so Google can connect this site to your listing. "" to skip.
+  googleMapsUrl: "",
 
   // ── Links used by /quiz, /survey and /links ──
   // bookingUrl: your online booking calendar (free estimate). Used by the quiz result screen and /links.
@@ -58,6 +65,7 @@ export const business = {
   // ── Trust / SEO signals ──
   reviewCount: 200,           // shown in hero and trust bar ("200+ reviews")
   rating: "4.9",              // shown as "Rated 4.9/5"
+  priceRange: "$$",           // search-engine price hint: "$" cheap, "$$" typical, "$$$" premium, "$$$$" high end
   guaranteeText: "100% Satisfaction Guaranteed",
   // Short claims shown under the main buttons (separated by dots). Only list what is TRUE for you.
   // Examples: "Free estimate", "No obligation", "Licensed & insured", "Same-day response".

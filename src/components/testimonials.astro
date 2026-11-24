@@ -76,10 +76,13 @@ if (placesKey && business.placeId) {
   }
 }
 
-// Google review link — shown when either placeId or socials.google is set
-const reviewUrl = business.placeId
-  ? `https://search.google.com/local/reviews?placeid=${business.placeId}`
-  : business.socials.google;
+// Google review link. Prefers your real reviewUrl (business.ts), then placeId, then socials.google.
+const hasRealReviewUrl = business.reviewUrl !== "" && !business.reviewUrl.includes("REPLACE_WITH");
+const reviewUrl = hasRealReviewUrl
+  ? business.reviewUrl
+  : business.placeId
+    ? `https://search.google.com/local/reviews?placeid=${business.placeId}`
+    : business.socials.google;
 
 const schema = {
   "@context": "https://schema.org",
