@@ -9,7 +9,8 @@
     "preview": "astro preview",
     "astro": "astro",
     "check-placeholders": "node scripts/check-placeholders.js",
-    "images": "node scripts/optimize-images.js"
+    "images": "node scripts/optimize-images.js",
+    "niche": "node scripts/use-niche.js"
   },
   "dependencies": {
     "@astrojs/mdx": "^8.1.1",

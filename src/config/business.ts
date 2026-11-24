@@ -89,4 +89,8 @@ export const business = {
     "Service Five",
     "Emergency Service",
   ],
+  // ── Home page FAQs (optional) ──
+  // Shown in the FAQ section of the home page. Leave [] to use the built-in default questions.
+  // Edit these so every answer is true for your business. Never promise a result you cannot back up.
+  faqs: [] as { question: string; answer: string }[],
 };

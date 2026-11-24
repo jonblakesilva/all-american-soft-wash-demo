@@ -29,7 +29,7 @@ Follow these steps in order. Each one is short.
 
 1. **Get the code.** Click **Use this template** at the top of this page to make your own copy (it can be private). Then download it to your computer (`git clone <your copy's address>`), or download the ZIP and unzip it.
 2. **Install the tools.** Install [Node.js 24](https://nodejs.org) (22.23 or newer also works). In a terminal, open the project folder and run `npm install`.
-3. **Edit the ONE file.** Open `src/config/business.ts` and replace the placeholder values:
+3. **Edit the ONE file.** Open `src/config/business.ts` and replace the placeholder values (want a head start for roofing, HVAC, plumbing, landscaping or concrete? Run `npm run niche -- hvac` first, see [docs/NICHE-PACKS.md](docs/NICHE-PACKS.md)):
    - `name`, `tagline`, `niche`: your business name, one-line pitch and trade (for example "Roofing").
    - `phone` and `phoneRaw`: your number, nicely formatted and digits only.
    - `city`, `state`, `zip`, `serviceRadius`: where you work.

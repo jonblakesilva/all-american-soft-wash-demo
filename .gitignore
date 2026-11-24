@@ -24,3 +24,6 @@ pnpm-debug.log*
 
 # TypeScript
 *.tsbuildinfo
+
+# niche pack backups
+niche-backup/

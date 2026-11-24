@@ -16,7 +16,7 @@ const serviceAreaMapSrc = mapsKey
   ? `https://www.google.com/maps/embed/v1/view?key=${mapsKey}&center=${business.lat},${business.lng}&zoom=10`
   : null;
 
-const homeFaqs = [
+const defaultHomeFaqs = [
   {
     question: "Do you offer free estimates?",
     answer: `Yes — all estimates are completely free and come with no obligation. Call us at ${business.phone} or fill out the form and we'll respond the same business day.`,
@@ -42,6 +42,7 @@ const homeFaqs = [
     answer: "We accept cash, check, and all major credit cards (Visa, Mastercard, American Express, Discover). Payment is due upon completion of work unless otherwise arranged.",
   },
 ];
+const homeFaqs = business.faqs.length > 0 ? business.faqs : defaultHomeFaqs;
 ---
 
 <Layout title="">
