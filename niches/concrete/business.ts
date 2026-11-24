@@ -48,6 +48,12 @@ export const business = {
   // Added to the search-engine data so Google can connect this site to your listing. "" to skip.
   googleMapsUrl: "",
 
+  // ── Hero photo (optional) ──
+  // A wide photo of your work for the top of the home page, saved in public/images/ (WebP, about 1600px wide).
+  // Leave "" to use the clean color background. heroImageAlt describes the photo: subject, service, city.
+  heroImage: "",
+  heroImageAlt: "",
+
   // ── Links used by /quiz, /survey and /links ──
   // bookingUrl: your online booking calendar (free estimate). Used by the quiz result screen and /links.
   // reviewUrl:  your direct Google review link (Google Business Profile > "Ask for reviews" > copy link).
