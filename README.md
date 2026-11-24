@@ -166,6 +166,10 @@ Output goes to `dist/`. Deploy to Cloudflare Pages, Netlify, or Vercel.
 
 ---
 
+## Launch kit
+
+Need clients for your agency? The [Agency Launch Kit](https://github.com/jonblakesilva/agency-launch-kit) has a 30 day plan, cold email, text and call scripts, offer sheets, a pricing calculator and video scripts (private repo, included with the bundle).
+
 ## Built by The Lead Venture
 
 [theleadventure.com](https://theleadventure.com) — We build lead generation websites for local service businesses.
