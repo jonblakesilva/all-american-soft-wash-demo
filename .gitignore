@@ -31,4 +31,5 @@ niche-backup/
 # client build: original photos and AI image masters (only the WebP copies in public/images are committed)
 client/photos/
 client/images/masters/
-client/speed/
+# Raw Lighthouse reports are large; summary.json, snapshots/ and compare reports are kept for case studies.
+client/speed/*/*-[0-9].json

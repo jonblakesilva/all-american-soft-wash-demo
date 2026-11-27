@@ -12,6 +12,11 @@
  *   npm run speed -- --pages /,/contact/   (only these pages)
  *   npm run speed -- --block leadconnectorhq.com,challenges.cloudflare.com
  *     (skip third-party widgets such as a CRM form or chat box, to score the site on its own)
+ *   npm run speed -- --label before      (name the run; use "before" and "after" for case studies)
+ *
+ * Every run also saves, for each page, a phone screenshot (WebP) plus
+ * the scores and timings in summary.json. Compare two runs with:
+ *   npm run speed:compare -- client/speed/before client/speed/after
  *
  * Needs Google Chrome installed. Serves dist/ itself (with gzip, like the CDN), so
  * scores are close to what the live site gets. Reports go to client/speed/.
@@ -23,7 +28,7 @@ import path from "path";
 import http from "http";
 import net from "net";
 import zlib from "zlib";
-import { execFile } from "child_process";
+import { execFile, execFileSync } from "child_process";
 import { promisify } from "util";
 
 const CATS = ["performance", "accessibility", "best-practices", "seo"];
@@ -36,6 +41,8 @@ const RUNS = +opt("--runs", 3);
 const ALL = args.includes("--all");
 // --pages /,/contact/  -> test only these paths.
 const ONLY = (opt("--pages", "") || "").split(",").filter(Boolean);
+// --label before -> reports go to client/speed/before/ instead of client/speed/<date>/.
+const LABEL_ARG = (opt("--label", "") || "").replace(/[^\w.-]+/g, "-");
 // --block a.com,b.com -> Lighthouse blocks requests to these hosts.
 const BLOCK = (opt("--block", "") || "").split(",").filter(Boolean).map((h) => `--blocked-url-patterns=*${h}*`);
 
@@ -140,8 +147,34 @@ if (!fs.existsSync(path.join(DIST, "index.html"))) {
 
 const port = await freePort();
 const server = await serve(port);
-const outDir = path.resolve("client/speed", new Date().toISOString().slice(0, 10));
-fs.mkdirSync(outDir, { recursive: true });
+const outDir = path.resolve("client/speed", LABEL_ARG || new Date().toISOString().slice(0, 10));
+fs.mkdirSync(path.join(outDir, "snapshots"), { recursive: true });
+
+// The timings a case study quotes, from the median run.
+const METRICS = {
+  "first-contentful-paint": "First paint",
+  "largest-contentful-paint": "Main content shown",
+  "speed-index": "Speed Index",
+  "total-blocking-time": "Blocking time",
+  "cumulative-layout-shift": "Layout shift",
+};
+let sharp = null;
+try { sharp = (await import("sharp")).default; } catch { /* no sharp: snapshots stay JPEG */ }
+// Saves the final phone screenshot. (Lighthouse's filmstrip frames come from the unthrottled load, so
+// on a local server they all look the same; the timings in summary.json show the real difference.)
+async function saveSnapshots(lhr, slug) {
+  const toBuf = (d) => Buffer.from(String(d).split(",")[1] ?? "", "base64");
+  const out = {};
+  const shot = lhr.audits["final-screenshot"]?.details?.data;
+  if (shot) {
+    const file = `snapshots/${slug}.${sharp ? "webp" : "jpg"}`;
+    if (sharp) await sharp(toBuf(shot)).webp({ quality: 80 }).toFile(path.join(outDir, file));
+    else fs.writeFileSync(path.join(outDir, file), toBuf(shot));
+    out.screenshot = file;
+  }
+  return out;
+}
+const gitCommit = (() => { try { return execFileSync("git", ["rev-parse", "--short", "HEAD"], { encoding: "utf8" }).trim(); } catch { return null; } })();
 const failures = [];
 const rows = [];
 try {
@@ -176,7 +209,9 @@ try {
     }
     const med = Object.fromEntries(CATS.map((c) => [c, median(scores.map((s) => s[c]))]));
     const mid = lhrs[scores.findIndex((s) => s.performance === med.performance)];
-    rows.push({ url, median: med, runs: scores, issues: topIssues(mid) });
+    const slug = url === "/" ? "home" : url.replace(/^\/|\/$/g, "").replace(/\//g, "-");
+    const metrics = Object.fromEntries(Object.keys(METRICS).map((k) => [k, { label: METRICS[k], value: mid.audits[k]?.numericValue ?? null, display: mid.audits[k]?.displayValue ?? "" }]));
+    rows.push({ url, median: med, runs: scores, metrics, ...(await saveSnapshots(mid, slug)), issues: topIssues(mid) });
     console.log(`${url.padEnd(42)} ${CATS.map((c) => String(med[c]).padStart(14)).join("")}`);
     if (/NO_LCP/.test(mid.audits["largest-contentful-paint"]?.errorMessage ?? "")) {
       // Lighthouse found nothing to time as the main content, so the Speed score is not real.
@@ -190,7 +225,10 @@ try {
   server.close();
 }
 
-fs.writeFileSync(path.join(outDir, "summary.json"), JSON.stringify({ min: MIN, runs: RUNS, pages: rows }, null, 2));
+fs.writeFileSync(
+  path.join(outDir, "summary.json"),
+  JSON.stringify({ label: LABEL_ARG || null, date: new Date().toISOString(), commit: gitCommit, blocked: BLOCK.length ? (opt("--block", "") || "").split(",") : [], min: MIN, runs: RUNS, pages: rows }, null, 2),
+);
 const weak = rows.filter((r) => CATS.some((c) => r.median[c] < MIN));
 if (weak.length) {
   console.log("\nWhat is holding the low pages back:");
