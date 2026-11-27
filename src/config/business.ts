@@ -71,6 +71,9 @@ export const business = {
   // ── Trust / SEO signals ──
   reviewCount: 200,           // shown in hero and trust bar ("200+ reviews")
   rating: "4.9",              // shown as "Rated 4.9/5"
+  // Put the star rating and reviews into search-engine data (schema)? Leave false until
+  // reviewCount and rating above are your REAL Google numbers. Fake ratings in schema can get a site penalized.
+  showRatingInSchema: false,
   priceRange: "$$",           // search-engine price hint: "$" cheap, "$$" typical, "$$$" premium, "$$$$" high end
   guaranteeText: "100% Satisfaction Guaranteed",
   // Short claims shown under the main buttons (separated by dots). Only list what is TRUE for you.

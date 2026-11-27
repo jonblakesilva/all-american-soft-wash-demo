@@ -24,6 +24,9 @@ The owner may not be technical. Explain what you changed in plain English.
 - `npm run dev`: preview at http://localhost:4321 (use `astro dev --background` when starting it yourself).
 - `npm run build`: build the site into `dist/`.
 - `npm run check-placeholders`: run after a build. Lists any template text still on the pages. Must be clean before launch.
+- `npm run audit`: run after a build. Checks every page for SEO basics (one h1, title and description length, canonical, alt text, image sizes, broken internal links, orphan pages, schema that parses and matches the page). FAIL lines must be fixed. WARN lines should be fixed before launch. `npm run audit -- --strict` fails on warnings too.
+- `npm run open-items`: lists every question still waiting on the owner (`> CONFIRM:` and `[NEEDS INPUT: ...]` in `client/`, `src/config/`, `src/content/`).
+- `npm run gen-images`: AI images through fal.ai (see the `site-images` skill). Saves PNG masters to `client/images/masters/`, then convert with `npm run images`.
 - `npm run images -- <photo-folder>`: converts JPG/PNG photos to WebP into `public/images/`.
 
 ## Conventions
@@ -36,8 +39,21 @@ The owner may not be technical. Explain what you changed in plain English.
 - Mobile first. Check every change at phone width.
 - Every page has one clear call to action plus a phone link. Do not stack several competing buttons.
 - Only show claims the business owner has said are true (licensed, insured, guarantees, review counts).
+- Star ratings only go into schema when `showRatingInSchema: true` in `business.ts`. Turn it on only once `rating` and `reviewCount` are the real Google numbers.
 - Do not mention internal tools or vendors in visitor-facing copy.
 - Keep business details in `business.ts`, not hard-coded in pages.
+
+## Building a client site with Claude
+
+Skills in `.claude/skills/` walk through a new client build in order. Each ends with a checkpoint the owner approves.
+
+1. `business-intake`: learns the business (interview, or reading their old site), writes every fact with its source to `client/intake.md`, then fills `business.ts` and the service pages with confirmed facts only.
+2. `keyword-sitemap`: turns keyword data and live search results into a page plan (`client/site-map.csv`), then creates the service, town and blog pages to match. Rebuilds get a redirect map.
+3. `seo-copy`: rules for writing every page (title and meta formulas, short hero headings, unique FAQs per service, genuinely local town pages). Use it for any visitor-facing copy.
+4. `site-images`: real photos first, then AI images (Nano Banana Pro or FLUX via fal.ai, `npm run gen-images`) in one consistent style, converted to WebP with alt text. AI images never pose as proof of work. Needs `FAL_KEY` in `.env`.
+5. `gbp-sync`: after launch, compares the Google Business Profile with the site and lists every difference (or writes a profile starter sheet).
+
+`client/` holds research and open questions. It is not deployed. `npm run open-items` lists every `> CONFIRM:` and `[NEEDS INPUT: ...]` still waiting on the owner.
 
 ## Design
 

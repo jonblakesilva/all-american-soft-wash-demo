@@ -24,10 +24,10 @@ const formattedDate = entry.data.publishDate.toLocaleDateString("en-US", {
   day: "numeric",
 });
 
-const serviceLinks = business.primaryServices.map((name) => ({
-  label: name,
-  href: `/services/${name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`,
-}));
+// Link to the service pages that actually exist (src/content/services), so the sidebar never 404s.
+const serviceLinks = (await getCollection("services", ({ data }) => !data.draft))
+  .sort((a, b) => a.data.order - b.data.order)
+  .map((s) => ({ label: s.data.title, href: `/services/${s.data.urlSlug}/` }));
 ---
 
 <Layout title={entry.data.title} description={entry.data.snippet}>

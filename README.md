@@ -41,7 +41,7 @@ Follow these steps in order. Each one is short.
    - Colors: edit the `--color-primary-*` (navy) and `--color-accent-*` (orange) values in `src/styles/global.css`.
    - Full list of every setting: [SETUP-CHECKLIST.md](SETUP-CHECKLIST.md).
 4. **Preview it.** Run `npm run dev` and open the address it prints (usually http://localhost:4321). Click around and check every page.
-5. **Check for leftovers.** Run `npm run build`, then `npm run check-placeholders`. It lists any placeholder text you forgot to replace (like "Your Business Name" or a sample phone number). Fix them and run both again until it says no placeholders were found.
+5. **Check for leftovers.** Run `npm run build`, then `npm run check-placeholders`. It lists any placeholder text you forgot to replace (like "Your Business Name" or a sample phone number). Fix them and run both again until it says no placeholders were found. Then run `npm run audit` for an SEO check of every page (missing headings, too-long titles, broken links and so on) and fix anything marked FAIL.
 6. **Put it online.** Cloudflare Pages, Netlify and Vercel all work, and Cloudflare Pages is free. Settings: build command `npm run build`, output folder `dist`. Step-by-step Cloudflare instructions are in the [Deploy](#deploy) section below. Set `site:` in `astro.config.mjs` to your real domain first.
 7. **Pick how your forms work.** Open `src/config/forms.ts` and choose one. Full walkthrough: [SETUP-FORMS-AND-MARKETING.md](SETUP-FORMS-AND-MARKETING.md).
    - **Option A, Web3Forms (free, no CRM):** set `formProvider = "web3forms"`, get a free access key at [web3forms.com](https://web3forms.com), and paste it in `web3formsAccessKey`. Every contact, quote, survey, quiz and link-in-bio submission is emailed to you. The key is meant to be public, so it is safe in the site code.
@@ -59,10 +59,21 @@ You can finish this site with an AI coding assistant such as Claude Code or Code
 1. "Fill in `src/config/business.ts` for my business: [name], [trade], [phone], [city, state, zip], services [list], booking link [url], Google review link [url], Facebook [url], Instagram [url]. Then run the placeholder check and tell me what is left."
 2. "Add a service page for [service] in [city]. Match the other service pages, write plain-English copy for homeowners, and add a free-estimate button and phone link."
 3. "I put photos in [folder]. Convert them to WebP with `npm run images`, give them descriptive file names, and use them in the before/after section with alt text that names the service and city."
-4. "Run `npm run build` and `npm run check-placeholders`, then fix everything it lists. Do not invent facts; ask me when you need a real value."
+4. "Run `npm run build`, `npm run check-placeholders` and `npm run audit`, then fix everything it lists. Do not invent facts; ask me when you need a real value."
 5. "Check every page at phone width and fix anything that looks cramped, then tell me what you changed in plain English."
 
+**Guided build (recommended for a new client).** Three step-by-step skills come with the template. Just say:
+
+- "Run the business-intake skill." It interviews you (or reads your old website), writes every fact with where it came from into `client/intake.md`, and asks you to confirm anything it is not sure about before it touches the site.
+- "Run the keyword-sitemap skill." It looks at what people actually search for in your area and decides which service, town and blog pages are worth building, then builds them.
+- "Run the seo-copy skill on the service pages." It rewrites copy with proper titles, short headings and unique FAQs, using only true facts.
+- "Run the site-images skill." It uses your real photos first, then makes matching AI images (Nano Banana Pro or FLUX) for any empty spots. Needs a fal.ai key in `.env` (see `.env.example`).
+- "Run the gbp-sync skill." After launch, it checks your Google Business Profile matches the website (same name, phone, services and towns).
+
+`npm run open-items` lists any question still waiting on you.
+
 Design skill: Taste Skill by Leonxlnx, MIT, github.com/leonxlnx/taste-skill
+Intake, keyword, image and profile skills and the SEO audit: adapted from 99 Website by Nico Gorrono, MIT, github.com/NicoSKOOL/99-website. Copy rules and image step: adapted from Astro SEO Website Builder by Nico Gorrono, MIT, github.com/NicoSKOOL/astro-seo-website-builder
 
 ---
 

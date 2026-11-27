@@ -9,6 +9,9 @@
     "preview": "astro preview",
     "astro": "astro",
     "check-placeholders": "node scripts/check-placeholders.js",
+    "audit": "node scripts/seo-audit.js",
+    "open-items": "node scripts/open-items.js",
+    "gen-images": "node scripts/generate-images.js",
     "images": "node scripts/optimize-images.js",
     "niche": "node scripts/use-niche.js"
   },

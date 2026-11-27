@@ -27,3 +27,7 @@ pnpm-debug.log*
 
 # niche pack backups
 niche-backup/
+
+# client build: original photos and AI image masters (only the WebP copies in public/images are committed)
+client/photos/
+client/images/masters/
