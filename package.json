@@ -12,6 +12,8 @@
     "audit": "node scripts/seo-audit.js",
     "open-items": "node scripts/open-items.js",
     "gen-images": "node scripts/generate-images.js",
+    "speed": "node scripts/speed-check.js",
+    "check-live": "node scripts/check-live.js",
     "images": "node scripts/optimize-images.js",
     "niche": "node scripts/use-niche.js"
   },

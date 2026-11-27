@@ -67,7 +67,8 @@ You can finish this site with an AI coding assistant such as Claude Code or Code
 - "Run the business-intake skill." It interviews you (or reads your old website), writes every fact with where it came from into `client/intake.md`, and asks you to confirm anything it is not sure about before it touches the site.
 - "Run the keyword-sitemap skill." It looks at what people actually search for in your area and decides which service, town and blog pages are worth building, then builds them.
 - "Run the seo-copy skill on the service pages." It rewrites copy with proper titles, short headings and unique FAQs, using only true facts.
-- "Run the site-images skill." It uses your real photos first, then makes matching AI images (Nano Banana Pro or FLUX) for any empty spots. Needs a fal.ai key in `.env` (see `.env.example`).
+- "Run the site-images skill." It uses your real photos first, then makes matching AI images (Nano Banana Pro or FLUX) for any empty spots. Needs an OpenRouter or fal.ai key in `.env` (see `.env.example`).
+- "Run the deploy skill." It runs every pre-launch check (including a Lighthouse speed test), puts the site live on Cloudflare Pages, connects your domain, checks the live site and gets it into Google Search Console. It asks before every step that changes anything.
 - "Run the gbp-sync skill." After launch, it checks your Google Business Profile matches the website (same name, phone, services and towns).
 
 `npm run open-items` lists any question still waiting on you.

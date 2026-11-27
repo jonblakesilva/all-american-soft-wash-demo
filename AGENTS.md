@@ -24,7 +24,8 @@ The owner may not be technical. Explain what you changed in plain English.
 - `npm run build`: build the site into `dist/`.
 - `npm run check-placeholders`: run after a build. Lists any template text still on the pages. Must be clean before launch.
 - `npm run open-items`: lists every `> CONFIRM:` and `[NEEDS INPUT: ...]` still waiting on the owner.
-- Client builds: follow the skills in `.claude/skills/` in order: `business-intake`, `keyword-sitemap`, `seo-copy` (for all copy), `site-images`, then `gbp-sync` after launch. Research lives in `client/` (not deployed).
+- Client builds: follow the skills in `.claude/skills/` in order: `business-intake`, `keyword-sitemap`, `seo-copy` (for all copy), `site-images`, `deploy`, then `gbp-sync` after launch. Research lives in `client/` (not deployed).
+- `npm run speed`: Lighthouse on the build, fails under 90. `npm run check-live -- https://<domain>`: checks the live site after a deploy.
 - `npm run audit`: run after a build. SEO checks on every page (h1, title/description length, canonical, alt text, broken links, orphans, schema). Fix every FAIL before launch.
 - `npm run images -- <photo-folder>`: converts JPG/PNG photos to WebP into `public/images/`.
 

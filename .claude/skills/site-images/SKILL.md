@@ -1,6 +1,6 @@
 ---
 name: site-images
-description: Use when a client site needs images, after the page plan is approved. Fills every image slot (home hero, service pages, blog heroes, before/after) with real photos first, otherwise generates them with Nano Banana Pro or FLUX through fal.ai using one consistent style, then converts everything to WebP and wires it into business.ts and the page frontmatter with proper alt text.
+description: Use when a client site needs images, after the page plan is approved. Fills every image slot (home hero, service pages, blog heroes, before/after) with real photos first, otherwise generates them with Nano Banana Pro or FLUX through OpenRouter or fal.ai using one consistent style, then converts everything to WebP and wires it into business.ts and the page frontmatter with proper alt text.
 ---
 
 # Site images
@@ -11,12 +11,13 @@ Adapted from the site-images skill in NicoSKOOL/99-website (MIT) and the image s
 
 ## Step 0: Preflight
 
-1. `FAL_KEY` must be available (in the shell or in `.env`, which is git-ignored). If it is missing, tell the owner to get a key at fal.ai and add `FAL_KEY=...` to `.env`, then stop the AI part. Real photos can still be done.
-2. Pick the model with the owner and say the cost out loud before generating:
-   - `nano-banana-pro` (default): best quality and prompt-following, about $0.15 per image.
-   - `nano-banana-2`: faster, cheaper Google model.
-   - `flux`: FLUX.2 [pro], about $0.03 per image, good for a large batch.
-   Prices change, so check the model page on fal.ai if the batch is large.
+1. An image key must be available, in the shell or in `.env` (git-ignored): `OPENROUTER_API_KEY` (openrouter.ai) or `FAL_KEY` (fal.ai). If both are set, OpenRouter is used unless you pass `--provider fal`. If neither is set, tell the owner to add one to `.env` (see `.env.example`), then stop the AI part. Real photos can still be done.
+2. Pick the model with the owner and say the cost out loud before generating. The short names work on both services:
+   - `nano-banana-pro` (default): Google Gemini 3 Pro Image, best quality and prompt-following.
+   - `nano-banana-2`: Gemini 3.1 Flash Image, faster and cheaper.
+   - `flux`: FLUX.2 [pro], the cheapest, good for a large batch.
+   - Any full model id also works (for example `--model openai/gpt-image-2` on OpenRouter).
+   Check the current price on the model's page (openrouter.ai or fal.ai) before a large batch. Prices change.
 
 ## Step 1: List the slots
 

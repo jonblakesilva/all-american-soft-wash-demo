@@ -88,6 +88,15 @@ export const business = {
     citiesServed:     12,    // number of cities/towns in service area
   },
 
+  // ── Optional pages ──
+  // Switch a page off (false) if the business does not offer it. The page is then not built,
+  // its footer link disappears and it stays out of the sitemap. Content: src/optional-pages/.
+  optionalPages: {
+    emergency: true,   // /emergency: promises fast, after-hours response. Only if they really do it.
+    offers: true,      // /offers: current deals and discounts. Edit the offers first.
+    financing: true,   // /financing: payment plans. Only if they offer financing through a real lender.
+  },
+
   // ── Services (short list for footer quick-links) ──
   // Full service pages live in src/content/services/, this is just for the footer.
   primaryServices: [

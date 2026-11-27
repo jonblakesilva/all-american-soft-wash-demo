@@ -112,8 +112,8 @@ Set in Cloudflare Pages → Settings → Environment Variables (or in a local `.
 Each of these pages contains `// CUSTOMIZE` or `<!-- CUSTOMIZE -->` comments. Review before launch:
 
 - [ ] **`src/pages/gallery.astro`** — Update trust badge labels, process step descriptions, FAQ questions/answers, gallery job photos, and service category filter labels (all tagged `// CUSTOMIZE`)
-- [ ] **`src/pages/offers.astro`** — Edit or remove default offer cards; add real seasonal promotions or first-time discounts
-- [ ] **`src/pages/financing.astro`** — Update financing options to reflect what the business actually offers; add real lender name and required disclosure language, or remove the page and its nav link entirely
+- [ ] **`src/optional-pages/Offers.astro`** — Edit or remove default offer cards; add real seasonal promotions or first-time discounts
+- [ ] **`src/optional-pages/Financing.astro`** — Update financing options to reflect what the business actually offers; add real lender name and required disclosure language, or switch it off with `optionalPages.financing: false` in `business.ts`
 - [ ] **`src/pages/privacy.astro`** — Set `effectiveDate` and `lastUpdated` to real dates
 - [ ] **`src/pages/terms.astro`** — Set `effectiveDate`, `lastUpdated`, the guarantee window (`[X days]`), and the late-cancellation fee policy; all tagged `// CUSTOMIZE`
 - [ ] **Tools** — Review if the interactive calculators apply to this niche; if yes, customize:
@@ -150,6 +150,9 @@ Each of these pages contains `// CUSTOMIZE` or `<!-- CUSTOMIZE -->` comments. Re
 - [ ] Run `npm run build` and confirm zero errors or type-check warnings
 - [ ] Run `npm run check-placeholders` against the build output and confirm zero matches
 - [ ] Run `npm run audit` and fix every FAIL line (and ideally every WARN line)
+- [ ] Run `npm run speed` and get every score to 90+
+- [ ] Set `site` in `astro.config.mjs` to the real domain, rebuild, deploy, then run `npm run check-live -- https://<domain>`
+- [ ] In `optionalPages` in `business.ts`, switch off `emergency`, `offers` or `financing` if the business does not offer it
 - [ ] Set `showRatingInSchema: true` in `business.ts` only if `rating` and `reviewCount` are your real Google numbers
 - [ ] Manually click every navbar and footer link on the built site in `dist/` to catch any broken links or missing pages
 - [ ] View-source at least 3–4 pages and confirm canonical tags point to the correct production domain

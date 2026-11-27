@@ -55,7 +55,7 @@ New mode: ask the questions below **one at a time**, skipping any an earlier ans
 5. Your home city, and every other town you actually drive to.
 6. Proof: Google review count and rating, licence number, insurance, year founded, guarantees, real photos of your work.
 7. Who do you lose jobs to? (2 or 3 competitor names or websites)
-8. What should a new lead do: call, fill in a form, or book online? Do you use a CRM?
+8. What should a new lead do: call, fill in a form, or book online? Do you use a CRM? Do you take emergency or after-hours calls? Any current deals? Do you offer financing?
 9. Brand: your logo and colours, or "choose for me".
 10. Anything you never want said on the site?
 11. Your Facebook, Instagram, Nextdoor, YouTube and Google Business Profile links. Business pages only, never a personal account.
@@ -76,6 +76,7 @@ Only after a fact is confirmed (or plainly sourced) does it go into the site fil
 
 - `business.ts`: name, tagline (their words, not marketing filler), niche, phone, `phoneRaw` (digits only), `schemaPhone` if `phone` is a tracking number, email, hours in schema format, city, state, zip, `serviceRadius`, lat/lng of the home city, `placeId`, `googleMapsUrl`, `bookingUrl`, `reviewUrl`, socials.
 - Trust claims: `reviewCount`, `rating`, `yearFounded`, `licenseNumber`, `guaranteeText`, `ctaProof` and every number in `stats` must be true. If the owner cannot confirm a number, remove the claim or set it to hide (for example `licenseNumber: ""`) rather than leave the template's sample number. Set `showRatingInSchema: true` only when `rating` and `reviewCount` match the Google profile today.
+- `optionalPages`: switch `emergency` on only if they really take urgent or after-hours calls, `offers` only if they have real deals to list (then edit them in `src/optional-pages/Offers.astro`), `financing` only if they offer payment plans through a real lender (then edit `src/optional-pages/Financing.astro`).
 - `faqs`: 4 to 6 real questions customers ask, answered with the owner's facts. No guarantees you cannot back up.
 - Services: one file per confirmed service in `src/content/services/`. Delete or set `draft: true` on any template or niche service they do not offer. Edit every "What's Included" list so it matches exactly what this business does. Update `primaryServices` in `business.ts` to the same names.
 - Locations: hold off. The keyword-sitemap skill decides which towns get their own page.
