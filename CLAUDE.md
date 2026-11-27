@@ -29,7 +29,7 @@ The owner may not be technical. Explain what you changed in plain English.
 - `npm run open-items`: lists every question still waiting on the owner (`> CONFIRM:` and `[NEEDS INPUT: ...]` in `client/`, `src/config/`, `src/content/`).
 - `npm run gen-images`: AI images through OpenRouter or fal.ai, whichever key is in `.env` (see the `site-images` skill). Saves PNG masters to `client/images/masters/`, then convert with `npm run images`.
 - `npm run images -- <photo-folder>`: converts JPG/PNG photos to WebP into `public/images/`.
-- `npm run speed`: run after a build. Lighthouse (mobile) on one page of each kind, median of 3 runs. Fails if Speed, Accessibility, Best Practices or SEO is under 90 (`-- --min 95` to raise it, `-- --all` for every page). Needs Chrome.
+- `npm run speed`: run after a build. Lighthouse (mobile) on one page of each kind, median of 3 runs. Fails if Speed, Accessibility, Best Practices or SEO is under 90 (`-- --min 95` to raise it, `-- --all` for every page, `-- --block leadconnectorhq.com,challenges.cloudflare.com` to score the site without a third-party form or chat widget). Needs Chrome.
 - `npm run check-live -- https://<domain>`: run after a deploy. Every live page answers 200, canonicals and sitemap use the live domain, no stray noindex, robots.txt allows the site, forms set up, https and www redirects work.
 
 ## Conventions

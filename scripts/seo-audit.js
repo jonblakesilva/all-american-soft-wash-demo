@@ -16,7 +16,9 @@
 import fs from "fs";
 import path from "path";
 
-const DIST = path.resolve("dist");
+// --dir <folder> to audit another build folder. Otherwise dist/, or dist/client/ for Cloudflare-adapter builds.
+const DIR_ARG = process.argv.includes("--dir") ? process.argv[process.argv.indexOf("--dir") + 1] : "";
+const DIST = path.resolve(DIR_ARG || (fs.existsSync("dist/client/index.html") ? "dist/client" : "dist"));
 const STRICT = process.argv.includes("--strict");
 // --ignore /go/,/api/  -> link prefixes served by a Worker or redirect outside dist/ (not checked).
 const IGNORE = (process.argv.includes("--ignore") ? process.argv[process.argv.indexOf("--ignore") + 1] || "" : "").split(",").filter(Boolean);
@@ -155,6 +157,8 @@ for (const { url, html } of contentPages) {
   // Images: alt, size, format
   for (const m of html.matchAll(/<(img|source)\b[^>]*>/gi)) {
     const tag = m[0];
+    // <source> inside <audio> or <video> is a media file, not an image.
+    if (m[1].toLowerCase() === "source" && /\.(mp4|webm|mov|m4a|mp3|ogg|wav)(\?|$)/i.test(attr(tag, "src") || "")) continue;
     // Skip 1x1 tracking pixels (Facebook, LinkedIn, Google Ads noscript fallbacks).
     if (/facebook\.com\/tr|px\.ads\.linkedin|googleadservices|doubleclick/i.test(tag) || (attr(tag, "width") === "1" && attr(tag, "height") === "1")) continue;
     const srcs = [attr(tag, "src"), ...(attr(tag, "srcset") || "").split(",").map((s) => s.trim().split(" ")[0])].filter(Boolean);

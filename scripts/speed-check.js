@@ -10,6 +10,8 @@
  *   npm run speed -- --all          (every page, slower)
  *   npm run speed -- --runs 1       (quick look)
  *   npm run speed -- --pages /,/contact/   (only these pages)
+ *   npm run speed -- --block leadconnectorhq.com,challenges.cloudflare.com
+ *     (skip third-party widgets such as a CRM form or chat box, to score the site on its own)
  *
  * Needs Google Chrome installed. Serves dist/ itself (with gzip, like the CDN), so
  * scores are close to what the live site gets. Reports go to client/speed/.
@@ -34,6 +36,8 @@ const RUNS = +opt("--runs", 3);
 const ALL = args.includes("--all");
 // --pages /,/contact/  -> test only these paths.
 const ONLY = (opt("--pages", "") || "").split(",").filter(Boolean);
+// --block a.com,b.com -> Lighthouse blocks requests to these hosts.
+const BLOCK = (opt("--block", "") || "").split(",").filter(Boolean).map((h) => `--blocked-url-patterns=*${h}*`);
 
 const TYPES = {
   html: "text/html; charset=utf-8", css: "text/css", js: "text/javascript", json: "application/json",
@@ -46,7 +50,13 @@ function serve(port) {
     const rel = decodeURIComponent(new URL(req.url, "http://x").pathname);
     let file = path.join(DIST, rel);
     if (!file.startsWith(DIST)) file = "";
-    else if (fs.existsSync(file) && fs.statSync(file).isDirectory()) file = path.join(file, "index.html");
+    else {
+      // build.format "file" sites serve /about from about.html (and /blog from blog.html even when a blog/ folder exists).
+      const asFile = file.replace(/\/$/, "") + ".html";
+      const isDir = fs.existsSync(file) && fs.statSync(file).isDirectory();
+      if (isDir && fs.existsSync(path.join(file, "index.html"))) file = path.join(file, "index.html");
+      else if ((isDir || !fs.existsSync(file)) && fs.existsSync(asFile)) file = asFile;
+    }
     const found = file && fs.existsSync(file);
     const send = found ? file : path.join(DIST, "404.html");
     const type = TYPES[path.extname(send).slice(1)] ?? "application/octet-stream";
@@ -98,7 +108,8 @@ const median = (xs) => [...xs].sort((a, b) => a - b)[Math.floor(xs.length / 2)];
 // A page that is noindex on purpose (privacy, survey...) fails Lighthouse's "is-crawlable" audit by
 // design. Score SEO without that one audit for those pages, so they do not count as a failure.
 function isNoindexPage(url) {
-  const f = path.join(DIST, url, "index.html");
+  let f = path.join(DIST, url, "index.html");
+  if (!fs.existsSync(f)) f = path.join(DIST, url.replace(/\/$/, "") + ".html");
   return fs.existsSync(f) && /<meta[^>]+name=["']robots["'][^>]+noindex/i.test(fs.readFileSync(f, "utf8"));
 }
 function categoryScore(lhr, cat, ignore) {
@@ -148,7 +159,7 @@ try {
         await promisify(execFile)(
           "npx",
           ["-y", "lighthouse@12", `http://127.0.0.1:${port}${url}`, "--quiet", "--chrome-flags=--headless=new --no-sandbox",
-            `--only-categories=${CATS.join(",")}`, "--output=json", `--output-path=${out}`],
+            `--only-categories=${CATS.join(",")}`, ...BLOCK, "--output=json", `--output-path=${out}`],
           { maxBuffer: 64 * 1024 * 1024 },
         );
       } catch (e) {
