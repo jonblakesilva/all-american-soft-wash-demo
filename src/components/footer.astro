@@ -11,7 +11,14 @@ const locations = (await getCollection("locations", ({ data }) => !data.draft))
   .sort((a, b) => a.data.order - b.data.order)
   .slice(0, 7);
 
-const year = new Date().getFullYear();
+const buildDate = new Date();
+const year = buildDate.getFullYear();
+const buildIso = buildDate.toISOString();
+const lastUpdated = buildDate.toLocaleDateString("en-US", {
+  month: "long",
+  day: "numeric",
+  year: "numeric",
+});
 
 const companyLinks = [
   { title: "About Us", path: "/about" },
@@ -203,8 +210,10 @@ const companyLinks = [
   <!-- Bottom bar -->
   <div class="border-t border-white/10">
     <div class="max-w-[1440px] 2xl:max-w-[1600px] mx-auto px-5 sm:px-6 lg:px-10 py-5 flex flex-col md:flex-row items-center justify-between gap-3">
-      <p class="text-white/60 text-xs">
+      <p class="text-white/60 text-xs text-center md:text-left">
         © {year} {business.name}. All rights reserved.
+        <span class="mx-2 text-white/30" aria-hidden="true">·</span>
+        Last updated <time datetime={buildIso}>{lastUpdated}</time>
       </p>
       <div class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
         <a href="/privacy" class="text-white/60 hover:text-white text-xs transition-colors">Privacy Policy</a>
@@ -212,6 +221,7 @@ const companyLinks = [
         <a href="/disclaimer" class="text-white/60 hover:text-white text-xs transition-colors">Disclaimer</a>
         <a href="/accessibility" class="text-white/60 hover:text-white text-xs transition-colors">Accessibility</a>
         <a href="/sitemap-index.xml" class="text-white/60 hover:text-white text-xs transition-colors">Sitemap</a>
+        <a href="/llms.txt" class="text-white/60 hover:text-white text-xs transition-colors">LLMs.txt</a>
       </div>
       <a
         href="https://theleadventure.com"
