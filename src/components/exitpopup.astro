@@ -1,53 +1,63 @@
 ---
 import { Icon } from "astro-icon/components";
 import { business } from "@/config/business";
+
+const claimHref = `/contact?notes=${encodeURIComponent("Claiming 10% Off Next Service Offer")}`;
+const smsHref = `sms:+1${business.phoneRaw}?&body=${encodeURIComponent("Hi All American Soft Wash, I would like to claim the 10% Off my next service offer.")}`;
 ---
 
-<!-- Refined Desktop Exit-Intent Modal (shown at most once per session, respects Escape & backdrop click) -->
+<!-- One-Time Exit-Intent Offer Modal (fires strictly once per visitor via localStorage) -->
 <div
   id="exit-intent-modal"
-  class="fixed inset-0 z-[70] hidden items-center justify-center bg-primary-900/60 backdrop-blur-xs p-5"
+  class="fixed inset-0 z-[70] hidden items-center justify-center bg-primary-900/65 backdrop-blur-xs p-5"
   role="dialog"
   aria-modal="true"
   aria-labelledby="exit-modal-title"
 >
-  <div class="relative w-full max-w-lg rounded-2xl bg-white p-8 shadow-2xl ring-1 ring-neutral-200">
+  <div class="relative w-full max-w-lg rounded-2xl bg-white p-8 shadow-2xl ring-1 ring-neutral-200 overflow-hidden">
+    <div class="absolute inset-x-0 top-0 h-1.5 bg-accent-600" aria-hidden="true"></div>
+
     <button
       id="exit-modal-close"
       type="button"
       class="absolute top-4 right-4 p-2 rounded-xl text-neutral-500 hover:text-primary-900 hover:bg-neutral-100 transition-colors cursor-pointer"
-      aria-label="Close dialog"
+      aria-label="Close offer dialog"
     >
       <Icon name="lucide:x" class="w-5 h-5" />
     </button>
 
-    <div class="grid h-11 w-11 place-items-center rounded-xl bg-accent-50 text-accent-600 mb-5">
-      <Icon name="lucide:calculator" class="w-5 h-5" />
+    <div class="inline-flex items-center gap-2 rounded-full bg-accent-50 text-accent-700 px-3 py-1 text-xs font-bold uppercase tracking-wider mb-5">
+      <Icon name="lucide:tag" class="w-3.5 h-3.5" />
+      Limited Visitor Offer
     </div>
 
-    <h2 id="exit-modal-title" class="font-heading text-2xl sm:text-3xl font-bold text-primary-900 leading-tight">
-      Want a 30-Second Ballpark Price Before You Go?
+    <h2 id="exit-modal-title" class="font-heading text-3xl sm:text-4xl font-bold text-primary-900 leading-tight">
+      Take 10% Off Your Next Service
     </h2>
     <p class="text-neutral-600 text-sm sm:text-base mt-3 leading-relaxed">
-      Check instant ballpark pricing for house soft washing, roof cleaning, or concrete restoration with zero signup required.
+      Lock in 10% off your next house soft wash, roof cleaning, driveway wash, or commercial exterior service across Perrysburg, Toledo, and Southeast Michigan.
     </p>
 
-    <div class="mt-7 flex flex-col sm:flex-row gap-3">
+    <div class="mt-7 flex flex-col gap-3">
       <a
-        href="/tools/cost-estimator"
-        class="flex-1 inline-flex items-center justify-center gap-2 bg-accent-600 hover:bg-accent-700 text-white font-semibold h-12 px-5 rounded-xl text-sm transition-colors"
+        href={claimHref}
+        class="inline-flex items-center justify-center gap-2 bg-accent-600 hover:bg-accent-700 text-white font-semibold h-12 px-6 rounded-xl text-sm transition-colors shadow-sm"
       >
-        Open Cost Estimator
+        Claim 10% Off Online
         <Icon name="lucide:arrow-right" class="w-4 h-4" />
       </a>
       <a
-        href={`tel:${business.phoneRaw}`}
-        class="inline-flex items-center justify-center gap-2 border border-neutral-300 hover:border-primary-900 text-primary-900 font-semibold h-12 px-5 rounded-xl text-sm transition-colors whitespace-nowrap"
+        href={smsHref}
+        class="inline-flex items-center justify-center gap-2 border border-neutral-300 hover:border-primary-900 text-primary-900 font-semibold h-12 px-6 rounded-xl text-sm transition-colors"
       >
-        <Icon name="lucide:phone" class="w-4 h-4 text-accent-600" />
-        {business.phone}
+        <Icon name="lucide:message-square" class="w-4 h-4 text-accent-600" />
+        Text 10% OFF to {business.phone}
       </a>
     </div>
+
+    <p class="text-xs text-neutral-500 mt-4 text-center">
+      Valid on your next scheduled service · Free written quote · Zero spam or obligation.
+    </p>
   </div>
 </div>
 
@@ -57,12 +67,27 @@ import { business } from "@/config/business";
     const closeBtn = document.getElementById("exit-modal-close");
     if (!modal || !closeBtn) return;
 
-    const KEY = "aasw_exit_seen";
-    if (sessionStorage.getItem(KEY) || window.innerWidth < 1024) return;
+    const STORAGE_KEY = "aasw_exit_10off_shown_v1";
+    try {
+      if (localStorage.getItem(STORAGE_KEY)) return;
+    } catch {
+      return;
+    }
 
     const close = () => {
       modal.classList.add("hidden");
       modal.classList.remove("flex");
+    };
+
+    const showOnce = () => {
+      try {
+        if (localStorage.getItem(STORAGE_KEY)) return;
+        localStorage.setItem(STORAGE_KEY, "1");
+      } catch {
+        return;
+      }
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
     };
 
     closeBtn.addEventListener("click", close);
@@ -73,18 +98,16 @@ import { business } from "@/config/business";
       if (e.key === "Escape") close();
     });
 
-    const onLeave = (e: MouseEvent) => {
-      if (e.clientY > 8 || sessionStorage.getItem(KEY)) return;
-      sessionStorage.setItem(KEY, "1");
-      modal.classList.remove("hidden");
-      modal.classList.add("flex");
-      document.removeEventListener("mouseleave", onLeave);
-    };
-
-    // Delay arming so accidental early cursor movements never trigger it
-    setTimeout(() => {
-      document.addEventListener("mouseleave", onLeave);
-    }, 6000);
+    if (window.innerWidth >= 1024) {
+      const onLeave = (e: MouseEvent) => {
+        if (e.clientY > 10) return;
+        document.removeEventListener("mouseleave", onLeave);
+        showOnce();
+      };
+      setTimeout(() => {
+        document.addEventListener("mouseleave", onLeave);
+      }, 5000);
+    }
   }
 
   document.addEventListener("astro:page-load", initExitIntent);

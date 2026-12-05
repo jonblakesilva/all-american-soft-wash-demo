@@ -1,5 +1,6 @@
 ---
 import Layout from "@/layouts/Layout.astro";
+import Tooltip from "@/components/tooltip.astro";
 import { Icon } from "astro-icon/components";
 import { business } from "@/config/business";
 
@@ -55,6 +56,7 @@ const steps = [
           <div>
             <label for="tl-scope" class="block text-sm font-semibold text-neutral-800 mb-2">
               Project Scope
+              <Tooltip text="Soft washes finish in a single visit; concrete sealing and wood staining include a weather-dependent dry window between wash and finish." />
             </label>
             <select
               id="tl-scope"

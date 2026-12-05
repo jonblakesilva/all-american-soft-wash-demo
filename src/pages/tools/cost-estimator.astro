@@ -1,6 +1,7 @@
 ---
 import Layout from "@/layouts/Layout.astro";
 import FaqAccordion from "@/components/faqaccordion.astro";
+import Tooltip from "@/components/tooltip.astro";
 import { Icon } from "astro-icon/components";
 import { business } from "@/config/business";
 
@@ -70,6 +71,7 @@ const steps = [
           <div>
             <label for="sw-service" class="block text-sm font-semibold text-neutral-800 mb-2">
               Primary Exterior Service
+              <Tooltip text="Choose the main surface you want cleaned. Full Estate Bundle combines house, roof, and driveway at a multi-service discount." />
             </label>
             <select
               id="sw-service"
@@ -88,6 +90,7 @@ const steps = [
             <div class="flex items-center justify-between mb-2">
               <label for="sw-sqft" class="text-sm font-semibold text-neutral-800">
                 Approximate Living / Surface Area
+                <Tooltip text="Use your home's approximate living square footage (or total concrete/deck area for flatwork). Exact sizing is confirmed on site." />
               </label>
               <span id="sw-sqft-label" class="font-heading font-bold text-base text-accent-700">2,400 sq ft</span>
             </div>
@@ -110,6 +113,7 @@ const steps = [
             <div>
               <label for="sw-stories" class="block text-sm font-semibold text-neutral-800 mb-2">
                 Building Height / Access
+                <Tooltip text="Higher peaks, steep roof pitches, or tight landscaping require additional soft wash proportioning and safety staging." />
               </label>
               <select
                 id="sw-stories"
@@ -124,6 +128,7 @@ const steps = [
             <div>
               <label for="sw-buildup" class="block text-sm font-semibold text-neutral-800 mb-2">
                 Organic Buildup Level
+                <Tooltip text="Heavy black roof streaks, thick moss, or multi-year green algae require stronger biodegradable dwell coats for root-level removal." />
               </label>
               <select
                 id="sw-buildup"

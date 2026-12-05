@@ -4,7 +4,7 @@ city: "Perrysburg"
 state: "OH"
 urlSlug: "perrysburg-oh"
 shortDesc: "Home base of All American Soft Wash LLC. Residential soft washing, roof cleaning, concrete care, and commercial exterior washing in Perrysburg."
-order: 1
+order: 2
 ---
 
 ## Perrysburg Soft Washing From Our Home Base

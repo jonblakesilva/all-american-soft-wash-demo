@@ -1,0 +1,49 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import { business } from "@/config/business";
+---
+
+<Layout
+  title="Accessibility Statement"
+  description={`Web accessibility commitment and contact assistance for ${business.shortName} in Perrysburg and Toledo, OH.`}
+>
+  <section class="bg-white pt-14 pb-16 border-b border-neutral-200/80">
+    <div class="max-w-[1440px] mx-auto px-6 lg:px-10">
+      <div class="max-w-3xl">
+        <p class="text-accent-700 font-semibold text-xs uppercase tracking-[0.18em] mb-4">Accessibility</p>
+        <h1 class="font-heading text-4xl sm:text-5xl font-bold text-primary-900 leading-tight">
+          Web Accessibility Statement
+        </h1>
+        <p class="text-neutral-600 text-base mt-4 leading-relaxed">
+          {business.name} is committed to ensuring digital accessibility for people of all abilities across our website and booking channels.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-16 lg:py-20 bg-neutral-50">
+    <div class="max-w-[1440px] mx-auto px-6 lg:px-10">
+      <div class="max-w-3xl rounded-2xl bg-white p-8 lg:p-10 ring-1 ring-neutral-200/90 prose prose-neutral max-w-none prose-headings:font-heading prose-headings:text-primary-900">
+        <h2>Our Standards</h2>
+        <p>
+          We strive to conform to the Web Content Accessibility Guidelines (WCAG) 2.1 Level AA. Our design and engineering practices include:
+        </p>
+        <ul>
+          <li>High-contrast typography and button colors meeting WCAG AA and AAA contrast ratios.</li>
+          <li>Full keyboard navigation support with clear visible focus indicators across menus, forms, and calculators.</li>
+          <li>Descriptive alternative text for photography and clear labels for every form field and control.</li>
+          <li>Full respect for operating-system reduced-motion and reduced-transparency preferences.</li>
+        </ul>
+
+        <h2>Need Assistance?</h2>
+        <p>
+          If you experience any difficulty accessing information, calculators, or estimate forms on this site, please contact us directly so we can help right away:
+        </p>
+        <ul>
+          <li><strong>Phone or Text:</strong> <a href={`tel:${business.phoneRaw}`}>{business.phone}</a></li>
+          <li><strong>Online Form:</strong> <a href="/contact">Request an Estimate</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</Layout>

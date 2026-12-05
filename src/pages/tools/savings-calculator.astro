@@ -1,5 +1,6 @@
 ---
 import Layout from "@/layouts/Layout.astro";
+import Tooltip from "@/components/tooltip.astro";
 import { Icon } from "astro-icon/components";
 import { business } from "@/config/business";
 
@@ -55,6 +56,7 @@ const steps = [
           <div>
             <label for="sav-type" class="block text-sm font-semibold text-neutral-800 mb-2">
               Property Sector
+              <Tooltip text="Select your property category to compare typical 5-year preventative wash plans against reactive exterior restoration costs." />
             </label>
             <select
               id="sav-type"
@@ -71,6 +73,7 @@ const steps = [
             <div class="flex items-center justify-between mb-2">
               <label for="sav-units" class="text-sm font-semibold text-neutral-800">
                 Number of Structures / Buildings
+                <Tooltip text="For HOAs, condo complexes, or commercial portfolios, slide to match your total building count for multi-structure savings." />
               </label>
               <span id="sav-units-val" class="font-heading font-bold text-base text-accent-700">1 structure</span>
             </div>

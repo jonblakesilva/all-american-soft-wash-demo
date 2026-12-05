@@ -4,7 +4,7 @@ city: "Toledo"
 state: "OH"
 urlSlug: "toledo-oh"
 shortDesc: "Residential house washing, roof soft washing, commercial building cleaning, and fleet washing across Greater Toledo neighborhoods and industrial corridors."
-order: 2
+order: 1
 ---
 
 ## Residential & Industrial Exterior Cleaning in Toledo
