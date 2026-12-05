@@ -23,7 +23,7 @@ function isActive(path: string) {
 ---
 
 <nav id="site-nav" aria-label="Main navigation">
-  <div class="max-w-[1440px] mx-auto px-6 lg:px-10">
+  <div class="max-w-[1440px] 2xl:max-w-[1600px] mx-auto px-5 sm:px-6 lg:px-10">
     <div class="flex items-center justify-between h-[72px] gap-4">
 
       <!-- Brand Logo + Name -->
@@ -47,8 +47,8 @@ function isActive(path: string) {
         </div>
       </a>
 
-      <!-- Desktop Single-Line Navigation -->
-      <ul class="hidden lg:flex items-center gap-0.5" role="list">
+      <!-- Desktop Single-Line Navigation (xl+ so 1024px laptops never overflow) -->
+      <ul class="hidden xl:flex items-center gap-0.5" role="list">
 
         <!-- Residential Dropdown (2-col clean grid for all 13 services) -->
         <li class="relative group">
@@ -262,7 +262,7 @@ function isActive(path: string) {
       </ul>
 
       <!-- Desktop Phone + Single Primary CTA -->
-      <div class="hidden lg:flex items-center gap-3.5 shrink-0">
+      <div class="hidden xl:flex items-center gap-3.5 shrink-0">
         <a
           href={`tel:${business.phoneRaw}`}
           class="inline-flex items-center gap-1.5 text-sm font-semibold text-primary-900 hover:text-accent-600 transition-colors whitespace-nowrap"
@@ -278,8 +278,8 @@ function isActive(path: string) {
         </a>
       </div>
 
-      <!-- Mobile Top Call Now + Menu Toggle -->
-      <div class="flex lg:hidden items-center gap-2 shrink-0">
+      <!-- Mobile & Small Laptop Top Call Now + Menu Toggle -->
+      <div class="flex xl:hidden items-center gap-2 shrink-0">
         <a
           href={`tel:${business.phoneRaw}`}
           class="inline-flex items-center gap-1.5 bg-accent-600 hover:bg-accent-700 text-white text-xs font-semibold px-3.5 h-9 rounded-xl whitespace-nowrap shadow-xs active:scale-[0.98]"
@@ -302,7 +302,7 @@ function isActive(path: string) {
     </div>
 
     <!-- Mobile Menu Panel -->
-    <div id="mobile-menu" class="hidden lg:hidden border-t border-neutral-200 py-5 max-h-[80dvh] overflow-y-auto">
+    <div id="mobile-menu" class="hidden xl:hidden border-t border-neutral-200 py-5 max-h-[80dvh] overflow-y-auto">
       <ul class="flex flex-col gap-1" role="list">
         <li>
           <button type="button" data-accordion-toggle="mobile-residential" class="flex items-center justify-between w-full px-3 py-2.5 rounded-xl text-base font-medium text-neutral-800 hover:bg-neutral-100">
