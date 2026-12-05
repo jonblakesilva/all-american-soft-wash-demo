@@ -51,6 +51,7 @@ export const business = {
     facebook: "https://www.facebook.com/allamericansoftwashohio",
     instagram: "https://www.instagram.com/allamericansoftwashllc/",
     google: "https://maps.app.goo.gl/zKAJGhekH9V98oki7",
+    yelp: "https://www.yelp.com/biz/all-american-soft-wash-perrysburg",
     nextdoor: "",
     tiktok: "",
     youtube: "https://www.youtube.com/@allamericansoftwashllc",

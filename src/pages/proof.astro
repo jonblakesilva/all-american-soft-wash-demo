@@ -8,10 +8,16 @@ import { business } from "@/config/business";
 
 const profiles = [
   {
-    name: "Google Business Profile",
-    note: "Verified local reviews & photos",
-    href: business.reviewUrl || business.googleMapsUrl,
+    name: "Google Maps",
+    note: "Read verified reviews & directions",
+    href: business.googleMapsUrl,
     icon: "lucide:map-pin",
+  },
+  {
+    name: "Leave a Google Review",
+    note: "Share your experience with our crew",
+    href: business.reviewUrl,
+    icon: "lucide:star",
   },
   {
     name: "Facebook",
@@ -30,6 +36,12 @@ const profiles = [
     note: "Walkthroughs & exterior cleaning clips",
     href: business.socials.youtube,
     icon: "lucide:youtube",
+  },
+  {
+    name: "Yelp",
+    note: "Local business profile & customer feedback",
+    href: business.socials.yelp,
+    icon: "lucide:message-square-heart",
   },
 ];
 
@@ -76,7 +88,7 @@ const credentials = [
       </div>
 
       <!-- Verified External Profile Links -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-10">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-10">
         {profiles.filter((p) => p.href).map((profile) => (
           <a
             href={profile.href}

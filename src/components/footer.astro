@@ -66,19 +66,32 @@ const companyLinks = [
             </span>
           </div>
           {business.googleMapsUrl && (
-            <a
-              href={business.googleMapsUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="inline-flex items-center gap-2 text-accent-300 hover:text-white text-xs font-medium transition-colors pt-1"
-            >
-              <Icon name="lucide:navigation" class="w-3.5 h-3.5" />
-              View on Google Maps
-            </a>
+            <div class="flex flex-wrap items-center gap-x-4 gap-y-2 pt-1">
+              <a
+                href={business.googleMapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1.5 text-accent-300 hover:text-white text-xs font-medium transition-colors"
+              >
+                <Icon name="lucide:navigation" class="w-3.5 h-3.5" />
+                View on Google Maps
+              </a>
+              {business.reviewUrl && (
+                <a
+                  href={business.reviewUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1.5 text-accent-300 hover:text-white text-xs font-medium transition-colors"
+                >
+                  <Icon name="lucide:star" class="w-3.5 h-3.5" />
+                  Leave a Google Review
+                </a>
+              )}
+            </div>
           )}
         </div>
 
-        <div class="flex gap-2.5 mt-6">
+        <div class="flex flex-wrap gap-2.5 mt-6">
           {business.socials.facebook && (
             <a
               href={business.socials.facebook}
@@ -86,6 +99,7 @@ const companyLinks = [
               rel="noopener noreferrer"
               class="w-9 h-9 bg-white/10 hover:bg-accent-600 rounded-xl flex items-center justify-center transition-colors"
               aria-label="Facebook"
+              title="Facebook"
             >
               <Icon name="lucide:facebook" class="w-4 h-4" />
             </a>
@@ -97,6 +111,7 @@ const companyLinks = [
               rel="noopener noreferrer"
               class="w-9 h-9 bg-white/10 hover:bg-accent-600 rounded-xl flex items-center justify-center transition-colors"
               aria-label="Instagram"
+              title="Instagram"
             >
               <Icon name="lucide:instagram" class="w-4 h-4" />
             </a>
@@ -108,8 +123,21 @@ const companyLinks = [
               rel="noopener noreferrer"
               class="w-9 h-9 bg-white/10 hover:bg-accent-600 rounded-xl flex items-center justify-center transition-colors"
               aria-label="YouTube"
+              title="YouTube"
             >
               <Icon name="lucide:youtube" class="w-4 h-4" />
+            </a>
+          )}
+          {business.socials.yelp && (
+            <a
+              href={business.socials.yelp}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="w-9 h-9 bg-white/10 hover:bg-accent-600 rounded-xl flex items-center justify-center transition-colors"
+              aria-label="Yelp"
+              title="Yelp"
+            >
+              <Icon name="lucide:star" class="w-4 h-4" />
             </a>
           )}
         </div>

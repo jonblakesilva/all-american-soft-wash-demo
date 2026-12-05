@@ -61,19 +61,62 @@ import { business } from "@/config/business";
               </div>
             </div>
 
-            {business.googleMapsUrl && (
-              <div class="pt-4 border-t border-neutral-200">
-                <a
-                  href={business.googleMapsUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="inline-flex items-center gap-2 text-sm font-semibold text-accent-700 hover:text-accent-800 transition-colors"
-                >
-                  <Icon name="lucide:navigation" class="w-4 h-4" />
-                  Open Google Business Profile
-                </a>
+            {(business.googleMapsUrl || business.reviewUrl) && (
+              <div class="pt-4 border-t border-neutral-200 flex flex-wrap gap-3">
+                {business.googleMapsUrl && (
+                  <a
+                    href={business.googleMapsUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-2 text-sm font-semibold text-accent-700 hover:text-accent-800 transition-colors"
+                  >
+                    <Icon name="lucide:navigation" class="w-4 h-4" />
+                    Google Maps
+                  </a>
+                )}
+                {business.reviewUrl && (
+                  <a
+                    href={business.reviewUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-2 text-sm font-semibold text-primary-900 hover:text-accent-700 transition-colors"
+                  >
+                    <Icon name="lucide:star" class="w-4 h-4 text-accent-600" />
+                    Leave a Google Review
+                  </a>
+                )}
               </div>
             )}
+
+            <div class="pt-4 border-t border-neutral-200">
+              <div class="text-xs font-semibold uppercase tracking-wider text-neutral-500 mb-3">Follow Us</div>
+              <div class="flex flex-wrap gap-2">
+                {business.socials.facebook && (
+                  <a href={business.socials.facebook} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-neutral-100 hover:bg-accent-50 text-xs font-semibold text-primary-900 hover:text-accent-700 transition-colors">
+                    <Icon name="lucide:facebook" class="w-3.5 h-3.5" />
+                    Facebook
+                  </a>
+                )}
+                {business.socials.instagram && (
+                  <a href={business.socials.instagram} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-neutral-100 hover:bg-accent-50 text-xs font-semibold text-primary-900 hover:text-accent-700 transition-colors">
+                    <Icon name="lucide:instagram" class="w-3.5 h-3.5" />
+                    Instagram
+                  </a>
+                )}
+                {business.socials.youtube && (
+                  <a href={business.socials.youtube} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-neutral-100 hover:bg-accent-50 text-xs font-semibold text-primary-900 hover:text-accent-700 transition-colors">
+                    <Icon name="lucide:youtube" class="w-3.5 h-3.5" />
+                    YouTube
+                  </a>
+                )}
+                {business.socials.yelp && (
+                  <a href={business.socials.yelp} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-neutral-100 hover:bg-accent-50 text-xs font-semibold text-primary-900 hover:text-accent-700 transition-colors">
+                    <Icon name="lucide:star" class="w-3.5 h-3.5" />
+                    Yelp
+                  </a>
+                )}
+              </div>
+            </div>
           </div>
 
           <div class="rounded-2xl bg-white p-7 ring-1 ring-neutral-200/90">
