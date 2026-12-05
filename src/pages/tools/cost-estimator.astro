@@ -313,9 +313,9 @@ const steps = [
       if (addWin?.checked) extras += 145;
       if (addGut?.checked) extras += 185;
 
-      const mid = (s.base + area * s.perSqft) * mult + extras;
-      const low = Math.round((mid * 0.88) / 10) * 10;
-      const high = Math.round((mid * 1.14) / 10) * 10;
+      const baseMid = (s.base + area * s.perSqft) * mult;
+      const low = Math.round((baseMid * 0.88) / 10) * 10 + extras;
+      const high = Math.round((baseMid * 1.14) / 10) * 10 + extras;
       const rangeText = `$${low.toLocaleString()} - $${high.toLocaleString()}`;
       outRange!.textContent = rangeText;
       outMethod!.textContent = s.note;

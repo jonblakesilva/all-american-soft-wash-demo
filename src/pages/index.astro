@@ -3,8 +3,6 @@ import Layout from "@/layouts/Layout.astro";
 import Hero from "@/components/hero.astro";
 import TrustBar from "@/components/trustbar.astro";
 import Features from "@/components/features.astro";
-import QuickQuoteStrip from "@/components/quickquotestrip.astro";
-import SectorStrip from "@/components/sectorstrip.astro";
 import HowItWorks from "@/components/howitworks.astro";
 import Stats from "@/components/stats.astro";
 import BeforeAfter from "@/components/beforeafter.astro";
@@ -22,12 +20,10 @@ const homeFaqs = business.faqs;
 <Layout title="">
   <Hero />
   <TrustBar />
+  <BeforeAfter />
   <Features />
-  <QuickQuoteStrip />
-  <SectorStrip />
   <HowItWorks />
   <Stats />
-  <BeforeAfter />
   <VideoShowcase />
   <Testimonials />
 

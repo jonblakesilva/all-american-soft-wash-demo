@@ -79,6 +79,55 @@ const otherSegments = audiences.filter((a) => a.slug !== segment.slug);
     </div>
   </section>
 
+  <!-- Documented 1,500-Vehicle Commercial Fleet Case Study (Commercial Page) -->
+  {segment.slug === "commercial" && (
+    <section class="py-16 lg:py-20 bg-primary-900 text-white">
+      <div class="max-w-[1440px] 2xl:max-w-[1600px] mx-auto px-5 sm:px-6 lg:px-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+          <div class="lg:col-span-6">
+            <div class="overflow-hidden rounded-2xl ring-1 ring-white/15 aspect-[16/10] bg-primary-950">
+              <img
+                src="/images/all-american-project-toledo-truck.webp"
+                alt="1,500-vehicle commercial fleet washing project in Toledo, Ohio by All American Soft Wash LLC"
+                width="1000"
+                height="625"
+                loading="lazy"
+                decoding="async"
+                class="h-full w-full object-cover"
+              />
+            </div>
+          </div>
+          <div class="lg:col-span-6">
+            <p class="text-accent-300 text-xs font-semibold uppercase tracking-[0.18em] mb-3">
+              Documented Commercial Capacity · Toledo, OH
+            </p>
+            <h2 class="font-heading text-3xl sm:text-4xl font-bold text-white leading-tight">
+              1,500 Vehicles Washed &amp; Vacuumed on a Single Commercial Project
+            </h2>
+            <p class="text-white/80 text-base mt-4 leading-relaxed">
+              When a high-volume Toledo lot needed 1,500 commercial vehicles washed outside and vacuumed inside without leaving the property, our crew mobilized on site and delivered consistent quality across every unit.
+            </p>
+            <div class="mt-7 flex flex-wrap gap-3.5">
+              <a
+                href="/projects/1500-vehicle-fleet-wash-toledo"
+                class="inline-flex items-center gap-2 bg-accent-600 hover:bg-accent-500 text-white font-semibold px-6 h-12 rounded-xl text-sm transition-colors"
+              >
+                View Full Fleet Project
+                <Icon name="lucide:arrow-up-right" class="w-4 h-4" />
+              </a>
+              <a
+                href="/contact?notes=Commercial%20fleet%20or%20facility%20estimate%20request"
+                class="inline-flex items-center gap-2 bg-white/10 hover:bg-white/18 border border-white/20 text-white font-semibold px-6 h-12 rounded-xl text-sm transition-colors"
+              >
+                Request Commercial Estimate
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  )}
+
   <!-- Problems We Solve + Recommended Services -->
   <section class="py-20 lg:py-24 bg-neutral-50">
     <div class="max-w-[1440px] 2xl:max-w-[1600px] mx-auto px-5 sm:px-6 lg:px-10">

@@ -66,11 +66,11 @@ export const business = {
   guaranteeText: "Plant-Safe Soft Wash Process",
   ctaProof: ["Free Written Estimates", "Residential & Commercial", "Founded in Perrysburg"],
 
-  // ── Quick-stats ──
+  // ── Quick-stats (verifiable business facts) ──
   stats: {
-    jobsCompleted: 600,
+    fleetVehiclesSingleProject: 1500,
+    servicesOffered: 19,
     yearsInBusiness: 5,
-    satisfactionRate: 99,
     citiesServed: 11,
   },
 
@@ -81,7 +81,7 @@ export const business = {
     financing: false,
   },
 
-  // ── Services (short list for forms and footer) ──
+  // ── Services (short list for footer) ──
   primaryServices: [
     "House Washing",
     "Roof Soft Washing",
@@ -89,6 +89,21 @@ export const business = {
     "Commercial Building Washing",
     "Deck & Wood Staining",
     "Exterior & Interior Painting",
+  ],
+
+  // ── Complete service dropdown options for all quote & contact forms ──
+  formServices: [
+    "House Washing",
+    "Roof Soft Washing",
+    "Driveway & Concrete Cleaning",
+    "Gutter Cleaning",
+    "Window Cleaning",
+    "Patio Cleaning",
+    "Deck & Wood Staining",
+    "Commercial Building Washing",
+    "Commercial / HOA / Fleet",
+    "Exterior & Interior Painting",
+    "Other / Not sure",
   ],
 
   // ── Home page FAQs ──

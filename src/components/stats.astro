@@ -4,10 +4,16 @@ import { business } from "@/config/business";
 
 const metrics = [
   {
-    value: business.stats.jobsCompleted,
+    value: business.stats.fleetVehiclesSingleProject,
     suffix: "+",
-    label: "Properties Restored",
-    icon: "lucide:home",
+    label: "Vehicles in One Fleet Project",
+    icon: "lucide:truck",
+  },
+  {
+    value: business.stats.servicesOffered,
+    suffix: "",
+    label: "Residential & Commercial Services",
+    icon: "lucide:layers",
   },
   {
     value: business.stats.citiesServed,
@@ -16,21 +22,16 @@ const metrics = [
     icon: "lucide:map-pin",
   },
   {
-    value: business.stats.yearsInBusiness,
-    suffix: "+",
-    label: "Years Serving Perrysburg",
+    value: business.yearFounded,
+    suffix: "",
+    label: "Serving Perrysburg & Toledo Since",
     icon: "lucide:calendar-check",
-  },
-  {
-    value: business.stats.satisfactionRate,
-    suffix: "%",
-    label: "Client Recommendation",
-    icon: "lucide:award",
+    noComma: true,
   },
 ];
 ---
 
-<section class="py-20 lg:py-24 bg-white">
+<section class="py-16 lg:py-20 bg-white border-t border-neutral-200/80">
   <div class="max-w-[1440px] 2xl:max-w-[1600px] mx-auto px-5 sm:px-6 lg:px-10">
     <dl class="grid grid-cols-2 lg:grid-cols-4 gap-y-10 gap-x-6 lg:divide-x lg:divide-neutral-200">
       {metrics.map((stat, i) => (
@@ -44,9 +45,13 @@ const metrics = [
             <span>{stat.label}</span>
           </dt>
           <dd class="order-first font-heading font-bold text-4xl sm:text-5xl lg:text-6xl text-primary-900 leading-none tracking-tight">
-            <span data-counter={stat.value} data-suffix={stat.suffix}>
-              {stat.value.toLocaleString()}{stat.suffix}
-            </span>
+            {stat.noComma ? (
+              <span>{stat.value}</span>
+            ) : (
+              <span data-counter={stat.value} data-suffix={stat.suffix}>
+                {stat.value.toLocaleString()}{stat.suffix}
+              </span>
+            )}
           </dd>
         </div>
       ))}

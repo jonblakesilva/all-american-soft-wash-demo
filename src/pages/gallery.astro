@@ -5,149 +5,10 @@ import FaqAccordion from "@/components/faqaccordion.astro";
 import Cta from "@/components/cta.astro";
 import { Icon } from "astro-icon/components";
 import { business } from "@/config/business";
+import { projectsData } from "@/data/projects";
 
-// Verified matched Before & After pairs uploaded from real local jobs
-const beforeAfterPairs = [
-  {
-    title: "Vinyl Siding House Soft Wash",
-    location: "Maumee & Toledo, OH",
-    caption: "Green algae and mildew lifted gently from north-facing vinyl siding with low-pressure soft washing.",
-    before: "/images/work/siding-house-wash-before.webp",
-    after: "/images/work/siding-house-wash-after.webp",
-    serviceHref: "/services/house-washing",
-    category: "residential",
-  },
-  {
-    title: "Residential Driveway Surface Cleaning",
-    location: "Maumee, OH",
-    caption: "Commercial rotary surface cleaning erased winter grime and dark organic staining in about two hours.",
-    before: "/images/work/driveway-wash-before.webp",
-    after: "/images/work/driveway-wash-after.webp",
-    serviceHref: "/services/driveway-washing",
-    category: "residential",
-  },
-  {
-    title: "Brick Retaining Wall & Apron Soft Wash",
-    location: "Toledo & Perrysburg, OH",
-    caption: "Thick black biofilm and moss cleared from brick retaining walls and concrete curbing without etching mortar.",
-    before: "/images/work/brick-wall-before-1.webp",
-    after: "/images/work/brick-wall-after-1.webp",
-    serviceHref: "/services/patio-cleaning",
-    category: "residential",
-  },
-  {
-    title: "Brick Wall Side-Elevation Restoration",
-    location: "Toledo, OH",
-    caption: "Deep-pore brick cleaning along shaded driveway borders while keeping adjacent lawn and shrubs safe.",
-    before: "/images/work/brick-wall-before-2.webp",
-    after: "/images/work/brick-wall-after-2.webp",
-    serviceHref: "/services/house-washing",
-    category: "residential",
-  },
-  {
-    title: "Deck Washing & Penetrating Wood Stain",
-    location: "Perrysburg & Maumee, OH",
-    caption: "Freshly washed and brightened wood decking finished with rich penetrating stain for multi-season UV protection.",
-    before: "/images/work/deck-washed-before-stain.webp",
-    after: "/images/work/deck-stained-after.webp",
-    serviceHref: "/services/wood-staining",
-    category: "wood",
-  },
-  {
-    title: "Commercial Storefront & Sidewalk Wash",
-    location: "Toledo & Sylvania, OH",
-    caption: "Off-hours retail walkway and entryway cleaning for Jersey Mike's and adjacent storefront suites.",
-    before: "/images/work/storefront-jersey-mikes-1.webp",
-    after: "/images/work/storefront-jersey-mikes-2.webp",
-    serviceHref: "/services/storefront-washing",
-    category: "commercial",
-    isDualAfter: true,
-  },
-];
-
-const projects = [
-  {
-    src: "/images/all-american-roof-before-after.webp",
-    alt: "Before and after roof soft washing project by All American Soft Wash LLC",
-    title: "Roof Soft Washing Before & After",
-    location: "Toledo & Perrysburg, OH",
-    caption: "No-pressure roof soft wash removing heavy black algae streaks while preserving shingle granules.",
-    category: "residential",
-    serviceHref: "/services/roof-cleaning",
-  },
-  {
-    src: "/images/all-american-truck-before-after.webp",
-    alt: "Before and after commercial tanker truck washing removing winter road salt in Toledo, Ohio",
-    title: "Commercial Tanker & Fleet Wash",
-    location: "Toledo, OH",
-    caption: "Winter road salt and brine neutralized safely on commercial tanker and fleet vehicles.",
-    category: "commercial",
-    serviceHref: "/services/truck-washing",
-  },
-  {
-    src: "/images/all-american-truck-trailer.webp",
-    alt: "All American Soft Wash LLC wrapped service truck and commercial soft wash trailer in Perrysburg, Ohio",
-    title: "Commercial Soft Wash Rig On Site",
-    location: "Perrysburg, OH",
-    caption: "Self-contained commercial proportioning rig serving residential and commercial jobs across 11 cities.",
-    category: "residential",
-    serviceHref: "/about",
-  },
-  {
-    src: "/images/work/roof-soft-wash-after.webp",
-    alt: "Clean shingle roof after soft washing in Perrysburg, Ohio by All American Soft Wash LLC",
-    title: "Shingle Roof Soft Wash",
-    location: "Perrysburg, OH",
-    caption: "Treated roof showing spotless gray shingles and clean ridge vents with zero pressure damage.",
-    category: "residential",
-    serviceHref: "/services/roof-cleaning",
-  },
-  {
-    src: "/images/work/roof-soft-wash-detail.webp",
-    alt: "Close-up shingle roof soft wash detail in Toledo, Ohio",
-    title: "Roof Soft Wash Close-Up",
-    location: "Toledo, OH",
-    caption: "Manufacturer-safe low-pressure chemistry clears moss and lichen without dislodging granules.",
-    category: "residential",
-    serviceHref: "/services/roof-cleaning",
-  },
-  {
-    src: "/images/all-american-project-toledo-truck.webp",
-    alt: "Large-scale 1,500-vehicle commercial fleet washing in Toledo, Ohio by All American Soft Wash LLC",
-    title: "1,500-Vehicle Fleet Wash & Detail",
-    location: "Toledo, OH",
-    caption: "Crew vacuumed interiors and washed exteriors across 1,500 commercial vehicles on site.",
-    category: "commercial",
-    serviceHref: "/services/truck-washing",
-  },
-  {
-    src: "/images/all-american-commercial-building-washing-toledo.webp",
-    alt: "Commercial apartment and industrial building soft washing in Toledo and Perrysburg, Ohio",
-    title: "Multi-Unit & Steel Plant Washing",
-    location: "Toledo & Perrysburg, OH",
-    caption: "Commercial exterior soft washing including multi-story apartments and no-drain Toledo steel facilities.",
-    category: "commercial",
-    serviceHref: "/services/building-washing",
-  },
-  {
-    src: "/images/all-american-wood-staining-toledo.webp",
-    alt: "Cedar pergola and wood staining in Sylvania, Ohio by All American Soft Wash LLC",
-    title: "Pergola & Exterior Wood Staining",
-    location: "Sylvania, OH",
-    caption: "Fresh penetrating stain coat applied to a backyard cedar pergola after gentle wood brightening.",
-    category: "wood",
-    serviceHref: "/services/wood-staining",
-  },
-  {
-    src: "/images/all-american-exterior-painting-toledo.webp",
-    alt: "Exterior residential painting in Perrysburg, Ohio by All American Soft Wash LLC",
-    title: "Prep-First Exterior Home Painting",
-    location: "Perrysburg, OH",
-    caption: "Full exterior painting backed by soft wash surface prep for crisp, lasting coverage.",
-    category: "wood",
-    serviceHref: "/services/exterior-painting",
-  },
-];
+const beforeAfterPairs = projectsData.filter((p) => p.beforeImage && p.afterImage);
+const singleProjects = projectsData.filter((p) => !p.beforeImage || !p.afterImage);
 
 const categories = [
   { id: "all", label: "All Projects" },
@@ -181,10 +42,10 @@ const galleryFaqs = [
           Our Work Portfolio
         </p>
         <h1 class="font-heading text-4xl sm:text-5xl font-bold text-primary-900 leading-[1.06] tracking-[-0.025em]">
-          Completed Projects Across Toledo & Northwest Ohio
+          Completed Projects Across Toledo &amp; Northwest Ohio
         </h1>
         <p class="text-neutral-600 text-base sm:text-lg mt-4 leading-relaxed">
-          Verified side-by-side transformations, residential soft washes, wood restorations, commercial storefronts, and job-site videos.
+          Tap any project to see the city, what the customer needed, and what our crew did.
         </p>
       </div>
 
@@ -222,20 +83,21 @@ const galleryFaqs = [
 
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {beforeAfterPairs.map((pair) => (
-          <article
+          <a
+            href={`/projects/${pair.slug}`}
             data-category={pair.category}
-            class="project-card overflow-hidden rounded-2xl bg-white ring-1 ring-neutral-200/90 shadow-xs flex flex-col"
+            class="project-card group overflow-hidden rounded-2xl bg-white ring-1 ring-neutral-200/90 shadow-xs hover:shadow-[var(--shadow-card-hover)] transition-shadow flex flex-col"
           >
             <div class="grid grid-cols-2 gap-0.5 bg-neutral-200">
               <div class="relative aspect-[4/3] bg-neutral-100 overflow-hidden">
                 <img
-                  src={pair.before}
-                  alt={`${pair.title} ${pair.isDualAfter ? "view 1" : "before cleaning"} in ${pair.location}`}
+                  src={pair.beforeImage}
+                  alt={`${pair.title} ${pair.isDualAfter ? "view 1" : "before cleaning"} in ${pair.city}`}
                   width="640"
                   height="480"
                   loading="lazy"
                   decoding="async"
-                  class="h-full w-full object-cover"
+                  class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                 />
                 {!pair.isDualAfter && (
                   <span class="absolute top-3 left-3 bg-primary-900/85 text-white text-[11px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-md backdrop-blur-xs">
@@ -245,13 +107,13 @@ const galleryFaqs = [
               </div>
               <div class="relative aspect-[4/3] bg-neutral-100 overflow-hidden">
                 <img
-                  src={pair.after}
-                  alt={`${pair.title} ${pair.isDualAfter ? "view 2" : "after cleaning"} in ${pair.location}`}
+                  src={pair.afterImage}
+                  alt={`${pair.title} ${pair.isDualAfter ? "view 2" : "after cleaning"} in ${pair.city}`}
                   width="640"
                   height="480"
                   loading="lazy"
                   decoding="async"
-                  class="h-full w-full object-cover"
+                  class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                 />
                 {!pair.isDualAfter && (
                   <span class="absolute top-3 right-3 bg-accent-600 text-white text-[11px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-md shadow-xs">
@@ -262,22 +124,23 @@ const galleryFaqs = [
             </div>
             <div class="p-6 flex items-start justify-between gap-4">
               <div>
-                <h3 class="font-heading font-bold text-xl text-primary-900">{pair.title}</h3>
-                <p class="text-neutral-600 text-sm mt-1.5 leading-relaxed">{pair.caption}</p>
+                <h3 class="font-heading font-bold text-xl text-primary-900 group-hover:text-accent-700 transition-colors">
+                  {pair.title}
+                </h3>
+                <p class="text-neutral-600 text-sm mt-1.5 leading-relaxed">{pair.summary}</p>
                 <p class="text-neutral-500 text-xs font-medium mt-2.5 flex items-center gap-1.5">
                   <Icon name="lucide:map-pin" class="w-3.5 h-3.5 text-accent-600 shrink-0" />
-                  {pair.location}
+                  {pair.city}
                 </p>
               </div>
-              <a
-                href={pair.serviceHref}
-                aria-label={`View ${pair.title} service`}
-                class="grid h-9 w-9 place-items-center rounded-xl bg-neutral-100 hover:bg-accent-600 text-primary-900 hover:text-white transition-colors shrink-0"
+              <span
+                aria-hidden="true"
+                class="grid h-9 w-9 place-items-center rounded-xl bg-neutral-100 group-hover:bg-accent-600 text-primary-900 group-hover:text-white transition-colors shrink-0"
               >
                 <Icon name="lucide:arrow-up-right" class="w-4 h-4" />
-              </a>
+              </span>
             </div>
-          </article>
+          </a>
         ))}
       </div>
     </div>
@@ -293,16 +156,16 @@ const galleryFaqs = [
       </div>
 
       <div id="project-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {projects.map((item) => (
+        {singleProjects.map((item) => (
           <a
-            href={item.serviceHref}
+            href={`/projects/${item.slug}`}
             data-category={item.category}
             class="project-card group card-lift flex flex-col overflow-hidden rounded-2xl bg-neutral-50 ring-1 ring-neutral-200/90"
           >
             <div class="aspect-[4/3] overflow-hidden bg-neutral-100">
               <img
-                src={item.src}
-                alt={item.alt}
+                src={item.image}
+                alt={item.imageAlt}
                 width="900"
                 height="675"
                 loading="lazy"
@@ -315,12 +178,12 @@ const galleryFaqs = [
                 <h3 class="font-heading font-bold text-lg text-primary-900 group-hover:text-accent-700 transition-colors">
                   {item.title}
                 </h3>
-                <p class="text-neutral-600 text-xs sm:text-sm mt-1.5 leading-relaxed">{item.caption}</p>
+                <p class="text-neutral-600 text-xs sm:text-sm mt-1.5 leading-relaxed">{item.summary}</p>
               </div>
               <div class="mt-4 pt-3 border-t border-neutral-200/80 flex items-center justify-between">
                 <span class="text-neutral-500 text-xs font-medium flex items-center gap-1.5">
                   <Icon name="lucide:map-pin" class="w-3.5 h-3.5 text-accent-600 shrink-0" />
-                  {item.location}
+                  {item.city}
                 </span>
                 <Icon name="lucide:arrow-up-right" class="w-4 h-4 text-neutral-400 group-hover:text-accent-600 shrink-0" />
               </div>
@@ -331,7 +194,7 @@ const galleryFaqs = [
     </div>
   </section>
 
-  <VideoShowcase />
+  <VideoShowcase heading="Field Videos From All Services" />
 
   <section class="py-20 bg-neutral-50 border-t border-neutral-200/80">
     <div class="max-w-[1440px] 2xl:max-w-[1600px] mx-auto px-5 sm:px-6 lg:px-10">

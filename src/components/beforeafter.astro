@@ -1,110 +1,111 @@
 ---
 import { Icon } from "astro-icon/components";
+import { projectsData } from "@/data/projects";
 
-const featuredJobs = [
-  {
-    title: "Roof Soft Washing Before & After",
-    location: "Northwest Ohio",
-    serviceHref: "/services/roof-cleaning",
-    image: "/images/all-american-roof-before-after.webp",
-    alt: "Before and after roof soft washing removing black streaks by All American Soft Wash LLC",
-  },
-  {
-    title: "Commercial Tanker & Fleet Washing",
-    location: "Toledo, OH",
-    serviceHref: "/services/truck-washing",
-    image: "/images/all-american-truck-before-after.webp",
-    alt: "Before and after commercial tanker truck washing removing winter road salt by All American Soft Wash LLC",
-  },
-  {
-    title: "Commercial-Grade Soft Wash Rig",
-    location: "Perrysburg, OH",
-    serviceHref: "/about",
-    image: "/images/all-american-truck-trailer.webp",
-    alt: "All American Soft Wash LLC wrapped truck and commercial soft wash trailer parked in Perrysburg, Ohio",
-  },
-];
+const roofJob = projectsData.find((p) => p.slug === "roof-soft-washing-toledo")!;
+const fleetJob = projectsData.find((p) => p.slug === "1500-vehicle-fleet-wash-toledo")!;
+const brickJob = projectsData.find((p) => p.slug === "brick-retaining-wall-toledo")!;
 ---
 
-<section class="py-24 lg:py-32 bg-neutral-50 border-t border-neutral-200/80">
+<section class="py-16 lg:py-24 bg-neutral-50 border-b border-neutral-200/80">
   <div class="max-w-[1440px] 2xl:max-w-[1600px] mx-auto px-5 sm:px-6 lg:px-10">
-    <div class="max-w-2xl" data-aos="fade-up">
-      <h2 class="font-heading text-3xl sm:text-4xl lg:text-5xl font-bold text-primary-900 leading-[1.06] tracking-[-0.025em]">
-        Real Transformations Across Northwest Ohio
-      </h2>
-      <p class="text-neutral-600 text-base sm:text-lg mt-4 leading-relaxed">
-        Verified residential roof restorations, winter-brine fleet washes, and commercial projects completed by our Perrysburg crew.
-      </p>
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4" data-aos="fade-up">
+      <div class="max-w-2xl">
+        <h2 class="font-heading text-3xl sm:text-4xl lg:text-5xl font-bold text-primary-900 leading-[1.06] tracking-[-0.025em]">
+          Recent jobs around Toledo
+        </h2>
+        <p class="text-neutral-600 text-base sm:text-lg mt-3 leading-relaxed">
+          Tap any project below to see the city, what the customer needed, and how our crew cleaned it.
+        </p>
+      </div>
+      <a
+        href="/gallery"
+        class="inline-flex items-center gap-2 text-accent-700 font-semibold hover:text-accent-800 transition-colors text-sm sm:text-base shrink-0"
+      >
+        See all completed jobs
+        <Icon name="lucide:arrow-right" class="w-4 h-4" />
+      </a>
     </div>
 
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mt-14">
-      <!-- Featured Left Vertical/Square Before & After -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mt-10">
+      <!-- Lead Left: Large Roof Wash Before & After -->
       <a
-        href={featuredJobs[0].serviceHref}
+        href={`/projects/${roofJob.slug}`}
         data-media-reveal
-        class="group relative overflow-hidden rounded-2xl bg-primary-900 lg:col-span-6 min-h-[26rem] lg:min-h-[38rem] ring-1 ring-neutral-200/80"
+        class="group flex flex-col overflow-hidden rounded-2xl bg-white lg:col-span-7 ring-1 ring-neutral-200/90 shadow-[var(--shadow-card)] hover:shadow-[var(--shadow-card-hover)] transition-shadow duration-300"
       >
-        <img
-          src={featuredJobs[0].image}
-          alt={featuredJobs[0].alt}
-          width="1200"
-          height="1500"
-          loading="lazy"
-          decoding="async"
-          class="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-        />
-        <div
-          class="absolute inset-x-0 bottom-0 p-6 pt-20"
-          style="background: linear-gradient(180deg, transparent 0%, rgba(11,19,36,0.85) 100%);"
-        >
-          <p class="font-heading text-white text-2xl font-bold leading-snug">{featuredJobs[0].title}</p>
-          <p class="text-white/80 text-sm mt-1 flex items-center gap-1.5">
-            <Icon name="lucide:map-pin" class="w-3.5 h-3.5 text-accent-300 shrink-0" />
-            {featuredJobs[0].location}
-          </p>
+        <div class="relative aspect-[4/3] sm:aspect-[16/11] overflow-hidden bg-neutral-200">
+          <img
+            src={roofJob.image}
+            alt={roofJob.imageAlt}
+            width="1200"
+            height="900"
+            loading="lazy"
+            decoding="async"
+            class="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+          />
+          <span class="absolute top-4 left-4 rounded-full bg-primary-900/90 text-white text-xs font-semibold px-3 py-1 backdrop-blur-xs">
+            Before &amp; After · {roofJob.city}
+          </span>
+        </div>
+        <div class="p-6 sm:p-7 flex-1 flex flex-col justify-between">
+          <div>
+            <h3 class="font-heading text-2xl font-bold text-primary-900 group-hover:text-accent-700 transition-colors">
+              {roofJob.title}
+            </h3>
+            <p class="text-neutral-600 text-sm sm:text-base mt-2.5 leading-relaxed">
+              <strong class="text-primary-900 font-semibold">Need:</strong> {roofJob.customerNeeded}
+            </p>
+            <p class="text-neutral-600 text-sm sm:text-base mt-2 leading-relaxed">
+              <strong class="text-primary-900 font-semibold">What we did:</strong> {roofJob.crewDid}
+            </p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-neutral-100 flex items-center justify-between text-sm font-semibold text-accent-700">
+            <span>Open full roof job</span>
+            <Icon name="lucide:arrow-up-right" class="w-4 h-4" />
+          </div>
         </div>
       </a>
 
-      <!-- Right 2 Stacked Transformations -->
-      <div class="lg:col-span-6 grid grid-cols-1 gap-6">
-        {featuredJobs.slice(1).map((job) => (
+      <!-- Right Column: 1,500-Vehicle Fleet Project + Brick Wall Soft Wash -->
+      <div class="lg:col-span-5 flex flex-col gap-6">
+        {[fleetJob, brickJob].map((job) => (
           <a
-            href={job.serviceHref}
+            href={`/projects/${job.slug}`}
             data-media-reveal
-            class="group relative overflow-hidden rounded-2xl bg-primary-900 min-h-[18rem] ring-1 ring-neutral-200/80"
+            class="group flex flex-col overflow-hidden rounded-2xl bg-white flex-1 ring-1 ring-neutral-200/90 shadow-[var(--shadow-card)] hover:shadow-[var(--shadow-card-hover)] transition-shadow duration-300"
           >
-            <img
-              src={job.image}
-              alt={job.alt}
-              width="1200"
-              height="900"
-              loading="lazy"
-              decoding="async"
-              class="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-            />
-            <div
-              class="absolute inset-x-0 bottom-0 p-6 pt-20"
-              style="background: linear-gradient(180deg, transparent 0%, rgba(11,19,36,0.85) 100%);"
-            >
-              <p class="font-heading text-white text-xl font-bold leading-snug">{job.title}</p>
-              <p class="text-white/80 text-sm mt-1 flex items-center gap-1.5">
-                <Icon name="lucide:map-pin" class="w-3.5 h-3.5 text-accent-300 shrink-0" />
-                {job.location}
-              </p>
+            <div class="relative aspect-[16/9] overflow-hidden bg-neutral-200">
+              <img
+                src={job.image}
+                alt={job.imageAlt}
+                width="900"
+                height="506"
+                loading="lazy"
+                decoding="async"
+                class="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+              />
+              <span class="absolute top-3 left-3 rounded-full bg-primary-900/90 text-white text-xs font-semibold px-3 py-1 backdrop-blur-xs">
+                {job.city}
+              </span>
+            </div>
+            <div class="p-5 sm:p-6 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="font-heading text-xl font-bold text-primary-900 group-hover:text-accent-700 transition-colors">
+                  {job.title}
+                </h3>
+                <p class="text-neutral-600 text-sm mt-2 leading-relaxed">
+                  {job.summary}
+                </p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-neutral-100 flex items-center justify-between text-xs font-semibold text-accent-700">
+                <span>View job details</span>
+                <Icon name="lucide:arrow-up-right" class="w-4 h-4" />
+              </div>
             </div>
           </a>
         ))}
       </div>
-    </div>
-
-    <div class="mt-10 flex flex-wrap items-center gap-6" data-aos="fade-up">
-      <a
-        href="/gallery"
-        class="inline-flex items-center gap-2 text-accent-700 font-semibold hover:text-accent-800 transition-colors text-sm sm:text-base"
-      >
-        View full photo & video gallery
-        <Icon name="lucide:arrow-right" class="w-4 h-4" />
-      </a>
     </div>
   </div>
 </section>
