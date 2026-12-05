@@ -15,7 +15,7 @@ const pillars = [
   {
     icon: "lucide:building-2",
     label: "Residential & Commercial",
-    sub: "Private estates, apartments, storefronts, and fleets",
+    sub: "Private estates, apartments, HOAs, storefronts, and fleets",
   },
   {
     icon: "lucide:map-pin",
@@ -25,16 +25,16 @@ const pillars = [
 ];
 ---
 
-<section class="border-y border-neutral-200/80 bg-neutral-50/70 py-10">
+<section class="border-b border-neutral-200/90 bg-neutral-50 py-10">
   <div class="max-w-[1440px] mx-auto px-6 lg:px-10">
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-10">
       {pillars.map((item, i) => (
         <div class="group flex items-start gap-3.5" data-aos="fade-up" data-aos-delay={i * 70}>
-          <div class="shrink-0 grid h-10 w-10 place-items-center rounded-xl bg-white text-accent-600 ring-1 ring-neutral-200/90 shadow-xs">
+          <div class="shrink-0 grid h-11 w-11 place-items-center rounded-xl bg-white text-accent-600 ring-1 ring-neutral-200 shadow-xs">
             <Icon name={item.icon} class="w-5 h-5" />
           </div>
           <div>
-            <div class="font-heading font-semibold text-primary-900 text-sm leading-snug">
+            <div class="font-heading font-bold text-primary-900 text-sm leading-snug">
               {item.label}
             </div>
             <p class="text-neutral-600 text-xs mt-1 leading-relaxed">

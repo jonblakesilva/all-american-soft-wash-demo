@@ -3,48 +3,48 @@
 @plugin '@tailwindcss/typography';
 
 @theme {
-  /* Typography: Outfit + Bricolage Grotesque (Architectural Sans, zero Inter) */
+  /* Typography: Bricolage Grotesque + Outfit (Architectural Sans, zero Inter) */
   --font-sans:
     "Outfit Variable", Outfit, ui-sans-serif, system-ui, sans-serif,
     "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
   --font-heading:
     "Bricolage Grotesque Variable", "Outfit Variable", Outfit, ui-sans-serif, system-ui, sans-serif;
 
-  /* ── Primary: Architectural Obsidian Navy ── */
-  --color-primary-50:  #F4F7FB;
-  --color-primary-100: #E6EDF7;
-  --color-primary-200: #CBD8EC;
-  --color-primary-300: #9BB4DA;
-  --color-primary-400: #6487BF;
-  --color-primary-500: #3A619F;
-  --color-primary-600: #26477E;
-  --color-primary-700: #1B3460;
-  --color-primary-800: #132342;
-  --color-primary-900: #0B1324;
+  /* ── Primary: Heritage Midnight Navy (matched to All American Soft Wash truck & shield) ── */
+  --color-primary-50:  #F2F6FC;
+  --color-primary-100: #E2ECF8;
+  --color-primary-200: #C4D7F0;
+  --color-primary-300: #8EB3E2;
+  --color-primary-400: #5588CF;
+  --color-primary-500: #2C5EA8;
+  --color-primary-600: #1D4584;
+  --color-primary-700: #143264;
+  --color-primary-800: #0D234A;
+  --color-primary-900: #08162E;
 
-  /* ── Accent: Architectural Cobalt (Single locked accent across entire site) ── */
-  --color-accent-50:  #EFF6FF;
-  --color-accent-100: #DBEAFE;
-  --color-accent-200: #BFDBFE;
-  --color-accent-300: #93C5FD;
-  --color-accent-400: #60A5FA;
-  --color-accent-500: #2563EB;
-  --color-accent-600: #1D4ED8;
-  --color-accent-700: #1E40AF;
-  --color-accent-800: #1E3A8A;
-  --color-accent-900: #172554;
+  /* ── Accent: Luxury Heritage Crimson (matched to truck stripe & shield banner, WCAG AAA with white) ── */
+  --color-accent-50:  #FEF2F2;
+  --color-accent-100: #FEE2E2;
+  --color-accent-200: #FECACA;
+  --color-accent-300: #FCA5A5;
+  --color-accent-400: #F87171;
+  --color-accent-500: #DC2626;
+  --color-accent-600: #C41E2A;
+  --color-accent-700: #A31621;
+  --color-accent-800: #88131E;
+  --color-accent-900: #6E1019;
 
-  /* ── Neutral: Cool Architectural Alabaster & Slate ── */
-  --color-neutral-50:  #F8FAFC;
-  --color-neutral-100: #F1F5F9;
-  --color-neutral-200: #E2E8F0;
-  --color-neutral-300: #CBD5E1;
-  --color-neutral-400: #94A3B8;
-  --color-neutral-500: #64748B;
-  --color-neutral-600: #475569;
-  --color-neutral-700: #334155;
-  --color-neutral-800: #1E293B;
-  --color-neutral-900: #0F172A;
+  /* ── Neutral: Crisp Architectural Porcelain & Cool Slate ── */
+  --color-neutral-50:  #F7F9FC;
+  --color-neutral-100: #EFF3F8;
+  --color-neutral-200: #DDE5F0;
+  --color-neutral-300: #C5D1E0;
+  --color-neutral-400: #8FA0B8;
+  --color-neutral-500: #5F718A;
+  --color-neutral-600: #46556B;
+  --color-neutral-700: #313E52;
+  --color-neutral-800: #1C2738;
+  --color-neutral-900: #0D1522;
 
   /* ── Functional ── */
   --color-success:       #15803D;
@@ -61,11 +61,11 @@
   --radius-xl:  16px;
   --radius-2xl: 24px;
 
-  /* ── Tinted Architectural Shadows (zero pure-black shadows on light backgrounds) ── */
-  --shadow-card:       0 1px 2px 0 rgb(11 19 36 / 0.05), 0 4px 16px -4px rgb(11 19 36 / 0.06);
-  --shadow-card-hover: 0 18px 40px -12px rgb(11 19 36 / 0.14), 0 6px 16px -6px rgb(11 19 36 / 0.08);
-  --shadow-nav:        0 8px 30px -10px rgb(11 19 36 / 0.10);
-  --shadow-glow:       0 0 0 3px rgb(37 99 235 / 0.28);
+  /* ── Tinted Navy Architectural Shadows ── */
+  --shadow-card:       0 1px 2px 0 rgb(8 22 46 / 0.05), 0 6px 20px -6px rgb(8 22 46 / 0.08);
+  --shadow-card-hover: 0 20px 44px -14px rgb(8 22 46 / 0.16), 0 6px 18px -6px rgb(8 22 46 / 0.08);
+  --shadow-nav:        0 8px 30px -10px rgb(8 22 46 / 0.12);
+  --shadow-glow:       0 0 0 3px rgb(196 30 42 / 0.28);
 }
 
 @layer base {
@@ -110,10 +110,10 @@
 }
 
 .hero-1 { animation: fadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.05s both; }
-.hero-2 { animation: fadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.16s both; }
-.hero-3 { animation: fadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.28s both; }
-.hero-4 { animation: fadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.38s both; }
-.hero-card { animation: scaleIn 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.18s both; }
+.hero-2 { animation: fadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both; }
+.hero-3 { animation: fadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.25s both; }
+.hero-4 { animation: fadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.35s both; }
+.hero-card { animation: scaleIn 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both; }
 
 @media (prefers-reduced-motion: reduce) {
   .hero-1, .hero-2, .hero-3, .hero-4, .hero-card {
@@ -121,19 +121,19 @@
   }
 }
 
-/* ── Sticky Glassmorphic Nav (Web frosted-glass approximation) ──── */
+/* ── Sticky Frosted-Glass Nav (Web frosted-glass approximation) ──── */
 #site-nav {
   position: sticky;
   top: 0;
   z-index: 50;
-  background: rgb(255 255 255 / 0.86);
+  background: rgb(255 255 255 / 0.90);
   backdrop-filter: blur(18px) saturate(160%);
   -webkit-backdrop-filter: blur(18px) saturate(160%);
-  border-bottom: 1px solid rgb(226 232 240 / 0.75);
+  border-bottom: 1px solid rgb(221 229 240 / 0.85);
   transition: box-shadow 0.25s ease, background-color 0.25s ease;
 }
 #site-nav.scrolled {
-  background: rgb(255 255 255 / 0.95);
+  background: rgb(255 255 255 / 0.97);
   box-shadow: var(--shadow-nav);
 }
 @media (prefers-reduced-transparency: reduce) {
@@ -144,19 +144,19 @@
   }
 }
 
-/* ── Frosted Surface Utility (Web glassmorphism approximation) ──── */
-.glass-surface {
-  background: rgb(255 255 255 / 0.88);
-  backdrop-filter: blur(16px) saturate(150%);
-  -webkit-backdrop-filter: blur(16px) saturate(150%);
-  border: 1px solid rgb(255 255 255 / 0.6);
+/* ── Hero Dark Frosted Glass Card (Web glassmorphism approximation) ─ */
+.hero-glass-card {
+  background: linear-gradient(145deg, rgb(8 22 46 / 0.82), rgb(8 22 46 / 0.68));
+  backdrop-filter: blur(22px) saturate(150%);
+  -webkit-backdrop-filter: blur(22px) saturate(150%);
+  border: 1px solid rgb(255 255 255 / 0.16);
   box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.7),
-    0 20px 45px -16px rgb(11 19 36 / 0.16);
+    inset 0 1px 0 rgb(255 255 255 / 0.18),
+    0 28px 64px -20px rgb(4 12 28 / 0.55);
 }
 @media (prefers-reduced-transparency: reduce) {
-  .glass-surface {
-    background: #ffffff;
+  .hero-glass-card {
+    background: #08162E;
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
   }
@@ -175,7 +175,7 @@ img { content-visibility: auto; }
   .group:hover svg[data-icon] { transform: none; }
 }
 
-/* High-contrast cobalt CTA buttons always use crisp white text (WCAG AA/AAA) */
+/* High-contrast crimson CTA buttons always use crisp white text */
 :is(a, button).bg-accent-600,
 :is(a, button).bg-accent-500 {
   color: #ffffff;
@@ -190,11 +190,11 @@ img { content-visibility: auto; }
   outline-offset: 3px;
 }
 
-/* Subtle architectural light sheen for dark anchor surfaces */
+/* Refined Heritage Navy + subtle crimson & ice-blue sheen for dark surfaces */
 .hero-glow {
   background-image:
-    radial-gradient(56rem 34rem at 90% -15%, color-mix(in srgb, var(--color-accent-500) 24%, transparent), transparent 62%),
-    radial-gradient(38rem 26rem at -10% 110%, color-mix(in srgb, var(--color-primary-500) 30%, transparent), transparent 60%);
+    radial-gradient(54rem 34rem at 92% -10%, color-mix(in srgb, var(--color-primary-500) 42%, transparent), transparent 62%),
+    radial-gradient(36rem 24rem at -8% 112%, color-mix(in srgb, var(--color-accent-600) 18%, transparent), transparent 58%);
 }
 
 /* Soft architectural lift for interactive cards */
