@@ -4,7 +4,7 @@ import { business } from "@/config/business";
 ---
 
 <section class="relative isolate overflow-hidden bg-primary-900 text-white min-h-[72dvh] lg:min-h-[78dvh] flex items-center">
-  <!-- Full-bleed Looping Hero Video with Static Poster Fallback (respects reduced motion) -->
+  <!-- Full-bleed Looping Hero Video on md+ with Fast WebP Poster on Mobile & Reduced Motion -->
   <video
     autoplay
     muted
@@ -12,7 +12,7 @@ import { business } from "@/config/business";
     playsinline
     preload="metadata"
     poster={business.heroImage}
-    class="motion-reduce:hidden absolute inset-0 -z-20 h-full w-full object-cover object-center"
+    class="hidden md:block motion-reduce:hidden absolute inset-0 -z-20 h-full w-full object-cover object-center"
     aria-hidden="true"
   >
     <source src="/videos/all-american-hero-bg.mp4" type="video/mp4" />
@@ -24,7 +24,7 @@ import { business } from "@/config/business";
     height="1000"
     fetchpriority="high"
     decoding="async"
-    class="hidden motion-reduce:block absolute inset-0 -z-20 h-full w-full object-cover object-center"
+    class="block md:hidden motion-reduce:block absolute inset-0 -z-20 h-full w-full object-cover object-center"
   />
 
   <!-- Directional Heritage Navy Scrim (keeps left copy crisp while letting the video shine) -->
