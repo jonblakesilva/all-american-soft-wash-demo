@@ -4,7 +4,19 @@ import { business } from "@/config/business";
 ---
 
 <section class="relative isolate overflow-hidden bg-primary-900 text-white min-h-[78dvh] lg:min-h-[82dvh] flex items-center">
-  <!-- Full-bleed Architectural Estate Photography -->
+  <!-- Full-bleed Looping Hero Video with Static Poster Fallback (respects reduced motion) -->
+  <video
+    autoplay
+    muted
+    loop
+    playsinline
+    preload="metadata"
+    poster={business.heroImage}
+    class="motion-reduce:hidden absolute inset-0 -z-20 h-full w-full object-cover object-center"
+    aria-hidden="true"
+  >
+    <source src="/videos/all-american-hero-bg.mp4" type="video/mp4" />
+  </video>
   <img
     src={business.heroImage}
     alt={business.heroImageAlt}
@@ -12,7 +24,7 @@ import { business } from "@/config/business";
     height="1000"
     fetchpriority="high"
     decoding="async"
-    class="absolute inset-0 -z-20 h-full w-full object-cover object-center scale-[1.01]"
+    class="hidden motion-reduce:block absolute inset-0 -z-20 h-full w-full object-cover object-center"
   />
 
   <!-- Directional Heritage Navy Cinematic Scrim (keeps left copy crisp while letting the estate shine) -->
