@@ -1,6 +1,7 @@
 ---
 import { SEO } from "astro-seo";
 import { ClientRouter } from "astro:transitions";
+import DemoBanner from "@/components/demobanner.astro";
 import ExitPopup from "@/components/exitpopup.astro";
 import Footer from "@/components/footer.astro";
 import MobileCallBar from "@/components/mobilecallbar.astro";
@@ -70,7 +71,10 @@ const makeDescription =
   <body class="bg-white text-neutral-900 antialiased selection:bg-accent-100 selection:text-accent-900">
     <!-- Top sentinel for IntersectionObserver-driven sticky nav shadow (zero scroll event listeners) -->
     <div id="nav-sentinel" class="h-px w-full pointer-events-none" aria-hidden="true"></div>
-    {!minimal && <Navbar />}
+    <div class="sticky top-0 z-50">
+      <DemoBanner />
+      {!minimal && <Navbar />}
+    </div>
     <main>
       <slot />
     </main>

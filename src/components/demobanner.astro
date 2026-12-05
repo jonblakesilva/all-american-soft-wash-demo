@@ -1,0 +1,40 @@
+---
+import { Icon } from "astro-icon/components";
+---
+
+<div
+  id="demo-banner"
+  role="region"
+  aria-label="Demo website notice"
+  class="bg-primary-950 text-white border-b border-white/10"
+>
+  <div class="max-w-[1440px] 2xl:max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-10 py-2">
+    <div class="flex flex-wrap items-center justify-center sm:justify-between gap-x-4 gap-y-1.5 text-center sm:text-left">
+      <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2 text-xs sm:text-sm text-white/90">
+        <span class="inline-flex items-center gap-1.5 rounded-full bg-accent-600/20 border border-accent-500/40 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-accent-300">
+          <span class="w-1.5 h-1.5 rounded-full bg-accent-400"></span>
+          Demo
+        </span>
+        <span>
+          This is a demo website. See the full system at
+          <a
+            href="https://theleadventure.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="font-semibold text-white underline decoration-white/40 underline-offset-2 hover:decoration-white transition-colors"
+          >theleadventure.com</a>.
+        </span>
+      </div>
+
+      <a
+        href="https://theleadventure.com"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-1.5 rounded-full bg-accent-600 hover:bg-accent-700 text-white text-xs font-semibold px-3.5 py-1.5 whitespace-nowrap shadow-sm transition-colors"
+      >
+        <span>See the Full System</span>
+        <Icon name="lucide:arrow-up-right" class="w-3.5 h-3.5 shrink-0" />
+      </a>
+    </div>
+  </div>
+</div>
