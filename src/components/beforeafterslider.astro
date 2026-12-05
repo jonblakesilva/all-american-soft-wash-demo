@@ -1,0 +1,244 @@
+---
+import { Icon } from "astro-icon/components";
+
+const slides = [
+  {
+    id: "siding",
+    label: "Vinyl Siding",
+    title: "Vinyl Siding House Soft Wash",
+    city: "Maumee & Toledo, OH",
+    caption: "Drag the handle to see green algae lifted cleanly from north-facing vinyl siding with low-pressure soft washing.",
+    before: "/images/work/siding-house-wash-before.webp",
+    after: "/images/work/siding-house-wash-after.webp",
+    projectHref: "/projects/vinyl-siding-house-soft-wash",
+  },
+  {
+    id: "driveway",
+    label: "Driveway Concrete",
+    title: "Residential Driveway Surface Cleaning",
+    city: "Maumee, OH",
+    caption: "Commercial rotary surface cleaning erased winter grime and dark organic staining in about two hours.",
+    before: "/images/work/driveway-wash-before.webp",
+    after: "/images/work/driveway-wash-after.webp",
+    projectHref: "/projects/driveway-surface-cleaning-maumee",
+  },
+  {
+    id: "brick",
+    label: "Brick Retaining Wall",
+    title: "Brick Retaining Wall & Apron Soft Wash",
+    city: "Toledo & Perrysburg, OH",
+    caption: "Low-pressure masonry soft washing dissolved black biofilm and moss without etching mortar joints.",
+    before: "/images/work/brick-wall-before-1.webp",
+    after: "/images/work/brick-wall-after-1.webp",
+    projectHref: "/projects/brick-retaining-wall-toledo",
+  },
+];
+---
+
+<section class="py-20 lg:py-28 bg-white border-t border-neutral-200/80">
+  <div class="max-w-[1440px] 2xl:max-w-[1600px] mx-auto px-5 sm:px-6 lg:px-10">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+
+      <!-- Left: Copy & Surface Switcher -->
+      <div class="lg:col-span-5" data-aos="fade-up">
+        <p class="text-accent-700 font-semibold text-xs uppercase tracking-[0.18em] mb-3">
+          Interactive Comparison
+        </p>
+        <h2 class="font-heading text-3xl sm:text-4xl lg:text-5xl font-bold text-primary-900 leading-[1.06] tracking-[-0.025em]">
+          Slide to See the Difference
+        </h2>
+        <p id="bas-caption" class="text-neutral-600 text-base sm:text-lg mt-4 leading-relaxed">
+          {slides[0].caption}
+        </p>
+
+        <!-- Surface Switcher Pills -->
+        <div class="flex flex-wrap gap-2 mt-6" role="tablist" aria-label="Choose before and after project">
+          {slides.map((s, idx) => (
+            <button
+              type="button"
+              data-bas-tab={idx}
+              data-title={s.title}
+              data-city={s.city}
+              data-caption={s.caption}
+              data-before={s.before}
+              data-after={s.after}
+              data-href={s.projectHref}
+              class:list={[
+                "px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all cursor-pointer",
+                idx === 0
+                  ? "bg-primary-900 text-white shadow-xs"
+                  : "bg-neutral-100 text-neutral-700 hover:bg-neutral-200",
+              ]}
+            >
+              {s.label}
+            </button>
+          ))}
+        </div>
+
+        <div class="mt-7 pt-6 border-t border-neutral-200 flex flex-wrap items-center gap-4">
+          <a
+            id="bas-project-link"
+            href={slides[0].projectHref}
+            class="inline-flex items-center gap-2 bg-accent-600 hover:bg-accent-700 text-white font-semibold px-6 h-12 rounded-xl text-sm transition-colors shadow-sm"
+          >
+            View Full Job Details
+            <Icon name="lucide:arrow-up-right" class="w-4 h-4" />
+          </a>
+          <a
+            href="/contact"
+            class="inline-flex items-center gap-2 text-primary-900 hover:text-accent-700 font-semibold text-sm transition-colors"
+          >
+            Get an Estimate
+            <Icon name="lucide:arrow-right" class="w-4 h-4" />
+          </a>
+        </div>
+      </div>
+
+      <!-- Right: Interactive Drag Slider -->
+      <div class="lg:col-span-7" data-aos="fade-up" data-aos-delay="100">
+        <div class="overflow-hidden rounded-2xl ring-1 ring-neutral-200 shadow-[var(--shadow-card)] bg-neutral-100">
+          <div
+            id="bas-stage"
+            class="relative aspect-[4/3] w-full select-none overflow-hidden bg-neutral-200"
+          >
+            <!-- After Image (Full Base Layer) -->
+            <img
+              id="bas-after-img"
+              src={slides[0].after}
+              alt={`${slides[0].title} after soft washing in ${slides[0].city}`}
+              width="1000"
+              height="750"
+              loading="lazy"
+              decoding="async"
+              class="absolute inset-0 h-full w-full object-cover pointer-events-none"
+            />
+
+            <!-- Before Image (Clipped Overlay) -->
+            <div
+              id="bas-before-wrap"
+              class="absolute inset-0 overflow-hidden pointer-events-none"
+              style="clip-path: inset(0 50% 0 0);"
+            >
+              <img
+                id="bas-before-img"
+                src={slides[0].before}
+                alt={`${slides[0].title} before soft washing in ${slides[0].city}`}
+                width="1000"
+                height="750"
+                loading="lazy"
+                decoding="async"
+                class="h-full w-full object-cover"
+              />
+            </div>
+
+            <!-- Corner Labels -->
+            <span class="absolute top-4 left-4 z-10 rounded-md bg-primary-900/90 text-white text-xs font-bold uppercase tracking-wider px-3 py-1 pointer-events-none shadow-xs">
+              Before
+            </span>
+            <span class="absolute top-4 right-4 z-10 rounded-md bg-accent-600 text-white text-xs font-bold uppercase tracking-wider px-3 py-1 pointer-events-none shadow-xs">
+              After
+            </span>
+
+            <!-- Divider Line + Drag Knob -->
+            <div
+              id="bas-divider"
+              class="absolute inset-y-0 z-10 w-0.5 bg-white shadow-[0_0_12px_rgba(0,0,0,0.45)] pointer-events-none"
+              style="left: 50%;"
+            >
+              <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 flex h-11 w-11 items-center justify-center rounded-full bg-white text-primary-900 shadow-lg ring-2 ring-primary-900/15">
+                <Icon name="lucide:move-horizontal" class="w-5 h-5" />
+              </div>
+            </div>
+
+            <!-- Accessible Full-Area Range Input -->
+            <input
+              id="bas-range"
+              type="range"
+              min="0"
+              max="100"
+              value="50"
+              aria-label="Drag to compare before and after photos"
+              class="absolute inset-0 z-20 h-full w-full cursor-ew-resize opacity-0 m-0"
+            />
+          </div>
+
+          <div class="bg-white px-5 py-3.5 flex flex-wrap items-center justify-between gap-2 border-t border-neutral-100">
+            <span id="bas-title" class="font-heading font-bold text-sm sm:text-base text-primary-900">
+              {slides[0].title}
+            </span>
+            <span id="bas-city" class="text-xs sm:text-sm text-neutral-500 flex items-center gap-1.5">
+              <Icon name="lucide:map-pin" class="w-3.5 h-3.5 text-accent-600 shrink-0" />
+              <span>{slides[0].city}</span>
+            </span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<script>
+  function initBeforeAfterSlider() {
+    const range = document.getElementById("bas-range") as HTMLInputElement | null;
+    const beforeWrap = document.getElementById("bas-before-wrap");
+    const divider = document.getElementById("bas-divider");
+    const beforeImg = document.getElementById("bas-before-img") as HTMLImageElement | null;
+    const afterImg = document.getElementById("bas-after-img") as HTMLImageElement | null;
+    const titleEl = document.getElementById("bas-title");
+    const cityEl = document.querySelector("#bas-city span");
+    const captionEl = document.getElementById("bas-caption");
+    const projectLink = document.getElementById("bas-project-link") as HTMLAnchorElement | null;
+    const tabs = document.querySelectorAll<HTMLButtonElement>("[data-bas-tab]");
+
+    if (!range || !beforeWrap || !divider) return;
+
+    function setPos(val: number) {
+      const clamped = Math.max(0, Math.min(100, val));
+      beforeWrap!.style.clipPath = `inset(0 ${100 - clamped}% 0 0)`;
+      divider!.style.left = `${clamped}%`;
+    }
+
+    range.addEventListener("input", () => setPos(Number(range.value)));
+    setPos(Number(range.value));
+
+    tabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        tabs.forEach((t) => {
+          const active = t === tab;
+          t.classList.toggle("bg-primary-900", active);
+          t.classList.toggle("text-white", active);
+          t.classList.toggle("shadow-xs", active);
+          t.classList.toggle("bg-neutral-100", !active);
+          t.classList.toggle("text-neutral-700", !active);
+        });
+
+        const title = tab.dataset.title || "";
+        const city = tab.dataset.city || "";
+        const caption = tab.dataset.caption || "";
+        const before = tab.dataset.before || "";
+        const after = tab.dataset.after || "";
+        const href = tab.dataset.href || "/gallery";
+
+        if (beforeImg) {
+          beforeImg.src = before;
+          beforeImg.alt = `${title} before soft washing in ${city}`;
+        }
+        if (afterImg) {
+          afterImg.src = after;
+          afterImg.alt = `${title} after soft washing in ${city}`;
+        }
+        if (titleEl) titleEl.textContent = title;
+        if (cityEl) cityEl.textContent = city;
+        if (captionEl) captionEl.textContent = caption;
+        if (projectLink) projectLink.href = href;
+
+        range.value = "50";
+        setPos(50);
+      });
+    });
+  }
+
+  document.addEventListener("astro:page-load", initBeforeAfterSlider);
+  initBeforeAfterSlider();
+</script>

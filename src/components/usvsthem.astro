@@ -1,0 +1,118 @@
+---
+import { Icon } from "astro-icon/components";
+import { business } from "@/config/business";
+
+const rows = [
+  {
+    feature: "Roof & Siding Cleaning Method",
+    us: "Low-pressure biodegradable soft washing that eliminates algae at the root without loosening shingle granules or forcing water behind siding.",
+    them: "High-pressure blasting that strips shingle granules, scars vinyl siding, and leaves algae spores behind to grow back fast.",
+  },
+  {
+    feature: "Plant & Landscape Protection",
+    us: "Full fresh-water pre-soak on shrubs, flower beds, and turf before washing, followed by a thorough post-wash rinse.",
+    them: "Little or no pre-soaking, risking scorched hedges, burned grass edges, and runoff damage.",
+  },
+  {
+    feature: "Driveways & Concrete Flatwork",
+    us: "Commercial rotary surface cleaners paired with organic pre-treatment for bright, even, streak-free concrete.",
+    them: "Narrow high-pressure wands that etch concrete and leave permanent zebra-stripe wand marks.",
+  },
+  {
+    feature: "Commercial & Fleet Capacity",
+    us: "Documented on-site capacity up to 1,500 vehicles in one fleet project plus no-drain industrial steel facilities.",
+    them: "Small residential rigs that struggle to scale for commercial lots, HOAs, or multi-story apartments.",
+  },
+  {
+    feature: "Estimates & Communication",
+    us: "Free itemized written estimates with the option to call or text photos directly to (419) 705-1144.",
+    them: "Vague phone guesses and surprise add-on fees once the crew arrives on site.",
+  },
+  {
+    feature: "Complete Exterior Care",
+    us: "One Perrysburg-based crew handles soft washing, roof cleaning, wood staining, concrete sealing, and painting.",
+    them: "Juggling three separate contractors to wash, stain, and touch up your exterior.",
+  },
+];
+---
+
+<section class="py-20 lg:py-28 bg-neutral-50 border-t border-neutral-200/80">
+  <div class="max-w-[1440px] 2xl:max-w-[1600px] mx-auto px-5 sm:px-6 lg:px-10">
+    <div class="max-w-2xl" data-aos="fade-up">
+      <p class="text-accent-700 font-semibold text-xs uppercase tracking-[0.18em] mb-3">
+        Why Homeowners &amp; Facility Managers Switch
+      </p>
+      <h2 class="font-heading text-3xl sm:text-4xl lg:text-5xl font-bold text-primary-900 leading-[1.06] tracking-[-0.025em]">
+        All American Soft Wash vs. Typical Pressure Washers
+      </h2>
+      <p class="text-neutral-600 text-base sm:text-lg mt-4 leading-relaxed">
+        Not every exterior wash protects your home the same way. Here is how our process compares to standard high-pressure crews.
+      </p>
+    </div>
+
+    <!-- Desktop & Mobile Responsive Comparison Table -->
+    <div class="mt-12 overflow-hidden rounded-2xl bg-white ring-1 ring-neutral-200/90 shadow-[var(--shadow-card)]" data-aos="fade-up" data-aos-delay="80">
+      <!-- Column Headers (md+) -->
+      <div class="hidden md:grid md:grid-cols-12 bg-primary-900 text-white">
+        <div class="md:col-span-3 px-6 py-4 text-xs font-bold uppercase tracking-wider text-white/75">
+          What Matters
+        </div>
+        <div class="md:col-span-5 px-6 py-4 text-sm font-heading font-bold flex items-center gap-2 bg-primary-800/80 border-x border-white/10">
+          <Icon name="lucide:shield-check" class="w-4 h-4 text-accent-400 shrink-0" />
+          {business.shortName}
+        </div>
+        <div class="md:col-span-4 px-6 py-4 text-sm font-heading font-semibold text-white/75">
+          Typical High-Pressure Crews
+        </div>
+      </div>
+
+      <!-- Rows -->
+      <div class="divide-y divide-neutral-200/90">
+        {rows.map((row) => (
+          <div class="grid grid-cols-1 md:grid-cols-12">
+            <div class="md:col-span-3 px-6 py-5 bg-neutral-50/70 md:bg-white font-heading font-bold text-sm sm:text-base text-primary-900 flex items-start">
+              {row.feature}
+            </div>
+
+            <div class="md:col-span-5 px-6 py-5 bg-primary-50/35 md:border-x md:border-neutral-200/80">
+              <div class="md:hidden text-[11px] font-bold uppercase tracking-wider text-primary-800 mb-1.5">
+                {business.shortName}
+              </div>
+              <div class="flex items-start gap-2.5 text-sm text-neutral-800 leading-relaxed">
+                <Icon name="lucide:check-circle-2" class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                <span>{row.us}</span>
+              </div>
+            </div>
+
+            <div class="md:col-span-4 px-6 py-5 bg-white">
+              <div class="md:hidden text-[11px] font-bold uppercase tracking-wider text-neutral-500 mb-1.5">
+                Typical High-Pressure Crews
+              </div>
+              <div class="flex items-start gap-2.5 text-sm text-neutral-500 leading-relaxed">
+                <Icon name="lucide:x-circle" class="w-4 h-4 text-red-500/80 shrink-0 mt-0.5" />
+                <span>{row.them}</span>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <div class="mt-8 flex flex-wrap items-center gap-4" data-aos="fade-up">
+      <a
+        href="/contact"
+        class="inline-flex items-center gap-2 bg-accent-600 hover:bg-accent-700 text-white font-semibold px-6 h-12 rounded-xl text-sm transition-colors shadow-sm"
+      >
+        Get a Free Written Estimate
+        <Icon name="lucide:arrow-right" class="w-4 h-4" />
+      </a>
+      <a
+        href="/tools/cost-estimator"
+        class="inline-flex items-center gap-2 text-primary-900 hover:text-accent-700 font-semibold text-sm transition-colors"
+      >
+        <Icon name="lucide:calculator" class="w-4 h-4 text-accent-600" />
+        See a Ballpark Price Now
+      </a>
+    </div>
+  </div>
+</section>
