@@ -7,8 +7,8 @@ shortDesc: "On-site fleet washing for box trucks, semis, trailers, and commercia
 icon: "lucide:truck"
 order: 19
 image:
-  src: "/images/all-american-truck-fleet-washing-toledo.webp"
-  alt: "Commercial truck and fleet washing in Toledo, Ohio by All American Soft Wash LLC"
+  src: "/images/all-american-truck-before-after.webp"
+  alt: "Before and after commercial tanker truck washing removing winter road salt in Toledo, Ohio by All American Soft Wash LLC"
 ---
 
 ## Keep Your Fleet Sharp and Protected From Road Salt

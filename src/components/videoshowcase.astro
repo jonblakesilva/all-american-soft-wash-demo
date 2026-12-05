@@ -1,0 +1,119 @@
+---
+import { Icon } from "astro-icon/components";
+
+const reels = [
+  {
+    title: "House & Roof Soft Wash",
+    caption: "Low-pressure biodegradable treatment restoring siding and shingles safely.",
+    src: "/videos/all-american-house-roof-wash.mp4",
+    poster: "/images/all-american-roof-before-after.webp",
+    href: "/services/house-washing",
+    serviceLabel: "House & Roof Wash",
+  },
+  {
+    title: "Poolside Soft Washing",
+    caption: "Plant- and pool-safe exterior cleaning around delicate outdoor living spaces.",
+    src: "/videos/all-american-pool-soft-wash.mp4",
+    poster: "/images/all-american-patio-cleaning-toledo.webp",
+    href: "/services/patio-cleaning",
+    serviceLabel: "Patio & Pool Care",
+  },
+  {
+    title: "Deck Washing & Brightening",
+    caption: "Gentle wood cleaning lifting years of algae and gray weathering evenly.",
+    src: "/videos/all-american-deck-washing.mp4",
+    poster: "/images/all-american-deck-cleaning-toledo.webp",
+    href: "/services/deck-cleaning",
+    serviceLabel: "Deck Cleaning",
+  },
+  {
+    title: "Driveway & Sidewalk Cleaning",
+    caption: "Commercial rotary surface cleaning clearing winter grime with zero streaks.",
+    src: "/videos/all-american-driveway-sidewalk-wash.mp4",
+    poster: "/images/all-american-driveway-washing-toledo.webp",
+    href: "/services/driveway-washing",
+    serviceLabel: "Driveway Washing",
+  },
+];
+---
+
+<section class="py-24 lg:py-28 bg-primary-900 text-white relative isolate overflow-hidden">
+  <div class="hero-glow absolute inset-0 -z-10 opacity-70"></div>
+  <div class="max-w-7xl mx-auto px-5">
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12" data-aos="fade-up">
+      <div class="max-w-2xl">
+        <h2 class="font-heading text-3xl sm:text-4xl lg:text-5xl font-bold text-white leading-[1.06] tracking-[-0.025em]">
+          See Our Crew in Action
+        </h2>
+        <p class="text-white/75 text-base sm:text-lg mt-4 leading-relaxed">
+          Real job-site footage from Northwest Ohio homes, pool decks, driveways, and roof soft washes. Tap any clip to play with controls.
+        </p>
+      </div>
+      <a
+        href="/gallery"
+        class="inline-flex items-center gap-2 text-accent-300 hover:text-white font-semibold text-sm transition-colors shrink-0"
+      >
+        Explore full photo & video gallery
+        <Icon name="lucide:arrow-right" class="w-4 h-4" />
+      </a>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      {reels.map((reel, i) => (
+        <div
+          class="group flex flex-col overflow-hidden rounded-2xl bg-white/5 ring-1 ring-white/15 hover:ring-accent-400/60 transition-all duration-300"
+          data-aos="fade-up"
+          data-aos-delay={i * 75}
+        >
+          <div class="relative aspect-[9/14] bg-primary-900 overflow-hidden">
+            <video
+              class="action-reel h-full w-full object-cover"
+              src={reel.src}
+              poster={reel.poster}
+              muted
+              loop
+              playsinline
+              preload="metadata"
+              controls
+            ></video>
+          </div>
+          <div class="p-5 flex flex-col flex-1 justify-between">
+            <div>
+              <h3 class="font-heading font-bold text-lg text-white leading-snug">
+                {reel.title}
+              </h3>
+              <p class="text-white/70 text-xs sm:text-sm leading-relaxed mt-2">
+                {reel.caption}
+              </p>
+            </div>
+            <a
+              href={reel.href}
+              class="inline-flex items-center gap-1.5 mt-4 text-xs font-semibold text-accent-300 hover:text-white transition-colors"
+            >
+              {reel.serviceLabel}
+              <Icon name="lucide:arrow-right" class="w-3.5 h-3.5" />
+            </a>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  function initActionReels() {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const videos = document.querySelectorAll<HTMLVideoElement>("video.action-reel");
+    videos.forEach((vid) => {
+      vid.addEventListener("mouseenter", () => {
+        if (vid.paused) vid.play().catch(() => {});
+      });
+      vid.addEventListener("mouseleave", () => {
+        if (!vid.paused && vid.muted) vid.pause();
+      });
+    });
+  }
+
+  document.addEventListener("astro:page-load", initActionReels);
+  initActionReels();
+</script>

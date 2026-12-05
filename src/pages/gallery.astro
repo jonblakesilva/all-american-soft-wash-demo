@@ -1,14 +1,39 @@
 ---
 import Layout from "@/layouts/Layout.astro";
+import VideoShowcase from "@/components/videoshowcase.astro";
 import Cta from "@/components/cta.astro";
 import { Icon } from "astro-icon/components";
 import { business } from "@/config/business";
 
 const projects = [
   {
+    src: "/images/all-american-roof-before-after.webp",
+    alt: "Before and after roof soft washing project by All American Soft Wash LLC",
+    title: "Roof Soft Washing Before & After",
+    location: "Perrysburg, OH",
+    category: "residential",
+    serviceHref: "/services/roof-cleaning",
+  },
+  {
+    src: "/images/all-american-truck-before-after.webp",
+    alt: "Before and after commercial tanker truck washing removing winter road salt in Toledo, Ohio",
+    title: "Commercial Tanker & Fleet Wash",
+    location: "Toledo, OH",
+    category: "commercial",
+    serviceHref: "/services/truck-washing",
+  },
+  {
+    src: "/images/all-american-truck-trailer.webp",
+    alt: "All American Soft Wash LLC wrapped service truck and commercial soft wash trailer in Perrysburg, Ohio",
+    title: "Mobile Soft Wash Rig On Site",
+    location: "Perrysburg, OH",
+    category: "residential",
+    serviceHref: "/about",
+  },
+  {
     src: "/images/all-american-project-perrysburg-roof.webp",
     alt: "Shingle roof soft washing project in Perrysburg, Ohio by All American Soft Wash LLC",
-    title: "Roof Soft Washing",
+    title: "Shingle Roof Soft Wash",
     location: "Perrysburg, OH",
     category: "residential",
     serviceHref: "/services/roof-cleaning",
@@ -163,6 +188,7 @@ const categories = [
     </div>
   </section>
 
+  <VideoShowcase />
   <Cta />
 </Layout>
 

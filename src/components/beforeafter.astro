@@ -3,25 +3,25 @@ import { Icon } from "astro-icon/components";
 
 const featuredJobs = [
   {
-    title: "Roof Soft Washing",
-    location: "Perrysburg, OH",
+    title: "Roof Soft Washing Before & After",
+    location: "Northwest Ohio",
     serviceHref: "/services/roof-cleaning",
-    image: "/images/all-american-project-perrysburg-roof.webp",
-    alt: "Clean shingle roof after soft washing in Perrysburg, Ohio by All American Soft Wash LLC",
+    image: "/images/all-american-roof-before-after.webp",
+    alt: "Before and after roof soft washing removing black streaks by All American Soft Wash LLC",
   },
   {
-    title: "House Washing & Exterior Rinse",
-    location: "Maumee, OH",
-    serviceHref: "/services/house-washing",
-    image: "/images/all-american-project-maumee-house-wash.webp",
-    alt: "Residential house washing project in Maumee, Ohio by All American Soft Wash LLC",
+    title: "Commercial Tanker & Fleet Washing",
+    location: "Toledo, OH",
+    serviceHref: "/services/truck-washing",
+    image: "/images/all-american-truck-before-after.webp",
+    alt: "Before and after commercial tanker truck washing removing winter road salt by All American Soft Wash LLC",
   },
   {
-    title: "Commercial Storefront Washing",
-    location: "Sylvania, OH",
-    serviceHref: "/services/storefront-washing",
-    image: "/images/all-american-project-sylvania-storefront.webp",
-    alt: "Commercial storefront washing in Sylvania, Ohio by All American Soft Wash LLC",
+    title: "Commercial-Grade Soft Wash Rig",
+    location: "Perrysburg, OH",
+    serviceHref: "/about",
+    image: "/images/all-american-truck-trailer.webp",
+    alt: "All American Soft Wash LLC wrapped truck and commercial soft wash trailer parked in Perrysburg, Ohio",
   },
 ];
 ---
@@ -30,44 +30,71 @@ const featuredJobs = [
   <div class="max-w-7xl mx-auto px-5">
     <div class="max-w-2xl" data-aos="fade-up">
       <h2 class="font-heading text-3xl sm:text-4xl lg:text-5xl font-bold text-primary-900 leading-[1.06] tracking-[-0.025em]">
-        Recent Work Across Northwest Ohio
+        Real Transformations Across Northwest Ohio
       </h2>
       <p class="text-neutral-600 text-base sm:text-lg mt-4 leading-relaxed">
-        Real residential estates, storefronts, and wood restorations completed by our local crew.
+        Verified residential roof restorations, winter-brine fleet washes, and commercial projects completed by our Perrysburg crew.
       </p>
     </div>
 
-    <div class="grid grid-cols-1 lg:grid-cols-3 lg:grid-rows-2 gap-6 mt-14">
-      {featuredJobs.map((job, i) => (
-        <a
-          href={job.serviceHref}
-          data-media-reveal
-          class:list={[
-            "group relative overflow-hidden rounded-2xl bg-primary-900 min-h-[18rem] sm:min-h-[21rem] ring-1 ring-neutral-200/80",
-            i === 0 && "lg:col-span-2 lg:row-span-2 lg:min-h-[36rem]",
-          ]}
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mt-14">
+      <!-- Featured Left Vertical/Square Before & After -->
+      <a
+        href={featuredJobs[0].serviceHref}
+        data-media-reveal
+        class="group relative overflow-hidden rounded-2xl bg-primary-900 lg:col-span-6 min-h-[26rem] lg:min-h-[38rem] ring-1 ring-neutral-200/80"
+      >
+        <img
+          src={featuredJobs[0].image}
+          alt={featuredJobs[0].alt}
+          width="1200"
+          height="1500"
+          loading="lazy"
+          decoding="async"
+          class="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+        />
+        <div
+          class="absolute inset-x-0 bottom-0 p-6 pt-20"
+          style="background: linear-gradient(180deg, transparent 0%, rgba(11,19,36,0.85) 100%);"
         >
-          <img
-            src={job.image}
-            alt={job.alt}
-            width="1200"
-            height="900"
-            loading="lazy"
-            decoding="async"
-            class="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-          />
-          <div
-            class="absolute inset-x-0 bottom-0 p-6 pt-20"
-            style="background: linear-gradient(180deg, transparent 0%, rgba(11,19,36,0.82) 100%);"
+          <p class="font-heading text-white text-2xl font-bold leading-snug">{featuredJobs[0].title}</p>
+          <p class="text-white/80 text-sm mt-1 flex items-center gap-1.5">
+            <Icon name="lucide:map-pin" class="w-3.5 h-3.5 text-accent-300 shrink-0" />
+            {featuredJobs[0].location}
+          </p>
+        </div>
+      </a>
+
+      <!-- Right 2 Stacked Transformations -->
+      <div class="lg:col-span-6 grid grid-cols-1 gap-6">
+        {featuredJobs.slice(1).map((job) => (
+          <a
+            href={job.serviceHref}
+            data-media-reveal
+            class="group relative overflow-hidden rounded-2xl bg-primary-900 min-h-[18rem] ring-1 ring-neutral-200/80"
           >
-            <p class="font-heading text-white text-xl font-bold leading-snug">{job.title}</p>
-            <p class="text-white/80 text-sm mt-1 flex items-center gap-1.5">
-              <Icon name="lucide:map-pin" class="w-3.5 h-3.5 text-accent-300 shrink-0" />
-              {job.location}
-            </p>
-          </div>
-        </a>
-      ))}
+            <img
+              src={job.image}
+              alt={job.alt}
+              width="1200"
+              height="900"
+              loading="lazy"
+              decoding="async"
+              class="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+            />
+            <div
+              class="absolute inset-x-0 bottom-0 p-6 pt-20"
+              style="background: linear-gradient(180deg, transparent 0%, rgba(11,19,36,0.85) 100%);"
+            >
+              <p class="font-heading text-white text-xl font-bold leading-snug">{job.title}</p>
+              <p class="text-white/80 text-sm mt-1 flex items-center gap-1.5">
+                <Icon name="lucide:map-pin" class="w-3.5 h-3.5 text-accent-300 shrink-0" />
+                {job.location}
+              </p>
+            </div>
+          </a>
+        ))}
+      </div>
     </div>
 
     <div class="mt-10 flex flex-wrap items-center gap-6" data-aos="fade-up">
@@ -75,7 +102,7 @@ const featuredJobs = [
         href="/gallery"
         class="inline-flex items-center gap-2 text-accent-700 font-semibold hover:text-accent-800 transition-colors text-sm sm:text-base"
       >
-        View full project gallery
+        View full photo & video gallery
         <Icon name="lucide:arrow-right" class="w-4 h-4" />
       </a>
     </div>
