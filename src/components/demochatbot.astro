@@ -1,0 +1,305 @@
+---
+import { Icon } from "astro-icon/components";
+import { business } from "@/config/business";
+
+const quickPrompts = [
+  "How much does house washing cost?",
+  "Is soft washing safe for roofs & plants?",
+  "Do you handle commercial or fleet jobs?",
+  "What areas do you serve?",
+  "Get a free estimate",
+];
+---
+
+<div id="demo-chat-root" class="fixed bottom-20 right-4 md:bottom-6 md:right-6 z-40 flex flex-col items-end">
+  <!-- Chat Panel -->
+  <div
+    id="demo-chat-panel"
+    role="dialog"
+    aria-label="All American Soft Wash Demo Chat"
+    aria-hidden="true"
+    class="hidden mb-3 w-[calc(100vw-2rem)] max-w-[380px] overflow-hidden rounded-2xl bg-white shadow-2xl ring-1 ring-neutral-200 flex-col"
+  >
+    <!-- Header -->
+    <div class="bg-primary-900 text-white px-5 py-4 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <img
+          src={business.logo}
+          alt={`${business.shortName} icon`}
+          width="36"
+          height="36"
+          class="h-9 w-9 rounded-lg bg-white p-0.5 object-contain shrink-0"
+          loading="lazy"
+          decoding="async"
+        />
+        <div class="min-w-0">
+          <p class="font-heading font-bold text-sm text-white leading-tight truncate">
+            {business.shortName}
+          </p>
+          <p class="text-[11px] text-white/75 flex items-center gap-1.5 mt-0.5">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
+            Demo Assistant · Instant Answers
+          </p>
+        </div>
+      </div>
+      <button
+        type="button"
+        id="demo-chat-close"
+        aria-label="Close chat"
+        class="grid h-8 w-8 place-items-center rounded-lg text-white/75 hover:text-white hover:bg-white/10 transition-colors cursor-pointer shrink-0"
+      >
+        <Icon name="lucide:x" class="w-4 h-4" />
+      </button>
+    </div>
+
+    <!-- Messages -->
+    <div id="demo-chat-messages" class="p-4 space-y-3 max-h-[340px] overflow-y-auto bg-neutral-50 text-sm">
+      <div class="flex items-start gap-2.5">
+        <div class="rounded-2xl rounded-tl-sm bg-white px-4 py-3 text-neutral-800 shadow-xs ring-1 ring-neutral-200/80 leading-relaxed">
+          Hi! I'm the {business.shortName} demo assistant. Ask me about soft washing, pricing, service areas, or tap a quick question below.
+        </div>
+      </div>
+
+      <!-- Quick Prompt Chips -->
+      <div id="demo-chat-chips" class="flex flex-wrap gap-1.5 pt-1">
+        {quickPrompts.map((prompt) => (
+          <button
+            type="button"
+            data-chat-prompt={prompt}
+            class="text-left text-xs font-medium bg-white hover:bg-primary-50 text-primary-900 border border-neutral-200 hover:border-primary-300 rounded-full px-3 py-1.5 transition-colors cursor-pointer"
+          >
+            {prompt}
+          </button>
+        ))}
+      </div>
+    </div>
+
+    <!-- Input Bar -->
+    <form id="demo-chat-form" class="p-3 bg-white border-t border-neutral-200 flex items-center gap-2">
+      <label for="demo-chat-input" class="sr-only">Ask a question</label>
+      <input
+        id="demo-chat-input"
+        type="text"
+        autocomplete="off"
+        placeholder="Ask about pricing, roofs, areas..."
+        class="flex-1 h-10 px-3.5 rounded-xl border border-neutral-300 bg-neutral-50 focus:bg-white text-sm text-neutral-900 placeholder:text-neutral-500 focus:outline-none focus:ring-2 focus:ring-accent-600"
+      />
+      <button
+        type="submit"
+        aria-label="Send message"
+        class="grid h-10 w-10 place-items-center rounded-xl bg-accent-600 hover:bg-accent-700 text-white transition-colors shrink-0 cursor-pointer"
+      >
+        <Icon name="lucide:send" class="w-4 h-4" />
+      </button>
+    </form>
+
+    <!-- Subtle Demo Footer -->
+    <div class="bg-neutral-50 px-4 py-2 border-t border-neutral-200/80 flex items-center justify-between text-[11px] text-neutral-500">
+      <span>Demo chat preview</span>
+      <a
+        href="https://theleadventure.com"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="font-semibold text-primary-800 hover:text-accent-700 transition-colors"
+      >
+        Powered by The Lead Venture
+      </a>
+    </div>
+  </div>
+
+  <!-- Floating Toggle Button -->
+  <button
+    type="button"
+    id="demo-chat-toggle"
+    aria-expanded="false"
+    aria-controls="demo-chat-panel"
+    class="group inline-flex items-center gap-2.5 rounded-full bg-primary-900 hover:bg-primary-800 text-white font-semibold text-sm pl-4 pr-5 h-12 shadow-xl shadow-black/25 ring-1 ring-white/15 transition-all hover:-translate-y-0.5 active:translate-y-0 cursor-pointer"
+  >
+    <span class="relative flex h-2.5 w-2.5">
+      <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent-400 opacity-75"></span>
+      <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-accent-500"></span>
+    </span>
+    <Icon name="lucide:message-circle" class="w-4 h-4 text-white shrink-0" />
+    <span>Chat With Us</span>
+  </button>
+</div>
+
+<script>
+  function initDemoChatbot() {
+    const toggleBtn = document.getElementById("demo-chat-toggle") as HTMLButtonElement | null;
+    const closeBtn = document.getElementById("demo-chat-close") as HTMLButtonElement | null;
+    const panel = document.getElementById("demo-chat-panel");
+    const form = document.getElementById("demo-chat-form") as HTMLFormElement | null;
+    const input = document.getElementById("demo-chat-input") as HTMLInputElement | null;
+    const messages = document.getElementById("demo-chat-messages");
+    const chips = document.querySelectorAll<HTMLButtonElement>("[data-chat-prompt]");
+
+    if (!toggleBtn || !closeBtn || !panel || !form || !input || !messages) return;
+    if (toggleBtn.dataset.wired) return;
+    toggleBtn.dataset.wired = "1";
+
+    function setOpen(open: boolean) {
+      panel!.classList.toggle("hidden", !open);
+      panel!.classList.toggle("flex", open);
+      panel!.setAttribute("aria-hidden", String(!open));
+      toggleBtn!.setAttribute("aria-expanded", String(open));
+      if (open) {
+        setTimeout(() => input!.focus(), 60);
+      }
+    }
+
+    toggleBtn.addEventListener("click", () => {
+      const isHidden = panel.classList.contains("hidden");
+      setOpen(isHidden);
+    });
+
+    closeBtn.addEventListener("click", () => setOpen(false));
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !panel.classList.contains("hidden")) {
+        setOpen(false);
+      }
+    });
+
+    function getBotReply(raw: string): { text: string; links?: { label: string; href: string }[] } {
+      const q = raw.toLowerCase();
+
+      if (q.includes("price") || q.includes("cost") || q.includes("how much") || q.includes("ballpark") || q.includes("rate")) {
+        return {
+          text: "Pricing depends on square footage, story height, and buildup. You can preview an instant ballpark in 30 seconds with our online Cost Estimator, or text us a photo at (419) 705-1144 for a fast written quote.",
+          links: [
+            { label: "Open Cost Estimator", href: "/tools/cost-estimator" },
+            { label: "Text Us a Photo", href: "sms:+14197051144" },
+          ],
+        };
+      }
+
+      if (q.includes("roof") || q.includes("shingle") || q.includes("streak") || q.includes("moss") || q.includes("plant") || q.includes("safe")) {
+        return {
+          text: "Yes! We use zero high pressure on roofs and siding. Our biodegradable soft wash eliminates black roof streaks and green algae at the root, and we pre-soak and post-rinse all shrubs and flower beds with fresh water.",
+          links: [
+            { label: "Roof Cleaning Details", href: "/services/roof-cleaning" },
+            { label: "House Washing Details", href: "/services/house-washing" },
+          ],
+        };
+      }
+
+      if (q.includes("commercial") || q.includes("fleet") || q.includes("truck") || q.includes("hoa") || q.includes("apartment") || q.includes("storefront") || q.includes("building")) {
+        return {
+          text: "We handle commercial buildings, storefronts, HOAs, multi-story apartments, no-drain industrial steel facilities, and commercial fleets, including a documented 1,500-vehicle fleet wash & interior detail in Toledo.",
+          links: [
+            { label: "View 1,500-Vehicle Project", href: "/projects/1500-vehicle-fleet-wash-toledo" },
+            { label: "Commercial Services", href: "/who-we-help/commercial" },
+          ],
+        };
+      }
+
+      if (q.includes("area") || q.includes("city") || q.includes("where") || q.includes("toledo") || q.includes("perrysburg") || q.includes("maumee") || q.includes("sylvania") || q.includes("michigan") || q.includes("ann arbor")) {
+        return {
+          text: "Based in Perrysburg, OH, we serve 11 communities across Northwest Ohio and Southeast Michigan: Toledo, Perrysburg, Maumee, Sylvania, Bowling Green, Monclova, Waterville, Ann Arbor, Temperance, Lambertville, and Bedford Township.",
+          links: [
+            { label: "View Service Area Map", href: "/service-areas" },
+          ],
+        };
+      }
+
+      if (q.includes("driveway") || q.includes("concrete") || q.includes("patio") || q.includes("brick") || q.includes("sidewalk")) {
+        return {
+          text: "For concrete driveways and sidewalks, we use commercial rotary surface cleaners with organic pre-treatment so there are zero zebra stripes. For brick and mortar, we use gentle masonry soft washing.",
+          links: [
+            { label: "Driveway Washing", href: "/services/driveway-washing" },
+            { label: "See Before & Afters", href: "/gallery" },
+          ],
+        };
+      }
+
+      if (q.includes("deck") || q.includes("wood") || q.includes("stain") || q.includes("paint") || q.includes("gutter") || q.includes("window")) {
+        return {
+          text: "Along with soft washing, our crew handles deck cleaning & wood staining, gutter cleaning, exterior window rinsing, concrete sealing, and interior/exterior painting.",
+          links: [
+            { label: "Browse All 19 Services", href: "/services" },
+          ],
+        };
+      }
+
+      if (q.includes("estimate") || q.includes("quote") || q.includes("book") || q.includes("schedule") || q.includes("call") || q.includes("phone") || q.includes("text")) {
+        return {
+          text: "The fastest way to get a free written estimate is to fill out our 30-second form or call/text photos directly to (419) 705-1144.",
+          links: [
+            { label: "Get a Free Estimate", href: "/contact" },
+            { label: "Call (419) 705-1144", href: "tel:4197051144" },
+          ],
+        };
+      }
+
+      return {
+        text: "Great question! In this demo preview I can answer common questions about pricing, roofs, siding, commercial fleets, and service areas. For an exact answer on your property, call or text photos to (419) 705-1144.",
+        links: [
+          { label: "Request Free Estimate", href: "/contact" },
+          { label: "Text Us a Photo", href: "sms:+14197051144" },
+        ],
+      };
+    }
+
+    function appendUser(text: string) {
+      const row = document.createElement("div");
+      row.className = "flex justify-end";
+      const bubble = document.createElement("div");
+      bubble.className = "max-w-[85%] rounded-2xl rounded-tr-sm bg-primary-900 text-white px-4 py-2.5 leading-relaxed shadow-xs";
+      bubble.textContent = text;
+      row.appendChild(bubble);
+      messages!.appendChild(row);
+      messages!.scrollTop = messages!.scrollHeight;
+    }
+
+    function appendBot(reply: { text: string; links?: { label: string; href: string }[] }) {
+      const row = document.createElement("div");
+      row.className = "flex flex-col items-start gap-2";
+      const bubble = document.createElement("div");
+      bubble.className = "max-w-[90%] rounded-2xl rounded-tl-sm bg-white px-4 py-3 text-neutral-800 shadow-xs ring-1 ring-neutral-200/80 leading-relaxed";
+      bubble.textContent = reply.text;
+      row.appendChild(bubble);
+
+      if (reply.links && reply.links.length) {
+        const actions = document.createElement("div");
+        actions.className = "flex flex-wrap gap-1.5";
+        reply.links.forEach((lnk) => {
+          const a = document.createElement("a");
+          a.href = lnk.href;
+          a.textContent = lnk.label;
+          a.className = "inline-flex items-center text-xs font-semibold bg-accent-600 hover:bg-accent-700 text-white rounded-full px-3 py-1.5 transition-colors";
+          actions.appendChild(a);
+        });
+        row.appendChild(actions);
+      }
+
+      messages!.appendChild(row);
+      messages!.scrollTop = messages!.scrollHeight;
+    }
+
+    function handleQuestion(text: string) {
+      const clean = text.trim();
+      if (!clean) return;
+      appendUser(clean);
+      const reply = getBotReply(clean);
+      setTimeout(() => appendBot(reply), 260);
+    }
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const val = input.value;
+      input.value = "";
+      handleQuestion(val);
+    });
+
+    chips.forEach((chip) => {
+      chip.addEventListener("click", () => {
+        const prompt = chip.dataset.chatPrompt || chip.textContent || "";
+        handleQuestion(prompt);
+      });
+    });
+  }
+
+  document.addEventListener("astro:page-load", initDemoChatbot);
+  initDemoChatbot();
+</script>

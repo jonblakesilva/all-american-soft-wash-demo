@@ -2,6 +2,7 @@
 import { SEO } from "astro-seo";
 import { ClientRouter } from "astro:transitions";
 import DemoBanner from "@/components/demobanner.astro";
+import DemoChatbot from "@/components/demochatbot.astro";
 import ExitPopup from "@/components/exitpopup.astro";
 import Footer from "@/components/footer.astro";
 import MobileCallBar from "@/components/mobilecallbar.astro";
@@ -80,6 +81,7 @@ const makeDescription =
     </main>
     {!minimal && <Footer />}
     {!minimal && <MobileCallBar />}
+    {!minimal && <DemoChatbot />}
     {!minimal && <ExitPopup />}
 
     <script>
