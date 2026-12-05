@@ -3,25 +3,32 @@ import { Icon } from "astro-icon/components";
 import { business } from "@/config/business";
 ---
 
-<!-- Sticky mobile action bar (shown on mobile once the hero sentinel leaves viewport) -->
+<!-- Sticky 3-action mobile conversion bar (Call, Text, Estimate) -->
 <div
   id="mobile-call-bar"
   class="fixed bottom-0 left-0 right-0 z-50 lg:hidden bg-white border-t border-neutral-200 shadow-[0_-8px_24px_rgba(11,19,36,0.12)] translate-y-full transition-transform duration-300"
 >
-  <div class="grid grid-cols-2">
+  <div class="grid grid-cols-3">
     <a
       href={`tel:${business.phoneRaw}`}
-      class="flex items-center justify-center gap-2 py-3.5 bg-primary-900 text-white text-sm font-semibold active:bg-primary-800"
+      class="flex items-center justify-center gap-1.5 py-3.5 bg-primary-900 text-white text-xs font-semibold active:bg-primary-800 border-r border-white/10"
     >
       <Icon name="lucide:phone" class="w-4 h-4 text-accent-300" />
-      Call {business.phone}
+      Call
+    </a>
+    <a
+      href={`sms:+1${business.phoneRaw}`}
+      class="flex items-center justify-center gap-1.5 py-3.5 bg-primary-800 text-white text-xs font-semibold active:bg-primary-700 border-r border-white/10"
+    >
+      <Icon name="lucide:message-square" class="w-4 h-4 text-accent-300" />
+      Text
     </a>
     <a
       href="/contact"
-      class="flex items-center justify-center gap-2 py-3.5 bg-accent-600 text-white text-sm font-semibold active:bg-accent-700"
+      class="flex items-center justify-center gap-1.5 py-3.5 bg-accent-600 text-white text-xs font-semibold active:bg-accent-700"
     >
       <Icon name="lucide:file-text" class="w-4 h-4" />
-      Request an Estimate
+      Estimate
     </a>
   </div>
 </div>

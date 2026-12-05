@@ -1,0 +1,62 @@
+---
+import { Icon } from "astro-icon/components";
+import { audiences } from "@/data/audiences";
+---
+
+<section class="py-20 lg:py-24 bg-white border-b border-neutral-200/80">
+  <div class="max-w-7xl mx-auto px-5">
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10" data-aos="fade-up">
+      <div class="max-w-xl">
+        <h2 class="font-heading text-3xl sm:text-4xl font-bold text-primary-900 leading-tight">
+          Built for Every Property Sector
+        </h2>
+        <p class="text-neutral-600 text-base mt-3 leading-relaxed">
+          Select your property type for tailored exterior care scopes, or launch a free planning calculator.
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-3">
+        <a
+          href="/tools/cost-estimator"
+          class="inline-flex items-center gap-2 px-4 h-11 rounded-xl bg-neutral-100 hover:bg-accent-50 text-primary-900 hover:text-accent-700 font-semibold text-sm transition-colors"
+        >
+          <Icon name="lucide:calculator" class="w-4 h-4 text-accent-600" />
+          30-Second Cost Estimator
+        </a>
+        <a
+          href="/quiz"
+          class="inline-flex items-center gap-2 px-4 h-11 rounded-xl bg-neutral-100 hover:bg-accent-50 text-primary-900 hover:text-accent-700 font-semibold text-sm transition-colors"
+        >
+          <Icon name="lucide:clipboard-check" class="w-4 h-4 text-accent-600" />
+          Exterior Assessment
+        </a>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+      {audiences.map((seg, i) => (
+        <a
+          href={`/who-we-help/${seg.slug}`}
+          class="group card-lift flex flex-col justify-between rounded-2xl bg-neutral-50 hover:bg-white p-6 ring-1 ring-neutral-200/90 hover:ring-accent-300"
+          data-aos="fade-up"
+          data-aos-delay={i * 60}
+        >
+          <div>
+            <div class="grid h-10 w-10 place-items-center rounded-xl bg-white text-accent-600 ring-1 ring-neutral-200">
+              <Icon name={seg.icon} class="w-5 h-5" />
+            </div>
+            <h3 class="font-heading font-bold text-lg text-primary-900 group-hover:text-accent-700 transition-colors mt-4 leading-snug">
+              {seg.shortTitle}
+            </h3>
+            <p class="text-neutral-600 text-xs leading-relaxed mt-2">
+              {seg.summary}
+            </p>
+          </div>
+          <span class="inline-flex items-center gap-1 mt-5 text-xs font-semibold text-accent-700">
+            View scope
+            <Icon name="lucide:arrow-right" class="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
+          </span>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>
