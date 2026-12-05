@@ -3,115 +3,92 @@ import { Icon } from "astro-icon/components";
 import { business } from "@/config/business";
 ---
 
-<section class="bg-white border-b border-neutral-200/80">
-  <div class="max-w-[1440px] 2xl:max-w-[1600px] mx-auto px-5 sm:px-6 lg:px-10 py-10 sm:py-14 lg:py-20">
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+<section class="relative isolate overflow-hidden bg-primary-900 text-white min-h-[72dvh] lg:min-h-[78dvh] flex items-center">
+  <!-- Full-bleed Looping Hero Video with Static Poster Fallback (respects reduced motion) -->
+  <video
+    autoplay
+    muted
+    loop
+    playsinline
+    preload="metadata"
+    poster={business.heroImage}
+    class="motion-reduce:hidden absolute inset-0 -z-20 h-full w-full object-cover object-center"
+    aria-hidden="true"
+  >
+    <source src="/videos/all-american-hero-bg.mp4" type="video/mp4" />
+  </video>
+  <img
+    src={business.heroImage}
+    alt={business.heroImageAlt}
+    width="1600"
+    height="1000"
+    fetchpriority="high"
+    decoding="async"
+    class="hidden motion-reduce:block absolute inset-0 -z-20 h-full w-full object-cover object-center"
+  />
 
-      <!-- Left: Plain-English Headline & Two Clear Actions -->
-      <div class="lg:col-span-6">
-        <div class="inline-flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.18em] text-primary-700 mb-4">
-          <span class="h-0.5 w-7 bg-accent-600 rounded-full" aria-hidden="true"></span>
-          Toledo · Perrysburg · Southeast Michigan
-        </div>
+  <!-- Directional Heritage Navy Scrim (keeps left copy crisp while letting the video shine) -->
+  <div
+    class="absolute inset-0 -z-10"
+    style="background: linear-gradient(102deg, rgba(8,22,46,0.90) 0%, rgba(8,22,46,0.72) 48%, rgba(8,22,46,0.28) 100%);"
+    aria-hidden="true"
+  ></div>
 
-        <h1 class="font-heading text-4xl sm:text-5xl lg:text-[3.5rem] font-bold text-primary-900 leading-[1.06] tracking-[-0.03em]">
-          House washing and roof cleaning in Greater Toledo
-        </h1>
+  <!-- Subtle bottom edge fade -->
+  <div
+    class="absolute inset-x-0 bottom-0 h-24 -z-10 pointer-events-none"
+    style="background: linear-gradient(180deg, transparent 0%, rgba(8,22,46,0.55) 100%);"
+    aria-hidden="true"
+  ></div>
 
-        <p class="text-neutral-600 text-lg sm:text-xl mt-5 max-w-xl leading-relaxed">
-          Green siding? Black streaks on the roof? Send us a photo of what you want cleaned.
-        </p>
-
-        <div class="mt-8 flex flex-wrap items-center gap-3.5">
-          <a
-            href="/contact"
-            class="inline-flex items-center justify-center gap-2 bg-accent-600 hover:bg-accent-700 text-white font-semibold text-base px-7 h-13 rounded-xl whitespace-nowrap transition-all duration-200 shadow-sm hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98]"
-          >
-            Get a Free Estimate
-            <Icon name="lucide:arrow-right" class="w-4 h-4 shrink-0" />
-          </a>
-          <a
-            href={`sms:+1${business.phoneRaw}?&body=${encodeURIComponent("Hi All American Soft Wash, I have a photo of what I need cleaned for an estimate.")}`}
-            class="inline-flex items-center justify-center gap-2.5 bg-primary-900 hover:bg-primary-800 text-white font-semibold text-base px-7 h-13 rounded-xl whitespace-nowrap transition-all duration-200 active:scale-[0.98]"
-          >
-            <Icon name="lucide:camera" class="w-4 h-4 text-accent-300 shrink-0" />
-            Text Us a Photo
-          </a>
-        </div>
-
-        <div class="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-neutral-600">
-          <a
-            href="/tools/cost-estimator"
-            class="inline-flex items-center gap-1.5 font-semibold text-primary-800 hover:text-accent-700 transition-colors"
-          >
-            <Icon name="lucide:calculator" class="w-4 h-4 text-accent-600 shrink-0" />
-            See a Ballpark Price Now
-          </a>
-          <a
-            href={`tel:${business.phoneRaw}`}
-            class="inline-flex items-center gap-1.5 font-medium text-neutral-700 hover:text-primary-900 transition-colors"
-          >
-            <Icon name="lucide:phone" class="w-4 h-4 text-primary-700 shrink-0" />
-            Or call {business.phone}
-          </a>
-        </div>
+  <div class="w-full max-w-[1440px] 2xl:max-w-[1600px] mx-auto px-5 sm:px-6 lg:px-10 py-14 lg:py-20">
+    <div class="max-w-2xl">
+      <div class="hero-1 inline-flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.2em] text-primary-200 mb-5">
+        <span class="h-0.5 w-7 bg-accent-600 rounded-full" aria-hidden="true"></span>
+        Toledo · Perrysburg · Southeast Michigan
       </div>
 
-      <!-- Right: Bright Same-Angle Before & After House Wash -->
-      <div class="lg:col-span-6">
-        <a
-          href="/projects/vinyl-siding-house-soft-wash"
-          class="group block overflow-hidden rounded-2xl bg-neutral-100 ring-1 ring-neutral-200 shadow-[var(--shadow-card)] hover:shadow-[var(--shadow-card-hover)] transition-shadow duration-300"
-        >
-          <div class="grid grid-cols-2 gap-1 bg-white">
-            <div class="relative aspect-[4/4.3] overflow-hidden bg-neutral-200">
-              <img
-                src="/images/work/siding-house-wash-before.webp"
-                alt="Green algae buildup on vinyl siding before soft washing in Toledo, Ohio"
-                width="700"
-                height="750"
-                fetchpriority="high"
-                decoding="async"
-                class="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
-              />
-              <span class="absolute top-3 left-3 rounded-md bg-primary-900/90 text-white text-xs font-bold uppercase tracking-wider px-2.5 py-1 shadow-xs">
-                Before
-              </span>
-            </div>
-            <div class="relative aspect-[4/4.3] overflow-hidden bg-neutral-200">
-              <img
-                src="/images/work/siding-house-wash-after.webp"
-                alt="Bright clean vinyl siding after low-pressure soft washing in Toledo, Ohio"
-                width="700"
-                height="750"
-                fetchpriority="high"
-                decoding="async"
-                class="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
-              />
-              <span class="absolute top-3 right-3 rounded-md bg-accent-600 text-white text-xs font-bold uppercase tracking-wider px-2.5 py-1 shadow-xs">
-                After
-              </span>
-            </div>
-          </div>
+      <h1 class="hero-2 font-heading text-4xl sm:text-5xl lg:text-[3.75rem] font-bold text-white leading-[1.05] tracking-[-0.03em]">
+        House washing and roof cleaning in <span class="text-primary-200">Greater Toledo</span>
+      </h1>
 
-          <div class="bg-white px-5 py-4 flex items-center justify-between gap-4 border-t border-neutral-100">
-            <div>
-              <p class="font-heading font-bold text-sm sm:text-base text-primary-900 group-hover:text-accent-700 transition-colors">
-                Vinyl Siding Soft Wash, Same Angle Before &amp; After
-              </p>
-              <p class="text-xs sm:text-sm text-neutral-500 mt-0.5 flex items-center gap-1.5">
-                <Icon name="lucide:map-pin" class="w-3.5 h-3.5 text-accent-600 shrink-0" />
-                Maumee &amp; Greater Toledo, OH
-              </p>
-            </div>
-            <span class="inline-flex items-center gap-1 text-xs font-semibold text-accent-700 whitespace-nowrap shrink-0">
-              View job
-              <Icon name="lucide:arrow-up-right" class="w-3.5 h-3.5" />
-            </span>
-          </div>
+      <p class="hero-3 text-base sm:text-xl text-white/85 mt-6 max-w-xl leading-relaxed">
+        Green siding? Black streaks on the roof? Send us a photo of what you want cleaned.
+      </p>
+
+      <div class="hero-4 mt-8 flex flex-wrap items-center gap-3.5">
+        <a
+          href="/contact"
+          class="inline-flex items-center justify-center gap-2 bg-accent-600 hover:bg-accent-500 text-white font-semibold text-base px-8 h-13 rounded-xl whitespace-nowrap transition-all duration-200 shadow-lg shadow-black/30 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98]"
+        >
+          Get a Free Estimate
+          <Icon name="lucide:arrow-right" class="w-4 h-4 shrink-0" />
+        </a>
+        <a
+          href={`sms:+1${business.phoneRaw}?&body=${encodeURIComponent("Hi All American Soft Wash, I have a photo of what I need cleaned for an estimate.")}`}
+          class="inline-flex items-center justify-center gap-2.5 bg-white/12 hover:bg-white/20 backdrop-blur-md border border-white/25 text-white font-semibold text-base px-7 h-13 rounded-xl whitespace-nowrap transition-all duration-200 active:scale-[0.98]"
+        >
+          <Icon name="lucide:camera" class="w-4 h-4 text-accent-300 shrink-0" />
+          Text Us a Photo
         </a>
       </div>
 
+      <div class="hero-4 mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-white/85">
+        <a
+          href="/tools/cost-estimator"
+          class="inline-flex items-center gap-1.5 font-semibold text-primary-200 hover:text-white transition-colors"
+        >
+          <Icon name="lucide:calculator" class="w-4 h-4 text-accent-400 shrink-0" />
+          See a Ballpark Price Now
+        </a>
+        <a
+          href={`tel:${business.phoneRaw}`}
+          class="inline-flex items-center gap-1.5 font-medium text-white/80 hover:text-white transition-colors"
+        >
+          <Icon name="lucide:phone" class="w-4 h-4 text-primary-300 shrink-0" />
+          Or call {business.phone}
+        </a>
+      </div>
     </div>
   </div>
 </section>
