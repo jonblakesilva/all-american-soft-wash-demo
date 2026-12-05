@@ -7,15 +7,13 @@ shortDesc: "Reliable soft washing, siding cleaning, fence restoration, and exter
 order: 11
 ---
 
-## Soft Washing & Exterior Care in Bedford Township, MI
+## Full-Property Soft Washing in Bedford Township, MI
 
-All American Soft Wash LLC provides low-pressure soft washing, roof cleaning, concrete surface restoration, wood staining, and commercial building washing throughout Bedford Township, MI. Based nearby in Perrysburg, our crew brings commercial-grade equipment and a plant-safe process to every residential and commercial visit.
+Spread across spacious residential lots, rural acreage, and busy commercial strips in southern Monroe County, Bedford Township properties often combine large siding elevations, detached pole barns or outbuildings, long concrete driveways, and perimeter fencing.
 
-### Popular Services in Bedford Township
-- **House Soft Washing:** Safely removes green algae, mildew, and cobwebs from vinyl, brick, and painted trim.
-- **Roof Soft Washing:** Eliminates black algae streaks without high pressure or shingle granule loss.
-- **Driveway & Patio Cleaning:** Uniform rotary cleaning that clears winter salt residue and dark staining.
-- **Wood Staining & Painting:** Restores decks, pergolas, fences, and exterior trim with lasting finishes.
-- **Commercial Exterior Care:** Building washing, storefronts, apartments, and fleet washing on your schedule.
+### Built for Larger Bedford Township Properties
+- **Homes, Garages & Outbuildings:** Commercial soft wash rigs reach high gables, metal siding, and detached structures efficiently in one mobilization.
+- **Vinyl & Wood Fence Washing:** Removes thick green algae along shaded fence lines cleanly without loosening posts or rails.
+- **Concrete Washing & Sealing:** Restores bright walkways and long drives while sealing concrete pores against harsh Michigan winter salt.
 
-Call (419) 705-1144 or request an estimate online to schedule a walkthrough at your Bedford Township property.
+Call (419) 705-1144 or text photos of your Bedford Township property for a same-day estimate.

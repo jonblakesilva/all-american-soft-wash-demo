@@ -7,15 +7,13 @@ shortDesc: "Residential soft washing, roof cleaning, concrete washing, and deck 
 order: 9
 ---
 
-## Soft Washing & Exterior Care in Temperance, MI
+## Dependable Soft Washing Across Temperance, MI
 
-All American Soft Wash LLC provides low-pressure soft washing, roof cleaning, concrete surface restoration, wood staining, and commercial building washing throughout Temperance, MI. Based nearby in Perrysburg, our crew brings commercial-grade equipment and a plant-safe process to every residential and commercial visit.
+Just north of the Ohio line, Temperance homeowners face the exact same freeze-thaw winters and humid Lake Erie summers that wear down siding, concrete aprons, and backyard decks. Our crew crosses the border weekly to serve Monroe County neighborhoods.
 
-### Popular Services in Temperance
-- **House Soft Washing:** Safely removes green algae, mildew, and cobwebs from vinyl, brick, and painted trim.
-- **Roof Soft Washing:** Eliminates black algae streaks without high pressure or shingle granule loss.
-- **Driveway & Patio Cleaning:** Uniform rotary cleaning that clears winter salt residue and dark staining.
-- **Wood Staining & Painting:** Restores decks, pergolas, fences, and exterior trim with lasting finishes.
-- **Commercial Exterior Care:** Building washing, storefronts, apartments, and fleet washing on your schedule.
+### What Temperance Residents Schedule Most
+- **Whole-Home Soft Washing:** Clears spider webs, artillery fungus spots, and green algae from siding, soffits, and porch ceilings in a single afternoon.
+- **Driveway & Garage Apron Cleaning:** Rotary surface cleaners strip away winter brine and dark oil tracking cleanly.
+- **Deck Cleaning & Wood Staining:** Gentle wood brightening followed by penetrating stain restores cedar and treated decks before summer gatherings.
 
-Call (419) 705-1144 or request an estimate online to schedule a walkthrough at your Temperance property.
+Use our 30-second Cost Estimator or call (419) 705-1144 for a written Temperance quote.

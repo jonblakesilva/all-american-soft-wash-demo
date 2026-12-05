@@ -30,7 +30,7 @@ const steps = [
   description={`Estimate how long your house soft wash, roof cleaning, deck staining, or commercial building wash will take with ${business.shortName}.`}
 >
   <section class="bg-white pt-14 pb-16 lg:pt-20 lg:pb-20 border-b border-neutral-200/80">
-    <div class="max-w-7xl mx-auto px-5">
+    <div class="max-w-[1440px] mx-auto px-6 lg:px-10">
       <div class="max-w-2xl">
         <p class="text-accent-700 font-semibold text-xs uppercase tracking-[0.18em] mb-4">
           Schedule Planning
@@ -46,7 +46,7 @@ const steps = [
   </section>
 
   <section class="py-16 lg:py-24 bg-neutral-50">
-    <div class="max-w-7xl mx-auto px-5">
+    <div class="max-w-[1440px] mx-auto px-6 lg:px-10">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
 
         <div class="lg:col-span-7 rounded-2xl bg-white p-8 lg:p-10 ring-1 ring-neutral-200/90 shadow-xs space-y-6">
@@ -99,13 +99,23 @@ const steps = [
             Includes full landscape pre-soak, soft wash dwell time, and fresh-water post-rinse.
           </p>
 
-          <a
-            href="/contact"
-            class="flex items-center justify-center gap-2 w-full bg-accent-600 hover:bg-accent-500 text-white font-semibold h-12 rounded-xl transition-colors"
-          >
-            Request an Estimate
-            <Icon name="lucide:arrow-right" class="w-4 h-4" />
-          </a>
+          <div class="space-y-3">
+            <a
+              href="/contact"
+              class="flex items-center justify-center gap-2 w-full bg-accent-600 hover:bg-accent-500 text-white font-semibold h-12 rounded-xl transition-colors"
+            >
+              Request an Estimate
+              <Icon name="lucide:arrow-right" class="w-4 h-4" />
+            </a>
+            <a
+              id="tl-sms-link"
+              href={`sms:+1${business.phoneRaw}`}
+              class="flex items-center justify-center gap-2 w-full bg-white/12 hover:bg-white/20 text-white font-semibold h-12 rounded-xl transition-colors text-sm"
+            >
+              <Icon name="lucide:message-square" class="w-4 h-4 text-accent-300" />
+              Text This Schedule to {business.phone}
+            </a>
+          </div>
         </div>
 
       </div>
@@ -114,7 +124,7 @@ const steps = [
 
   <!-- How It Works -->
   <section class="py-20 bg-white border-t border-neutral-200/80">
-    <div class="max-w-7xl mx-auto px-5">
+    <div class="max-w-[1440px] mx-auto px-6 lg:px-10">
       <div class="max-w-2xl mb-12" data-aos="fade-up">
         <h2 class="font-heading text-3xl sm:text-4xl font-bold text-primary-900 leading-tight">
           How Service Day Runs
@@ -188,6 +198,13 @@ const steps = [
       outDur!.textContent = row.dur;
       outCrew!.textContent = row.crew;
       outNote!.textContent = row.note;
+
+      const smsLink = document.getElementById("tl-sms-link") as HTMLAnchorElement | null;
+      if (smsLink) {
+        const scopeText = scopeEl!.options[scopeEl!.selectedIndex]?.text || "Exterior Wash";
+        const smsBody = `Hi All American Soft Wash, I used your Timeline Estimator for ${scopeText} (est. ${row.dur}). What dates do you have open?`;
+        smsLink.href = `sms:+14197051144?&body=${encodeURIComponent(smsBody)}`;
+      }
     }
 
     scopeEl.addEventListener("change", update);

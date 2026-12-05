@@ -7,15 +7,13 @@ shortDesc: "Low-pressure roof cleaning, house washing, pergola and deck staining
 order: 3
 ---
 
-## Soft Washing & Exterior Care in Sylvania, OH
+## Wooded-Lot Soft Washing & Storefront Care in Sylvania
 
-All American Soft Wash LLC provides low-pressure soft washing, roof cleaning, concrete surface restoration, wood staining, and commercial building washing throughout Sylvania, OH. Based nearby in Perrysburg, our crew brings commercial-grade equipment and a plant-safe process to every residential and commercial visit.
+Sylvania neighborhoods near Olander Park, Wildwood Preserve, and Monroe Street enjoy mature oak and maple canopies that keep roofs and cedar structures shaded well into the afternoon. That shade creates ideal conditions for roof moss, lichen, and green siding algae.
 
-### Popular Services in Sylvania
-- **House Soft Washing:** Safely removes green algae, mildew, and cobwebs from vinyl, brick, and painted trim.
-- **Roof Soft Washing:** Eliminates black algae streaks without high pressure or shingle granule loss.
-- **Driveway & Patio Cleaning:** Uniform rotary cleaning that clears winter salt residue and dark staining.
-- **Wood Staining & Painting:** Restores decks, pergolas, fences, and exterior trim with lasting finishes.
-- **Commercial Exterior Care:** Building washing, storefronts, apartments, and fleet washing on your schedule.
+### Tailored Exterior Work for Sylvania
+- **Shaded Roof & Siding Restoration:** Our plant-safe soft wash neutralizes algae spores at the root while protecting ornamental foundation plantings and perennial beds.
+- **Pergola & Cedar Deck Staining:** After gently brightening weathered backyard pergolas and decks, we apply penetrating stains that hold up against Ohio sun and snow.
+- **Main Street & Retail Storefronts:** Early-morning sidewalk, awning, and facade washing keeps Sylvania retail entrances bright and welcoming before customers arrive.
 
-Call (419) 705-1144 or request an estimate online to schedule a walkthrough at your Sylvania property.
+Reach out to schedule a walkthrough for your Sylvania home, HOA, or storefront.

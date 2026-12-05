@@ -7,15 +7,13 @@ shortDesc: "Residential house washing, roof soft washing, commercial building cl
 order: 2
 ---
 
-## Soft Washing & Exterior Care in Toledo, OH
+## Residential & Industrial Exterior Cleaning in Toledo
 
-All American Soft Wash LLC provides low-pressure soft washing, roof cleaning, concrete surface restoration, wood staining, and commercial building washing throughout Toledo, OH. Based nearby in Perrysburg, our crew brings commercial-grade equipment and a plant-safe process to every residential and commercial visit.
+Toledo combines century-old architectural neighborhoods like the Old West End and Beverly with busy commercial corridors and heavy industrial facilities along the Maumee River and I-75. Our equipment is built to serve both worlds without compromise.
 
-### Popular Services in Toledo
-- **House Soft Washing:** Safely removes green algae, mildew, and cobwebs from vinyl, brick, and painted trim.
-- **Roof Soft Washing:** Eliminates black algae streaks without high pressure or shingle granule loss.
-- **Driveway & Patio Cleaning:** Uniform rotary cleaning that clears winter salt residue and dark staining.
-- **Wood Staining & Painting:** Restores decks, pergolas, fences, and exterior trim with lasting finishes.
-- **Commercial Exterior Care:** Building washing, storefronts, apartments, and fleet washing on your schedule.
+### Toledo Capabilities That Stand Out
+- **Industrial & No-Drain Facilities:** Our commercial team has hands-on experience washing Toledo steel plants and warehouses that lack standard floor drains, using disciplined water management.
+- **Commercial Truck & Tanker Fleets:** On-site two-step fleet washing clears heavy winter brine, road film, and diesel soot from tractors, box trucks, and fuel tankers right at your Toledo yard.
+- **Historic Brick & Shingle Roofs:** Zero-pressure roof soft washing removes Gloeocapsa magma algae streaks without stripping granules from Toledo homes.
 
-Call (419) 705-1144 or request an estimate online to schedule a walkthrough at your Toledo property.
+Whether you manage a logistics yard in North Toledo or own a home near Ottawa Park, call (419) 705-1144 for a straightforward written quote.

@@ -7,15 +7,14 @@ shortDesc: "Home base of All American Soft Wash LLC. Residential soft washing, r
 order: 1
 ---
 
-## Soft Washing & Exterior Care in Perrysburg, OH
+## Perrysburg Soft Washing From Our Home Base
 
-All American Soft Wash LLC provides low-pressure soft washing, roof cleaning, concrete surface restoration, wood staining, and commercial building washing throughout Perrysburg, OH. Based nearby in Perrysburg, our crew brings commercial-grade equipment and a plant-safe process to every residential and commercial visit.
+As a Perrysburg-founded exterior cleaning company, we work across every corner of town, from historic brick residences along Front Street and Louisiana Avenue to newer custom homes near Levis Commons and River Road. Proximity to the Maumee River keeps summer humidity elevated, which feeds green algae on shaded siding and dark streaks on north-facing roof pitches.
 
-### Popular Services in Perrysburg
-- **House Soft Washing:** Safely removes green algae, mildew, and cobwebs from vinyl, brick, and painted trim.
-- **Roof Soft Washing:** Eliminates black algae streaks without high pressure or shingle granule loss.
-- **Driveway & Patio Cleaning:** Uniform rotary cleaning that clears winter salt residue and dark staining.
-- **Wood Staining & Painting:** Restores decks, pergolas, fences, and exterior trim with lasting finishes.
-- **Commercial Exterior Care:** Building washing, storefronts, apartments, and fleet washing on your schedule.
+### Why Perrysburg Properties Need Low-Pressure Care
+- **Historic & Custom Siding:** Painted wood clapboard, stucco, and architectural vinyl demand calibrated soft wash chemistry rather than harsh PSI that scars trim.
+- **Multi-Unit & Retail Centers:** We maintain multi-building apartment complexes and retail walkways around Perrysburg on flexible off-hours schedules.
+- **Winter Salt Defense:** Rotary driveway cleaning paired with breathable penetrating concrete sealing helps guard residential slabs against Wood County freeze-thaw cycles.
 
-Call (419) 705-1144 or request an estimate online to schedule a walkthrough at your Perrysburg property.
+### Local Projects Around Perrysburg
+Our crew regularly handles shingle roof restorations, full house and window washes, multi-level deck restorations, and multi-building apartment soft washing throughout Perrysburg, OH 43551.

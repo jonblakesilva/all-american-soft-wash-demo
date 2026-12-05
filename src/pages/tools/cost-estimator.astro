@@ -1,7 +1,21 @@
 ---
 import Layout from "@/layouts/Layout.astro";
+import FaqAccordion from "@/components/faqaccordion.astro";
 import { Icon } from "astro-icon/components";
 import { business } from "@/config/business";
+
+const estimatorFaqs = [
+  {
+    question: "How accurate is the Soft Wash Cost Estimator?",
+    answer:
+      "The estimator provides a realistic Northwest Ohio ballpark based on square footage, story height, and buildup level. Exact pricing is confirmed after a quick property review.",
+  },
+  {
+    question: "Can I text my estimator result directly to your team?",
+    answer:
+      "Yes. Tap the Text This Quote button to send your ballpark range and service details directly to (419) 705-1144 via SMS.",
+  },
+];
 
 const steps = [
   {
@@ -30,7 +44,7 @@ const steps = [
   description={`Instant ballpark cost estimator for house soft washing, roof cleaning, driveway washing, and commercial exterior care in ${business.city} and Toledo, OH.`}
 >
   <section class="bg-white pt-14 pb-16 lg:pt-20 lg:pb-20 border-b border-neutral-200/80">
-    <div class="max-w-7xl mx-auto px-5">
+    <div class="max-w-[1440px] mx-auto px-6 lg:px-10">
       <div class="max-w-2xl">
         <p class="text-accent-700 font-semibold text-xs uppercase tracking-[0.18em] mb-4">
           Instant Ballpark Tool
@@ -46,7 +60,7 @@ const steps = [
   </section>
 
   <section class="py-16 lg:py-24 bg-neutral-50">
-    <div class="max-w-7xl mx-auto px-5">
+    <div class="max-w-[1440px] mx-auto px-6 lg:px-10">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
 
         <!-- Calculator Controls -->
@@ -175,6 +189,14 @@ const steps = [
               <Icon name="lucide:arrow-right" class="w-4 h-4" />
             </a>
             <a
+              id="sw-sms-link"
+              href={`sms:+1${business.phoneRaw}`}
+              class="flex items-center justify-center gap-2 w-full bg-white/12 hover:bg-white/20 text-white font-semibold h-12 rounded-xl transition-colors text-sm"
+            >
+              <Icon name="lucide:message-square" class="w-4 h-4 text-accent-300" />
+              Text This Quote to {business.phone}
+            </a>
+            <a
               href={`tel:${business.phoneRaw}`}
               class="flex items-center justify-center gap-2 w-full border border-white/25 hover:bg-white/10 text-white font-semibold h-12 rounded-xl transition-colors text-sm"
             >
@@ -194,7 +216,7 @@ const steps = [
 
   <!-- How It Works -->
   <section class="py-20 bg-white border-t border-neutral-200/80">
-    <div class="max-w-7xl mx-auto px-5">
+    <div class="max-w-[1440px] mx-auto px-6 lg:px-10">
       <div class="max-w-2xl mb-12" data-aos="fade-up">
         <h2 class="font-heading text-3xl sm:text-4xl font-bold text-primary-900 leading-tight">
           How Our Cost Estimate Process Works
@@ -216,6 +238,15 @@ const steps = [
             <p class="text-neutral-600 text-sm sm:text-base leading-relaxed mt-2.5">{item.body}</p>
           </div>
         ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="py-20 bg-neutral-50 border-t border-neutral-200/80">
+    <div class="max-w-[1440px] mx-auto px-6 lg:px-10">
+      <div class="max-w-3xl">
+        <h2 class="font-heading text-3xl font-bold text-primary-900 mb-6">Estimator Questions</h2>
+        <FaqAccordion items={estimatorFaqs} />
       </div>
     </div>
   </section>
@@ -285,10 +316,15 @@ const steps = [
       outMethod!.textContent = s.note;
 
       const ctaLink = document.getElementById("sw-cta-link") as HTMLAnchorElement | null;
+      const smsLink = document.getElementById("sw-sms-link") as HTMLAnchorElement | null;
+      const svcText = svc!.options[svc!.selectedIndex]?.text || "Soft Washing";
+      const notes = `Estimator ballpark: ${rangeText} (${area.toLocaleString()} sq ft, ${svcText})`;
       if (ctaLink) {
-        const svcText = svc!.options[svc!.selectedIndex]?.text || "Soft Washing";
-        const notes = `Estimator ballpark: ${rangeText} (${area.toLocaleString()} sq ft, ${svcText})`;
         ctaLink.href = `/contact?notes=${encodeURIComponent(notes)}`;
+      }
+      if (smsLink) {
+        const smsBody = `Hi All American Soft Wash, I used your online estimator and got ${rangeText} for ${svcText} (${area.toLocaleString()} sq ft). Can we confirm an exact quote?`;
+        smsLink.href = `sms:+14197051144?&body=${encodeURIComponent(smsBody)}`;
       }
     }
 

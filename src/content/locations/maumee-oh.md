@@ -7,15 +7,13 @@ shortDesc: "Plant-safe exterior house washing, driveway surface cleaning, and de
 order: 4
 ---
 
-## Soft Washing & Exterior Care in Maumee, OH
+## Maumee River-Corridor Soft Washing & Concrete Care
 
-All American Soft Wash LLC provides low-pressure soft washing, roof cleaning, concrete surface restoration, wood staining, and commercial building washing throughout Maumee, OH. Based nearby in Perrysburg, our crew brings commercial-grade equipment and a plant-safe process to every residential and commercial visit.
+Homes along Conant Street, River Road, and Side Cut Metropark experience steady river valley moisture that accelerates dark algae buildup on siding, limestone accents, and shaded concrete walkways.
 
-### Popular Services in Maumee
-- **House Soft Washing:** Safely removes green algae, mildew, and cobwebs from vinyl, brick, and painted trim.
-- **Roof Soft Washing:** Eliminates black algae streaks without high pressure or shingle granule loss.
-- **Driveway & Patio Cleaning:** Uniform rotary cleaning that clears winter salt residue and dark staining.
-- **Wood Staining & Painting:** Restores decks, pergolas, fences, and exterior trim with lasting finishes.
-- **Commercial Exterior Care:** Building washing, storefronts, apartments, and fleet washing on your schedule.
+### What Maumee Property Owners Book Most
+- **Gentle House Washing:** Biodegradable low-pressure washes lift cobwebs, spider tracks, and mildew from vinyl, aluminum, and painted trim cleanly.
+- **Driveway & Walkway Brightening:** Commercial rotary surface cleaners erase dark tire tracks, leaf tannins, and winter de-icing salt with zero zebra striping.
+- **Deck Staining & Interior Touch-Ups:** Alongside exterior washing, Maumee homeowners rely on our crew for deck staining, drywall repairs, and interior or exterior painting.
 
-Call (419) 705-1144 or request an estimate online to schedule a walkthrough at your Maumee property.
+Just across the river from our Perrysburg shop, we offer fast scheduling throughout Maumee.

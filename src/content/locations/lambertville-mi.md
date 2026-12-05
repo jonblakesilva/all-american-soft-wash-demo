@@ -7,15 +7,13 @@ shortDesc: "Full exterior home washing, wood cleaning and staining, and driveway
 order: 10
 ---
 
-## Soft Washing & Exterior Care in Lambertville, MI
+## Exterior Restoration & Wood Care in Lambertville
 
-All American Soft Wash LLC provides low-pressure soft washing, roof cleaning, concrete surface restoration, wood staining, and commercial building washing throughout Lambertville, MI. Based nearby in Perrysburg, our crew brings commercial-grade equipment and a plant-safe process to every residential and commercial visit.
+Lambertville blends established tree-lined streets along Sterns and Secor Roads with growing family subdivisions and neighborhood storefronts. Keeping vinyl siding, privacy fences, and concrete driveways spotless boosts curb appeal without risking surface damage.
 
-### Popular Services in Lambertville
-- **House Soft Washing:** Safely removes green algae, mildew, and cobwebs from vinyl, brick, and painted trim.
-- **Roof Soft Washing:** Eliminates black algae streaks without high pressure or shingle granule loss.
-- **Driveway & Patio Cleaning:** Uniform rotary cleaning that clears winter salt residue and dark staining.
-- **Wood Staining & Painting:** Restores decks, pergolas, fences, and exterior trim with lasting finishes.
-- **Commercial Exterior Care:** Building washing, storefronts, apartments, and fleet washing on your schedule.
+### Tailored Lambertville Exterior Services
+- **Wood & Fence Brightening:** We safely lift gray UV weathering and green mildew from wood fences, pergolas, and backyard decks without splintering grain.
+- **No-Pressure Roof Soft Washing:** Clears dark vertical shingle streaks cleanly while keeping gutters and foundation plantings protected.
+- **Prep-First Exterior Painting:** Pair a full soft wash with crisp trim, door, or siding painting handled by one coordinated local crew.
 
-Call (419) 705-1144 or request an estimate online to schedule a walkthrough at your Lambertville property.
+Schedule a free walkthrough for your Lambertville home or small business.

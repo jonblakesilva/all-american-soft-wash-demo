@@ -1,7 +1,21 @@
 ---
 import Layout from "@/layouts/Layout.astro";
+import FaqAccordion from "@/components/faqaccordion.astro";
 import { Icon } from "astro-icon/components";
 import { business } from "@/config/business";
+
+const contactFaqs = [
+  {
+    question: "How quickly will I receive my written estimate?",
+    answer:
+      "Most residential and commercial estimate requests receive a response the same business day. For the fastest turnaround, call or text photos to (419) 705-1144.",
+  },
+  {
+    question: "Is there any obligation after requesting a quote?",
+    answer:
+      "None at all. Every written estimate is free and clearly itemized so you can review options at your own pace.",
+  },
+];
 ---
 
 <Layout
@@ -9,7 +23,7 @@ import { business } from "@/config/business";
   description={`Request a free written estimate from ${business.shortName} in Perrysburg, OH for soft washing, roof cleaning, or commercial care. Call ${business.phone}.`}
 >
   <section class="bg-white pt-14 pb-16 lg:pt-20 lg:pb-20 border-b border-neutral-200/80">
-    <div class="max-w-7xl mx-auto px-5">
+    <div class="max-w-[1440px] mx-auto px-6 lg:px-10">
       <div class="max-w-2xl">
         <p class="text-accent-700 font-semibold text-xs uppercase tracking-[0.18em] mb-4">
           Free Written Estimates
@@ -25,7 +39,7 @@ import { business } from "@/config/business";
   </section>
 
   <section class="py-16 lg:py-24 bg-neutral-50">
-    <div class="max-w-7xl mx-auto px-5">
+    <div class="max-w-[1440px] mx-auto px-6 lg:px-10">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
 
         <!-- Direct Contact Column -->
@@ -242,6 +256,14 @@ import { business } from "@/config/business";
           </div>
         </div>
 
+      </div>
+    </div>
+  </section>
+  <section class="py-20 bg-white border-t border-neutral-200/80">
+    <div class="max-w-[1440px] mx-auto px-6 lg:px-10">
+      <div class="max-w-3xl">
+        <h2 class="font-heading text-3xl font-bold text-primary-900 mb-6">Estimate & Scheduling Questions</h2>
+        <FaqAccordion items={contactFaqs} />
       </div>
     </div>
   </section>

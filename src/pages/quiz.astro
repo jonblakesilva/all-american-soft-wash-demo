@@ -30,7 +30,7 @@ const steps = [
   description={`Take our 60-second exterior property assessment to match your home, HOA, or commercial building with the safest soft wash plan from ${business.shortName}.`}
 >
   <section class="bg-white pt-14 pb-16 lg:pt-20 lg:pb-20 border-b border-neutral-200/80">
-    <div class="max-w-7xl mx-auto px-5">
+    <div class="max-w-[1440px] mx-auto px-6 lg:px-10">
       <div class="max-w-2xl">
         <p class="text-accent-700 font-semibold text-xs uppercase tracking-[0.18em] mb-4">
           60-Second Diagnostic
@@ -129,6 +129,14 @@ const steps = [
               <Icon name="lucide:arrow-right" class="w-4 h-4" />
             </a>
             <a
+              id="qa-sms-link"
+              href={`sms:+1${business.phoneRaw}`}
+              class="inline-flex items-center gap-2 bg-white/12 hover:bg-white/20 text-white font-semibold px-6 h-12 rounded-xl transition-colors text-sm"
+            >
+              <Icon name="lucide:message-square" class="w-4 h-4 text-accent-300" />
+              Text This Plan to {business.phone}
+            </a>
+            <a
               id="qa-service-link"
               href="/services"
               class="inline-flex items-center gap-2 border border-white/25 hover:bg-white/10 text-white font-semibold px-6 h-12 rounded-xl transition-colors text-sm"
@@ -143,7 +151,7 @@ const steps = [
 
   <!-- How It Works -->
   <section class="py-20 bg-white border-t border-neutral-200/80">
-    <div class="max-w-7xl mx-auto px-5">
+    <div class="max-w-[1440px] mx-auto px-6 lg:px-10">
       <div class="max-w-2xl mb-12" data-aos="fade-up">
         <h2 class="font-heading text-3xl sm:text-4xl font-bold text-primary-900 leading-tight">
           How the Exterior Assessment Works
@@ -225,6 +233,12 @@ const steps = [
       titleEl.textContent = plan.title;
       bodyEl.textContent = plan.body + extraNote;
       linkEl.href = plan.href;
+
+      const smsLink = document.getElementById("qa-sms-link") as HTMLAnchorElement | null;
+      if (smsLink) {
+        const smsBody = `Hi All American Soft Wash, I completed your Exterior Assessment and was recommended: ${plan.title}. Can we schedule a free estimate?`;
+        smsLink.href = `sms:+14197051144?&body=${encodeURIComponent(smsBody)}`;
+      }
       result.classList.remove("hidden");
       result.scrollIntoView({ behavior: "smooth", block: "nearest" });
     });

@@ -3,6 +3,7 @@ import { getCollection, render } from "astro:content";
 import Layout from "@/layouts/Layout.astro";
 import ServiceSchema from "@/components/serviceschema.astro";
 import FaqAccordion from "@/components/faqaccordion.astro";
+import Cta from "@/components/cta.astro";
 import { Icon } from "astro-icon/components";
 import { business } from "@/config/business";
 
@@ -17,44 +18,71 @@ export async function getStaticPaths() {
 const { service } = Astro.props;
 const { Content } = await render(service);
 
-// All other services for the "also available" sidebar
 const allServices = (await getCollection("services", ({ data }) => !data.draft))
-  .filter((s) => s.data.urlSlug !== service.data.urlSlug)
+  .filter((s) => s.data.urlSlug !== service.data.urlSlug && s.data.category === service.data.category)
+  .sort((a, b) => a.data.order - b.data.order)
+  .slice(0, 6);
+
+const locations = (await getCollection("locations", ({ data }) => !data.draft))
   .sort((a, b) => a.data.order - b.data.order);
 
-const mapsKey = import.meta.env.PUBLIC_GOOGLE_MAPS_KEY;
-const mapSrc = mapsKey
-  ? `https://www.google.com/maps/embed/v1/view?key=${mapsKey}&center=${business.lat},${business.lng}&zoom=10`
-  : null;
+// Match real action video when available for this service
+const SERVICE_VIDEOS: Record<string, { src: string; title: string }> = {
+  "house-washing": { src: "/videos/all-american-house-roof-wash.mp4", title: "House & Roof Soft Wash in Action" },
+  "roof-cleaning": { src: "/videos/all-american-house-roof-wash.mp4", title: "Roof Soft Washing in Action" },
+  "deck-cleaning": { src: "/videos/all-american-deck-washing.mp4", title: "Deck Washing & Brightening in Action" },
+  "wood-staining": { src: "/videos/all-american-deck-washing.mp4", title: "Wood Deck Preparation in Action" },
+  "patio-cleaning": { src: "/videos/all-american-pool-soft-wash.mp4", title: "Poolside & Patio Soft Wash in Action" },
+  "driveway-washing": { src: "/videos/all-american-driveway-sidewalk-wash.mp4", title: "Driveway & Sidewalk Surface Cleaning in Action" },
+  "concrete-sealing": { src: "/videos/all-american-driveway-sidewalk-wash.mp4", title: "Concrete Prep & Cleaning in Action" },
+};
+const serviceVideo = SERVICE_VIDEOS[service.data.urlSlug];
+
+const processSteps = [
+  {
+    step: "01",
+    title: "Surface & Plant Prep",
+    body: "We inspect material condition, pre-soak adjacent shrubs and flower beds with fresh water, and protect outlets and trim.",
+    icon: "lucide:leaf",
+  },
+  {
+    step: "02",
+    title: "Calibrated Treatment",
+    body: `Our crew applies the exact low-pressure chemistry or rotary surface method engineered for ${service.data.title.toLowerCase()}.`,
+    icon: "lucide:droplets",
+  },
+  {
+    step: "03",
+    title: "Spot-Free Rinse & Walkthrough",
+    body: "Every edge, glass surface, and border is rinsed clean and reviewed with you on site before we wrap up.",
+    icon: "lucide:sparkles",
+  },
+];
 
 const faqItems = [
   {
-    question: `How much does ${service.data.title.toLowerCase()} cost?`,
-    answer: `Pricing depends on the scope of the job and your specific needs. We provide free, no-obligation estimates, call us at ${business.phone} or fill out the form below for a fast quote.`,
+    question: `How much does ${service.data.title.toLowerCase()} cost in Perrysburg and Toledo?`,
+    answer: `Pricing depends on property size, access, and organic buildup. Use our free Cost Estimator or call ${business.phone} for an exact written estimate with zero obligation.`,
   },
   {
-    question: "Do you serve my area?",
-    answer: `We serve ${business.city}, ${business.state} and the surrounding area within a ${business.serviceRadius}. Contact us to confirm we cover your address.`,
+    question: "How do you protect surrounding plants and landscaping?",
+    answer:
+      "Before any cleaning solution is applied, we saturate nearby shrubs, turf, and garden beds with fresh water and complete a thorough post-wash rinse.",
   },
   {
-    question: `Is ${service.data.title.toLowerCase()} available as a one-time service?`,
-    answer: "Yes, we offer both one-time and recurring options. Let us know what you're looking for when you request a quote.",
+    question: `Which cities do you cover for ${service.data.title.toLowerCase()}?`,
+    answer:
+      "Based in Perrysburg, OH, we serve Toledo, Sylvania, Maumee, Bowling Green, Monclova, Waterville, Ann Arbor, Temperance, Lambertville, and Bedford Township.",
   },
   {
-    question: "How quickly can I schedule service?",
-    answer: `We typically schedule within 1-3 business days. For urgent needs, call us at ${business.phone} and we'll do our best to accommodate you sooner.`,
-  },
-  {
-    question: "Is your work guaranteed?",
-    answer: `Yes. ${business.guaranteeText}. If you're not satisfied with the results, contact us and we'll make it right.`,
+    question: "Can I bundle this with other exterior services?",
+    answer:
+      "Yes. Bundling house washing, roof cleaning, concrete washing, windows, or wood staining in one visit saves setup time and delivers a uniform exterior finish.",
   },
 ];
 ---
 
-<Layout
-  title={service.data.title}
-  description={service.data.shortDesc}
->
+<Layout title={service.data.title} description={service.data.shortDesc}>
   <Fragment slot="head">
     <ServiceSchema
       serviceName={service.data.title}
@@ -62,150 +90,223 @@ const faqItems = [
     />
   </Fragment>
 
-  <!-- Page header -->
-  <section class="bg-primary-900 text-white py-16 lg:py-20">
-    <div class="max-w-(--breakpoint-xl) mx-auto px-5">
-      <nav class="text-sm text-white/50 mb-6 flex items-center gap-2">
-        <a href="/" class="hover:text-white transition-colors">Home</a>
-        <span>›</span>
-        <a href="/services" class="hover:text-white transition-colors">Services</a>
-        <span>›</span>
-        <span class="text-white/80">{service.data.title}</span>
+  <!-- Asymmetric Split Architectural Hero (never stretched or blurry on wide screens) -->
+  <section class="bg-white pt-10 pb-16 lg:pt-14 lg:pb-20 border-b border-neutral-200/80">
+    <div class="max-w-[1440px] mx-auto px-6 lg:px-10">
+      <nav class="text-xs font-medium text-neutral-500 mb-6 flex items-center gap-2">
+        <a href="/" class="hover:text-primary-900 transition-colors">Home</a>
+        <Icon name="lucide:chevron-right" class="w-3.5 h-3.5" />
+        <a href="/services" class="hover:text-primary-900 transition-colors">Services</a>
+        <Icon name="lucide:chevron-right" class="w-3.5 h-3.5" />
+        <span class="text-primary-900">{service.data.title}</span>
       </nav>
 
-      <div class="flex items-start gap-5">
-        {service.data.icon && (
-          <div class="w-14 h-14 bg-white/10 rounded-2xl flex items-center justify-center shrink-0">
-            <Icon name={service.data.icon} class="w-7 h-7 text-accent-300" />
-          </div>
-        )}
-        <div>
-          <h1 class="font-heading text-4xl lg:text-5xl font-bold text-white leading-tight">
-            {service.data.title}
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+        <div class="lg:col-span-6">
+          <p class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-accent-700 mb-4">
+            <Icon name={service.data.icon || "lucide:sparkles"} class="w-4 h-4 text-accent-600" />
+            {service.data.category === "commercial" ? "Commercial Exterior Service" : "Residential Exterior Service"}
+          </p>
+          <h1 class="font-heading text-4xl sm:text-5xl lg:text-[3.4rem] font-bold text-primary-900 leading-[1.05] tracking-[-0.025em]">
+            {service.data.title} in Perrysburg & Toledo
           </h1>
-          <p class="text-white/70 text-lg mt-3 max-w-2xl">{service.data.shortDesc}</p>
+          <p class="text-neutral-600 text-base sm:text-lg mt-5 leading-relaxed max-w-xl">
+            {service.data.shortDesc}
+          </p>
+
+          <div class="mt-8 flex flex-wrap items-center gap-3.5">
+            <a
+              href="/contact"
+              class="inline-flex items-center justify-center gap-2 bg-accent-600 hover:bg-accent-700 text-white font-semibold px-7 h-13 rounded-xl whitespace-nowrap transition-all shadow-sm active:scale-[0.98]"
+            >
+              Request an Estimate
+              <Icon name="lucide:arrow-right" class="w-4 h-4" />
+            </a>
+            <a
+              href={`tel:${business.phoneRaw}`}
+              class="inline-flex items-center justify-center gap-2 border border-neutral-300 hover:border-primary-900 text-primary-900 font-semibold px-6 h-13 rounded-xl whitespace-nowrap transition-colors"
+            >
+              <Icon name="lucide:phone" class="w-4 h-4 text-accent-600" />
+              Call {business.phone}
+            </a>
+          </div>
+
+          <div class="mt-8 pt-6 border-t border-neutral-200 flex flex-wrap gap-x-6 gap-y-2.5 text-xs font-medium text-neutral-600">
+            <span class="inline-flex items-center gap-1.5">
+              <Icon name="lucide:check-circle-2" class="w-4 h-4 text-accent-600" />
+              Free Written Estimates
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <Icon name="lucide:check-circle-2" class="w-4 h-4 text-accent-600" />
+              Plant-Safe Soft Wash Protocol
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <Icon name="lucide:check-circle-2" class="w-4 h-4 text-accent-600" />
+              11 OH & MI Communities
+            </span>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6">
+          {service.data.image?.src && (
+            <div class="overflow-hidden rounded-2xl bg-neutral-100 ring-1 ring-neutral-200/90 shadow-[0_24px_60px_-20px_rgba(11,19,36,0.16)] aspect-[16/10]">
+              <img
+                src={service.data.image.src}
+                alt={service.data.image.alt}
+                width="1200"
+                height="750"
+                fetchpriority="high"
+                decoding="async"
+                class="h-full w-full object-cover"
+              />
+            </div>
+          )}
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Service hero image -->
-  {service.data.image?.src && (
-    <div class="w-full h-56 md:h-72 lg:h-80 overflow-hidden">
-      <img
-        src={service.data.image.src}
-        alt={service.data.image.alt}
-        class="w-full h-full object-cover"
-        width="1200"
-        height="500"
-        loading="eager"
-        decoding="sync"
-      />
-    </div>
-  )}
+  <!-- Main Content + Sticky Estimate Card -->
+  <section class="py-16 lg:py-24 bg-neutral-50">
+    <div class="max-w-[1440px] mx-auto px-6 lg:px-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
 
-  <div class="max-w-(--breakpoint-xl) mx-auto px-5 py-16">
-    <div class="grid lg:grid-cols-3 gap-12">
-
-      <!-- Main content -->
-      <div class="lg:col-span-2">
-        <div class="prose prose-neutral max-w-none prose-headings:font-heading prose-headings:text-primary-900 prose-a:text-accent-600">
-          <Content />
-        </div>
-
-        <!-- FAQ -->
-        <div class="mt-16">
-          <h2 class="font-heading text-3xl font-bold text-primary-900 mb-8">
-            Frequently Asked Questions
-          </h2>
-          <FaqAccordion items={faqItems} />
-        </div>
-
-        <!-- Service Area Map -->
-        {mapSrc && (
-          <div class="mt-12">
-            <h2 class="font-heading text-xl font-bold text-primary-900 mb-4">
-              Serving {business.city} & Surrounding Areas
-            </h2>
-            <div class="rounded-2xl overflow-hidden border border-neutral-200 shadow-sm">
-              <iframe
-                title={`${business.name}, ${service.data.title} service area`}
-                src={mapSrc}
-                width="100%"
-                height="360"
-                style="border:0;"
-                allowfullscreen
-                loading="lazy"
-                referrerpolicy="no-referrer-when-downgrade"
-              ></iframe>
+        <!-- Left: Rich Service Content + Visual 3-Step Process + Video + FAQs -->
+        <div class="lg:col-span-8 space-y-14">
+          <div class="rounded-2xl bg-white p-8 lg:p-10 ring-1 ring-neutral-200/90 shadow-xs">
+            <div class="prose prose-neutral prose-lg max-w-none prose-headings:font-heading prose-headings:text-primary-900 prose-a:text-accent-700">
+              <Content />
             </div>
-            <p class="text-sm text-neutral-500 mt-3">
-              We serve {business.city} and surrounding communities.{" "}
-              <a href="/service-areas" class="text-accent-700 underline underline-offset-2 hover:no-underline">View all service areas →</a>
-            </p>
           </div>
-        )}
-      </div>
 
-      <!-- Sidebar -->
-      <aside class="space-y-6">
+          <!-- Visual 3-Step Process -->
+          <div>
+            <h2 class="font-heading text-2xl sm:text-3xl font-bold text-primary-900 mb-6">
+              What to Expect on Service Day
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+              {processSteps.map((s) => (
+                <div class="rounded-2xl bg-white p-6 ring-1 ring-neutral-200/90">
+                  <div class="flex items-center justify-between mb-4">
+                    <span class="grid h-10 w-10 place-items-center rounded-xl bg-primary-900 text-white font-heading font-bold text-sm">
+                      {s.step}
+                    </span>
+                    <Icon name={s.icon} class="w-5 h-5 text-accent-600" />
+                  </div>
+                  <h3 class="font-heading font-bold text-lg text-primary-900">{s.title}</h3>
+                  <p class="text-neutral-600 text-sm leading-relaxed mt-2">{s.body}</p>
+                </div>
+              ))}
+            </div>
+          </div>
 
-        <!-- CTA card -->
-        <div class="bg-primary-900 text-white rounded-2xl p-7 sticky top-24">
-          <h3 class="font-heading font-bold text-xl text-white mb-2">Get a Free Quote</h3>
-          <p class="text-white/70 text-sm mb-6 leading-relaxed">
-            Call us or fill out the contact form for a fast, no-obligation estimate on {service.data.title.toLowerCase()}.
-          </p>
-
-          <a
-            href={`tel:${business.phoneRaw}`}
-            class="flex items-center justify-center gap-2 w-full bg-accent-600 hover:bg-accent-500 text-white font-semibold py-3.5 rounded-xl transition-colors text-base mb-3"
-          >
-            <Icon name="lucide:phone" class="w-4 h-4 shrink-0" />
-            {business.phone}
-          </a>
-          <a
-            href="/contact"
-            class="flex items-center justify-center gap-2 w-full border border-white/30 hover:border-white/60 text-white font-semibold py-3 rounded-xl transition-colors text-sm"
-          >
-            Request an Estimate
-            <Icon name="lucide:arrow-right" class="w-4 h-4 shrink-0" />
-          </a>
-
-          <div class="mt-6 pt-6 border-t border-white/10 space-y-2.5">
-            {[
-              "Free written estimates",
-              "Plant-safe soft wash process",
-              "Residential & commercial crew",
-            ].map((item) => (
-              <div class="flex items-center gap-2 text-xs text-white/75">
-                <Icon name="lucide:check" class="w-3.5 h-3.5 text-accent-400 shrink-0" />
-                {item}
+          <!-- Embedded Real Action Video (when available for this service) -->
+          {serviceVideo && (
+            <div class="rounded-2xl bg-primary-900 text-white p-6 sm:p-8 overflow-hidden">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5">
+                <div>
+                  <p class="text-xs font-semibold uppercase tracking-wider text-accent-300">Real Local Footage</p>
+                  <h2 class="font-heading text-2xl font-bold text-white mt-1">{serviceVideo.title}</h2>
+                </div>
+                <a href="/gallery" class="inline-flex items-center gap-1.5 text-xs font-semibold text-accent-300 hover:text-white">
+                  More videos
+                  <Icon name="lucide:arrow-right" class="w-3.5 h-3.5" />
+                </a>
               </div>
-            ))}
+              <div class="rounded-xl overflow-hidden bg-black/40 max-h-[480px] flex justify-center">
+                <video
+                  src={serviceVideo.src}
+                  controls
+                  playsinline
+                  preload="metadata"
+                  class="max-h-[480px] w-auto object-contain"
+                ></video>
+              </div>
+            </div>
+          )}
+
+          <!-- FAQs -->
+          <div>
+            <h2 class="font-heading text-2xl sm:text-3xl font-bold text-primary-900 mb-6">
+              {service.data.title} Questions
+            </h2>
+            <FaqAccordion items={faqItems} />
           </div>
         </div>
 
-        <!-- Other services -->
-        {allServices.length > 0 && (
-          <div class="bg-neutral-50 border border-neutral-200 rounded-2xl p-6">
-            <h3 class="font-semibold text-primary-900 text-sm uppercase tracking-wide mb-4">Also Available</h3>
-            <ul class="space-y-2">
-              {allServices.map((s) => (
-                <li>
-                  <a
-                    href={`/services/${s.data.urlSlug}`}
-                    class="flex items-center gap-2.5 text-sm text-neutral-700 hover:text-accent-700 transition-colors py-1"
-                  >
-                    {s.data.icon && <Icon name={s.data.icon} class="w-4 h-4 text-neutral-500" />}
-                    {s.data.title}
-                  </a>
-                </li>
-              ))}
-            </ul>
+        <!-- Right Sidebar: Sticky Estimate + Related Services + Service Areas -->
+        <aside class="lg:col-span-4 space-y-6 lg:sticky lg:top-24">
+          <div class="rounded-2xl bg-primary-900 text-white p-8 shadow-xl">
+            <h2 class="font-heading font-bold text-2xl text-white">Request an Estimate</h2>
+            <p class="text-white/75 text-sm mt-2 leading-relaxed">
+              Get a clear, itemized written quote for {service.data.title.toLowerCase()} in Perrysburg, Toledo, or Southeast Michigan.
+            </p>
+
+            <div class="mt-6 space-y-3">
+              <a
+                href={`tel:${business.phoneRaw}`}
+                class="flex items-center justify-center gap-2 w-full bg-accent-600 hover:bg-accent-500 text-white font-semibold h-12 rounded-xl transition-colors text-sm"
+              >
+                <Icon name="lucide:phone" class="w-4 h-4 shrink-0" />
+                Call {business.phone}
+              </a>
+              <a
+                href={`/contact?notes=${encodeURIComponent(`Interested in ${service.data.title}`)}`}
+                class="flex items-center justify-center gap-2 w-full border border-white/25 hover:bg-white/10 text-white font-semibold h-12 rounded-xl transition-colors text-sm"
+              >
+                Request Online
+                <Icon name="lucide:arrow-right" class="w-4 h-4 shrink-0" />
+              </a>
+              <a
+                href="/tools/cost-estimator"
+                class="flex items-center justify-center gap-2 w-full bg-white/10 hover:bg-white/15 text-accent-200 font-medium h-11 rounded-xl transition-colors text-xs"
+              >
+                <Icon name="lucide:calculator" class="w-4 h-4 shrink-0" />
+                Try 30-Second Cost Estimator
+              </a>
+            </div>
           </div>
-        )}
-      </aside>
+
+          {allServices.length > 0 && (
+            <div class="rounded-2xl bg-white p-7 ring-1 ring-neutral-200/90">
+              <h3 class="font-heading font-bold text-base text-primary-900 mb-4">Related Services</h3>
+              <ul class="space-y-2">
+                {allServices.map((s) => (
+                  <li>
+                    <a
+                      href={`/services/${s.data.urlSlug}`}
+                      class="flex items-center justify-between px-3 py-2.5 rounded-xl text-sm text-neutral-700 hover:text-accent-700 hover:bg-neutral-50 transition-colors"
+                    >
+                      <span class="flex items-center gap-2.5">
+                        <Icon name={s.data.icon || "lucide:sparkles"} class="w-4 h-4 text-accent-600 shrink-0" />
+                        {s.data.title}
+                      </span>
+                      <Icon name="lucide:arrow-right" class="w-3.5 h-3.5 text-neutral-400" />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          <div class="rounded-2xl bg-white p-7 ring-1 ring-neutral-200/90">
+            <h3 class="font-heading font-bold text-base text-primary-900 mb-3">Service Areas</h3>
+            <div class="flex flex-wrap gap-2">
+              {locations.map((loc) => (
+                <a
+                  href={`/service-areas/${loc.data.urlSlug}`}
+                  class="px-3 py-1.5 rounded-lg bg-neutral-100 hover:bg-accent-50 text-xs font-medium text-neutral-700 hover:text-accent-700 transition-colors"
+                >
+                  {loc.data.city}, {loc.data.state}
+                </a>
+              ))}
+            </div>
+          </div>
+        </aside>
+
+      </div>
     </div>
-  </div>
+  </section>
+
+  <Cta />
 </Layout>

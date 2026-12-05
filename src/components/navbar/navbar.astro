@@ -23,7 +23,7 @@ function isActive(path: string) {
 ---
 
 <nav id="site-nav" aria-label="Main navigation">
-  <div class="max-w-7xl mx-auto px-5">
+  <div class="max-w-[1440px] mx-auto px-6 lg:px-10">
     <div class="flex items-center justify-between h-[72px] gap-4">
 
       <!-- Brand Logo + Name -->
@@ -278,18 +278,27 @@ function isActive(path: string) {
         </a>
       </div>
 
-      <!-- Mobile Menu Toggle -->
-      <button
-        id="mobile-menu-btn"
-        type="button"
-        class="lg:hidden p-2 rounded-xl text-neutral-700 hover:text-primary-900 hover:bg-neutral-100 transition-colors"
-        aria-expanded="false"
-        aria-controls="mobile-menu"
-        aria-label="Toggle menu"
-      >
-        <Icon id="menu-icon-open" name="lucide:menu" class="w-6 h-6" />
-        <Icon id="menu-icon-close" name="lucide:x" class="w-6 h-6 hidden" />
-      </button>
+      <!-- Mobile Top Call Now + Menu Toggle -->
+      <div class="flex lg:hidden items-center gap-2 shrink-0">
+        <a
+          href={`tel:${business.phoneRaw}`}
+          class="inline-flex items-center gap-1.5 bg-accent-600 hover:bg-accent-700 text-white text-xs font-semibold px-3.5 h-9 rounded-xl whitespace-nowrap shadow-xs active:scale-[0.98]"
+        >
+          <Icon name="lucide:phone" class="w-3.5 h-3.5 shrink-0" />
+          Call Now
+        </a>
+        <button
+          id="mobile-menu-btn"
+          type="button"
+          class="p-2 rounded-xl text-neutral-700 hover:text-primary-900 hover:bg-neutral-100 transition-colors"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+          aria-label="Toggle menu"
+        >
+          <Icon id="menu-icon-open" name="lucide:menu" class="w-6 h-6" />
+          <Icon id="menu-icon-close" name="lucide:x" class="w-6 h-6 hidden" />
+        </button>
+      </div>
     </div>
 
     <!-- Mobile Menu Panel -->
