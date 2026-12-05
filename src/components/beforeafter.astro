@@ -1,86 +1,83 @@
 ---
 import { Icon } from "astro-icon/components";
-import { business } from "@/config/business";
 
-const projects = [
+const featuredJobs = [
   {
-    label: business.primaryServices[0],
-    delay: 0,
-    // Add real WebP photos from public/images/. Both before and after: a split card. Only after: a photo card.
-    // No photos at all: this section is left out of the page.
-    // e.g. after: "/images/service-one-after.webp"
-    before: "",
-    beforeAlt: `${business.primaryServices[0]} job before, ${business.name}`,
-    after: "",
-    afterAlt: `${business.primaryServices[0]} job after, ${business.name}`,
+    title: "Roof Soft Washing",
+    location: "Perrysburg, OH",
+    serviceHref: "/services/roof-cleaning",
+    image: "/images/all-american-project-perrysburg-roof.webp",
+    alt: "Clean shingle roof after soft washing in Perrysburg, Ohio by All American Soft Wash LLC",
   },
   {
-    label: business.primaryServices[1],
-    delay: 100,
-    before: "",
-    beforeAlt: `${business.primaryServices[1]} job before, ${business.name}`,
-    after: "",
-    afterAlt: `${business.primaryServices[1]} job after, ${business.name}`,
+    title: "House Washing & Exterior Rinse",
+    location: "Maumee, OH",
+    serviceHref: "/services/house-washing",
+    image: "/images/all-american-project-maumee-house-wash.webp",
+    alt: "Residential house washing project in Maumee, Ohio by All American Soft Wash LLC",
   },
   {
-    label: business.primaryServices[2],
-    delay: 200,
-    before: "",
-    beforeAlt: `${business.primaryServices[2]} job before, ${business.name}`,
-    after: "",
-    afterAlt: `${business.primaryServices[2]} job after, ${business.name}`,
+    title: "Commercial Storefront Washing",
+    location: "Sylvania, OH",
+    serviceHref: "/services/storefront-washing",
+    image: "/images/all-american-project-sylvania-storefront.webp",
+    alt: "Commercial storefront washing in Sylvania, Ohio by All American Soft Wash LLC",
   },
 ];
-
-const shown = projects.filter((p) => p.after);
-const photos = shown.length >= 1;
 ---
-{photos && (
-<section class="py-20 lg:py-28 bg-neutral-50">
-  <div class="max-w-(--breakpoint-xl) mx-auto px-5">
+
+<section class="py-24 lg:py-32 bg-neutral-50 border-t border-neutral-200/80">
+  <div class="max-w-7xl mx-auto px-5">
     <div class="max-w-2xl" data-aos="fade-up">
-      <h2 class="font-heading text-4xl lg:text-5xl font-extrabold text-primary-900 leading-[1.05]">
-        Recent work around {business.city}
+      <h2 class="font-heading text-3xl sm:text-4xl lg:text-5xl font-bold text-primary-900 leading-[1.06] tracking-[-0.025em]">
+        Recent Work Across Northwest Ohio
       </h2>
-      <p class="text-neutral-600 text-lg mt-4 leading-relaxed">
-        Real projects, finished and cleaned up. Every one comes with our {business.guaranteeText.toLowerCase()}.
+      <p class="text-neutral-600 text-base sm:text-lg mt-4 leading-relaxed">
+        Real residential estates, storefronts, and wood restorations completed by our local crew.
       </p>
     </div>
 
-    <!-- Mosaic: one large photo and two stacked beside it. -->
-    <div class="grid lg:grid-cols-3 lg:grid-rows-2 gap-5 mt-12">
-      {shown.map((project, i) => (
-        <figure
-          data-aos="fade-up"
-          data-aos-delay={project.delay}
-          class:list={["group relative overflow-hidden rounded-2xl bg-primary-900 min-h-[16rem] sm:min-h-[20rem]", shown.length === 3 && i === 0 && "lg:col-span-2 lg:row-span-2 lg:min-h-[34rem]"]}
+    <div class="grid grid-cols-1 lg:grid-cols-3 lg:grid-rows-2 gap-6 mt-14">
+      {featuredJobs.map((job, i) => (
+        <a
+          href={job.serviceHref}
+          data-media-reveal
+          class:list={[
+            "group relative overflow-hidden rounded-2xl bg-primary-900 min-h-[18rem] sm:min-h-[21rem] ring-1 ring-neutral-200/80",
+            i === 0 && "lg:col-span-2 lg:row-span-2 lg:min-h-[36rem]",
+          ]}
         >
-          {project.before ? (
-            <div class="absolute inset-0 grid grid-cols-2">
-              <img src={project.before} alt={project.beforeAlt} class="h-full w-full object-cover" loading="lazy" decoding="async" />
-              <img src={project.after} alt={project.afterAlt} class="h-full w-full object-cover" loading="lazy" decoding="async" />
-            </div>
-          ) : (
-            <img src={project.after} alt={project.afterAlt} class="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy" decoding="async" />
-          )}
-          <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 via-black/30 to-transparent p-5 pt-16">
-            <p class="text-white font-semibold leading-tight">{project.label}</p>
-            <p class="text-white/70 text-sm mt-1">{business.city}, {business.state}</p>
+          <img
+            src={job.image}
+            alt={job.alt}
+            width="1200"
+            height="900"
+            loading="lazy"
+            decoding="async"
+            class="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+          />
+          <div
+            class="absolute inset-x-0 bottom-0 p-6 pt-20"
+            style="background: linear-gradient(180deg, transparent 0%, rgba(11,19,36,0.82) 100%);"
+          >
+            <p class="font-heading text-white text-xl font-bold leading-snug">{job.title}</p>
+            <p class="text-white/80 text-sm mt-1 flex items-center gap-1.5">
+              <Icon name="lucide:map-pin" class="w-3.5 h-3.5 text-accent-300 shrink-0" />
+              {job.location}
+            </p>
           </div>
-        </figure>
+        </a>
       ))}
     </div>
 
-    <div class="mt-10 flex flex-col sm:flex-row sm:items-center gap-4" data-aos="fade-up">
+    <div class="mt-10 flex flex-wrap items-center gap-6" data-aos="fade-up">
       <a
-        href="/contact"
-        class="inline-flex items-center justify-center gap-2 bg-accent-500 hover:bg-accent-600 text-white font-bold px-7 h-14 rounded-xl transition-colors shadow-sm"
+        href="/gallery"
+        class="inline-flex items-center gap-2 text-accent-700 font-semibold hover:text-accent-800 transition-colors text-sm sm:text-base"
       >
-        Get a free quote for your property
-        <Icon name="lucide:arrow-right" class="w-5 h-5" />
+        View full project gallery
+        <Icon name="lucide:arrow-right" class="w-4 h-4" />
       </a>
-      <a href="/gallery" class="inline-flex items-center gap-2 text-primary-700 font-semibold hover:text-primary-900 transition-colors">See the full gallery</a>
     </div>
   </div>
 </section>
-)}

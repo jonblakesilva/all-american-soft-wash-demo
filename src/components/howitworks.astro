@@ -1,64 +1,79 @@
 ---
 import { Icon } from "astro-icon/components";
+
 const steps = [
   {
     number: "01",
-    title: "Request a Free Quote",
+    title: "Surface Assessment & Transparent Estimate",
     description:
-      "Call us or fill out our quick online form. We'll ask a few questions to understand your needs and get back to you fast, usually the same business day.",
-    icon: "lucide:message-square-text",
+      "Share your address and goals by phone or online. We inspect the materials on your home or facility and send a clear written quote with no surprises.",
+    icon: "lucide:clipboard-check",
   },
   {
     number: "02",
-    title: "We Show Up On Time",
+    title: "Landscape Pre-Soak & Precision Soft Wash",
     description:
-      "Our team arrives at the scheduled window, introduces themselves, and does a quick walk-through of the work before starting. No surprises, no upsells.",
-    icon: "lucide:clock",
+      "Before treatment starts, we saturate nearby shrubs and turf with fresh water, then apply calibrated low-pressure solutions that remove organic growth at the root.",
+    icon: "lucide:droplets",
   },
   {
     number: "03",
-    title: "Work Done Right, Guaranteed",
+    title: "Fresh-Water Rinse & Final Walkthrough",
     description:
-      "We complete the job to a high standard and clean up after ourselves. If anything isn't right, we come back and fix it free of charge. That's our promise.",
-    icon: "lucide:circle-check-big",
+      "Every elevation, trim edge, and concrete border is rinsed clean and reviewed with you on site so the property looks sharp before our truck leaves.",
+    icon: "lucide:sparkles",
   },
 ];
 ---
 
-<section class="py-20 lg:py-28 bg-neutral-50">
-  <div class="max-w-(--breakpoint-xl) mx-auto px-5">
-    <div class="grid lg:grid-cols-[0.8fr_1.2fr] gap-12 lg:gap-20">
-      <div class="lg:sticky lg:top-28 self-start" data-aos="fade-up">
-        <h2 class="font-heading text-4xl lg:text-5xl font-extrabold text-primary-900 leading-[1.05]">
-          Three steps from quote to done
+<section class="py-24 lg:py-32 bg-neutral-50 border-y border-neutral-200/80">
+  <div class="max-w-7xl mx-auto px-5">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+
+      <div class="lg:col-span-5 lg:sticky lg:top-28" data-aos="fade-up">
+        <h2 class="font-heading text-3xl sm:text-4xl lg:text-5xl font-bold text-primary-900 leading-[1.06] tracking-[-0.025em]">
+          Built Around Surface Safety and Lasting Results
         </h2>
-        <p class="text-neutral-600 text-lg mt-4 leading-relaxed max-w-md">
-          No runaround. You know what happens next at every step.
+        <p class="text-neutral-600 text-base sm:text-lg mt-5 leading-relaxed max-w-md">
+          High pressure damages vinyl, mortar, and roof granules. Our soft wash method pairs biodegradable chemistry with disciplined preparation.
         </p>
-        <a
-          href="/contact"
-          class="mt-8 inline-flex items-center justify-center gap-2 bg-accent-500 hover:bg-accent-600 text-white font-bold px-7 h-14 rounded-xl transition-colors shadow-sm"
-        >
-          Start with a free quote
-          <Icon name="lucide:arrow-right" class="w-5 h-5" />
-        </a>
+        <div class="mt-8">
+          <a
+            href="/contact"
+            class="inline-flex items-center justify-center gap-2 bg-accent-600 hover:bg-accent-700 text-white font-semibold px-7 h-13 rounded-xl whitespace-nowrap transition-all duration-200 shadow-sm active:scale-[0.98]"
+          >
+            Request an Estimate
+            <Icon name="lucide:arrow-right" class="w-4 h-4" />
+          </a>
+        </div>
       </div>
 
-      <ol class="relative">
-        <div class="absolute left-[1.65rem] top-6 bottom-6 w-px bg-neutral-300" aria-hidden="true"></div>
+      <ol class="lg:col-span-7 relative space-y-6">
+        <div class="hidden sm:block absolute left-7 top-8 bottom-8 w-px bg-neutral-300/90" aria-hidden="true"></div>
         {steps.map((step, i) => (
-          <li class="relative flex gap-6 pb-10 last:pb-0" data-aos="fade-up" data-aos-delay={(i + 1) * 80}>
-            <div class="relative z-10 grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-primary-900 text-white font-heading text-xl font-bold">{step.number}</div>
-            <div class="rounded-2xl bg-white p-6 ring-1 ring-neutral-200 flex-1">
-              <div class="flex items-center gap-2.5">
-                <Icon name={step.icon} class="w-5 h-5 text-accent-700" />
-                <h3 class="font-heading font-bold text-xl text-primary-900">{step.title}</h3>
+          <li
+            class="relative flex flex-col sm:flex-row gap-5 sm:gap-6"
+            data-aos="fade-up"
+            data-aos-delay={i * 90}
+          >
+            <div class="relative z-10 grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-primary-900 text-white font-heading text-lg font-bold shadow-sm">
+              {step.number}
+            </div>
+            <div class="flex-1 rounded-2xl bg-white p-7 ring-1 ring-neutral-200/90 shadow-xs">
+              <div class="flex items-center gap-3">
+                <Icon name={step.icon} class="w-5 h-5 text-accent-600 shrink-0" />
+                <h3 class="font-heading font-bold text-xl text-primary-900 leading-snug">
+                  {step.title}
+                </h3>
               </div>
-              <p class="text-neutral-600 leading-relaxed mt-2">{step.description}</p>
+              <p class="text-neutral-600 text-sm sm:text-base leading-relaxed mt-3">
+                {step.description}
+              </p>
             </div>
           </li>
         ))}
       </ol>
+
     </div>
   </div>
 </section>

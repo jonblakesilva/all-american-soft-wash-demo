@@ -3,71 +3,69 @@
 @plugin '@tailwindcss/typography';
 
 @theme {
-  /* Typography */
+  /* Typography: Outfit + Bricolage Grotesque (Architectural Sans, zero Inter) */
   --font-sans:
-    "Inter Variable", Inter, ui-sans-serif, system-ui, sans-serif,
+    "Outfit Variable", Outfit, ui-sans-serif, system-ui, sans-serif,
     "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
   --font-heading:
     "Bricolage Grotesque Variable", "Outfit Variable", Outfit, ui-sans-serif, system-ui, sans-serif;
 
-  /* ── Primary: Deep Navy ──
-     Used for: dark sections, headings, nav backgrounds, footer */
-  --color-primary-50:  #EFF4FF;
-  --color-primary-100: #DBE8FF;
-  --color-primary-200: #BFD4FF;
-  --color-primary-300: #93B5FD;
-  --color-primary-400: #608BF8;
-  --color-primary-500: #3B63F0;
-  --color-primary-600: #1E42D0;
-  --color-primary-700: #1632A8;
-  --color-primary-800: #1A2D70;
-  --color-primary-900: #0F1E4A;
+  /* ── Primary: Architectural Obsidian Navy ── */
+  --color-primary-50:  #F4F7FB;
+  --color-primary-100: #E6EDF7;
+  --color-primary-200: #CBD8EC;
+  --color-primary-300: #9BB4DA;
+  --color-primary-400: #6487BF;
+  --color-primary-500: #3A619F;
+  --color-primary-600: #26477E;
+  --color-primary-700: #1B3460;
+  --color-primary-800: #132342;
+  --color-primary-900: #0B1324;
 
-  /* ── Accent: Vivid Orange ──
-     Used for: CTA buttons, badges, highlights, hover states */
-  --color-accent-50:  #FFF7ED;
-  --color-accent-100: #FFEDD5;
-  --color-accent-200: #FED7AA;
-  --color-accent-300: #FDBA74;
-  --color-accent-400: #FB923C;
-  --color-accent-500: #F97316;
-  --color-accent-600: #EA580C;
-  --color-accent-700: #C2410C;
-  --color-accent-800: #9A3412;
-  --color-accent-900: #7C2D12;
+  /* ── Accent: Architectural Cobalt (Single locked accent across entire site) ── */
+  --color-accent-50:  #EFF6FF;
+  --color-accent-100: #DBEAFE;
+  --color-accent-200: #BFDBFE;
+  --color-accent-300: #93C5FD;
+  --color-accent-400: #60A5FA;
+  --color-accent-500: #2563EB;
+  --color-accent-600: #1D4ED8;
+  --color-accent-700: #1E40AF;
+  --color-accent-800: #1E3A8A;
+  --color-accent-900: #172554;
 
-  /* ── Neutral: Warm Gray ── */
-  --color-neutral-50:  #FAFAF9;
-  --color-neutral-100: #F5F5F4;
-  --color-neutral-200: #E7E5E4;
-  --color-neutral-300: #D6D3D1;
-  --color-neutral-400: #A8A29E;
-  --color-neutral-500: #78716C;
-  --color-neutral-600: #57534E;
-  --color-neutral-700: #44403C;
-  --color-neutral-800: #292524;
-  --color-neutral-900: #1C1917;
+  /* ── Neutral: Cool Architectural Alabaster & Slate ── */
+  --color-neutral-50:  #F8FAFC;
+  --color-neutral-100: #F1F5F9;
+  --color-neutral-200: #E2E8F0;
+  --color-neutral-300: #CBD5E1;
+  --color-neutral-400: #94A3B8;
+  --color-neutral-500: #64748B;
+  --color-neutral-600: #475569;
+  --color-neutral-700: #334155;
+  --color-neutral-800: #1E293B;
+  --color-neutral-900: #0F172A;
 
   /* ── Functional ── */
-  --color-success:       #16A34A;
+  --color-success:       #15803D;
   --color-success-light: #F0FDF4;
-  --color-warning:       #D97706;
+  --color-warning:       #B45309;
   --color-warning-light: #FFFBEB;
-  --color-error:         #DC2626;
+  --color-error:         #B91C1C;
   --color-error-light:   #FEF2F2;
 
-  /* ── Radii ── */
-  --radius-sm:  4px;
-  --radius-md:  8px;
+  /* ── Radii (Shape Consistency Lock) ── */
+  --radius-sm:  6px;
+  --radius-md:  10px;
   --radius-lg:  12px;
   --radius-xl:  16px;
   --radius-2xl: 24px;
 
-  /* ── Shadows ── */
-  --shadow-card:       0 1px 3px 0 rgb(0 0 0 / 0.10), 0 1px 2px -1px rgb(0 0 0 / 0.10);
-  --shadow-card-hover: 0 10px 25px -5px rgb(0 0 0 / 0.15), 0 8px 10px -6px rgb(0 0 0 / 0.10);
-  --shadow-nav:        0 4px 20px rgb(0 0 0 / 0.10);
-  --shadow-glow:       0 0 0 3px rgb(249 115 22 / 0.30);
+  /* ── Tinted Architectural Shadows (zero pure-black shadows on light backgrounds) ── */
+  --shadow-card:       0 1px 2px 0 rgb(11 19 36 / 0.05), 0 4px 16px -4px rgb(11 19 36 / 0.06);
+  --shadow-card-hover: 0 18px 40px -12px rgb(11 19 36 / 0.14), 0 6px 16px -6px rgb(11 19 36 / 0.08);
+  --shadow-nav:        0 8px 30px -10px rgb(11 19 36 / 0.10);
+  --shadow-glow:       0 0 0 3px rgb(37 99 235 / 0.28);
 }
 
 @layer base {
@@ -79,94 +77,137 @@
     border-color: var(--color-neutral-200, currentColor);
   }
 
+  html {
+    scroll-behavior: smooth;
+  }
+
   body {
     color: var(--color-neutral-900);
     background-color: #ffffff;
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-heading);
     color: var(--color-primary-900);
-    letter-spacing: -0.02em;
+    letter-spacing: -0.025em;
     text-wrap: balance;
   }
 
   a { text-decoration: none; }
 }
 
-/* ── Keyframes ──────────────────────────────────────────── */
+/* ── Entrance Keyframes ──────────────────────────────────────────── */
 @keyframes fadeUp {
-  from { opacity: 0; transform: translateY(20px); }
+  from { opacity: 0; transform: translateY(18px); }
   to   { opacity: 1; transform: translateY(0); }
 }
-@keyframes fadeIn {
-  from { opacity: 0; }
-  to   { opacity: 1; }
-}
-@keyframes float {
-  0%, 100% { transform: translateY(0px); }
-  50%       { transform: translateY(-8px); }
-}
 @keyframes scaleIn {
-  from { opacity: 0; transform: scale(0.95); }
+  from { opacity: 0; transform: scale(0.97); }
   to   { opacity: 1; transform: scale(1); }
 }
-@keyframes slideInLeft {
-  from { opacity: 0; transform: translateX(-24px); }
-  to   { opacity: 1; transform: translateX(0); }
-}
-@keyframes countUp {
-  from { opacity: 0; }
-  to   { opacity: 1; }
+
+.hero-1 { animation: fadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.05s both; }
+.hero-2 { animation: fadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.16s both; }
+.hero-3 { animation: fadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.28s both; }
+.hero-4 { animation: fadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.38s both; }
+.hero-card { animation: scaleIn 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.18s both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-1, .hero-2, .hero-3, .hero-4, .hero-card {
+    animation: none !important;
+  }
 }
 
-/* Hero entrance animations */
-.hero-1 { animation: fadeUp  0.7s ease 0.10s both; }
-.hero-2 { animation: fadeUp  0.7s ease 0.25s both; }
-.hero-3 { animation: fadeUp  0.7s ease 0.40s both; }
-.hero-4 { animation: fadeUp  0.7s ease 0.55s both; }
-.hero-5 { animation: fadeUp  0.7s ease 0.70s both; }
-.hero-card { animation: scaleIn 0.6s ease 0.35s both; }
-
-/* ── Sticky Nav ─────────────────────────────────────────── */
+/* ── Sticky Glassmorphic Nav (Web frosted-glass approximation) ──── */
 #site-nav {
   position: sticky;
   top: 0;
   z-index: 50;
-  background: white;
-  transition: box-shadow 0.25s ease, background 0.25s ease;
+  background: rgb(255 255 255 / 0.86);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  border-bottom: 1px solid rgb(226 232 240 / 0.75);
+  transition: box-shadow 0.25s ease, background-color 0.25s ease;
 }
 #site-nav.scrolled {
+  background: rgb(255 255 255 / 0.95);
   box-shadow: var(--shadow-nav);
 }
-
-/* ── Performance ────────────────────────────────────────── */
-img { content-visibility: auto; }
-
-/* Lucide icons inside a hovered card (.group) get a small springy nudge. */
-.group svg[data-icon] { transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1); }
-.group:hover svg[data-icon] { transform: scale(1.12) rotate(-6deg); }
-@media (prefers-reduced-motion: reduce) { .group:hover svg[data-icon] { transform: none; } }
-
-/* ── Premium finish ─────────────────────────────────────── */
-/* Buttons on the accent color use dark text: white on amber or orange fails contrast. */
-:is(a, button).bg-accent-500 { color: var(--color-neutral-900); }
-:is(a, button).bg-accent-500 svg { color: inherit; }
-
-/* Keyboard focus is always visible. */
-:focus-visible { outline: 2px solid var(--color-accent-500); outline-offset: 3px; }
-
-/* Hero glow: a soft light from the primary color, never a flat slab. */
-.hero-glow {
-  background-image:
-    radial-gradient(60rem 36rem at 85% -10%, color-mix(in srgb, var(--color-primary-600) 55%, transparent), transparent 60%),
-    radial-gradient(40rem 28rem at -10% 110%, color-mix(in srgb, var(--color-accent-500) 9%, transparent), transparent 60%);
+@media (prefers-reduced-transparency: reduce) {
+  #site-nav {
+    background: #ffffff;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
 }
 
-/* Soft lift for cards that link somewhere. */
-.card-lift { transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease, border-color 0.3s ease; }
-.card-lift:hover { transform: translateY(-3px); box-shadow: var(--shadow-card-hover); }
-.card-lift:active { transform: translateY(-1px) scale(0.99); }
-@media (prefers-reduced-motion: reduce) { .card-lift, .card-lift:hover { transform: none; } }
+/* ── Frosted Surface Utility (Web glassmorphism approximation) ──── */
+.glass-surface {
+  background: rgb(255 255 255 / 0.88);
+  backdrop-filter: blur(16px) saturate(150%);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+  border: 1px solid rgb(255 255 255 / 0.6);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.7),
+    0 20px 45px -16px rgb(11 19 36 / 0.16);
+}
+@media (prefers-reduced-transparency: reduce) {
+  .glass-surface {
+    background: #ffffff;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+
+/* ── Performance & Tactile Motion ───────────────────────────────── */
+img { content-visibility: auto; }
+
+.group svg[data-icon] {
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.group:hover svg[data-icon] {
+  transform: scale(1.1) rotate(-4deg);
+}
+@media (prefers-reduced-motion: reduce) {
+  .group:hover svg[data-icon] { transform: none; }
+}
+
+/* High-contrast cobalt CTA buttons always use crisp white text (WCAG AA/AAA) */
+:is(a, button).bg-accent-600,
+:is(a, button).bg-accent-500 {
+  color: #ffffff;
+}
+:is(a, button).bg-accent-600 svg,
+:is(a, button).bg-accent-500 svg {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent-600);
+  outline-offset: 3px;
+}
+
+/* Subtle architectural light sheen for dark anchor surfaces */
+.hero-glow {
+  background-image:
+    radial-gradient(56rem 34rem at 90% -15%, color-mix(in srgb, var(--color-accent-500) 24%, transparent), transparent 62%),
+    radial-gradient(38rem 26rem at -10% 110%, color-mix(in srgb, var(--color-primary-500) 30%, transparent), transparent 60%);
+}
+
+/* Soft architectural lift for interactive cards */
+.card-lift {
+  transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.32s ease, border-color 0.32s ease;
+}
+.card-lift:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-card-hover);
+}
+.card-lift:active {
+  transform: translateY(-1px) scale(0.99);
+}
+@media (prefers-reduced-motion: reduce) {
+  .card-lift, .card-lift:hover, .card-lift:active { transform: none; }
+}

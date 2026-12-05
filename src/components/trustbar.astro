@@ -1,40 +1,45 @@
 ---
 import { Icon } from "astro-icon/components";
-import { business } from "@/config/business";
 
-const items = [
-  {
-    icon: "lucide:star",
-    label: `Rated ${business.rating}/5`,
-    sub: `${business.reviewCount}+ verified reviews`,
-  },
+const pillars = [
   {
     icon: "lucide:shield-check",
-    label: "Licensed & Insured",
-    sub: "Fully bonded & certified",
+    label: "Low-Pressure Soft Wash",
+    sub: "Eliminates algae without etching siding or shingles",
   },
   {
-    icon: "lucide:badge-check",
-    label: business.guaranteeText,
-    sub: "Or we make it right, free",
+    icon: "lucide:leaf",
+    label: "Plant & Landscape Safe",
+    sub: "Thorough pre-soak and fresh-water post-rinse protocol",
   },
   {
-    icon: "lucide:clock",
-    label: "Fast Response",
-    sub: "Same & next-day availability",
+    icon: "lucide:building-2",
+    label: "Residential & Commercial",
+    sub: "Private estates, apartments, storefronts, and fleets",
+  },
+  {
+    icon: "lucide:map-pin",
+    label: "Perrysburg Founded",
+    sub: "Serving 11 Ohio and Michigan communities since 2021",
   },
 ];
 ---
 
-<section class="relative z-10 -mt-16 lg:-mt-20 pb-4">
-  <div class="max-w-(--breakpoint-xl) mx-auto px-5">
-    <div class="grid grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-6 rounded-2xl bg-white p-6 lg:p-8 shadow-xl shadow-primary-900/10 ring-1 ring-neutral-200">
-      {items.map((item, i) => (
-        <div class="group flex items-center gap-3.5" data-aos="fade-up" data-aos-delay={(i + 1) * 80}>
-          <div class="shrink-0 grid h-11 w-11 place-items-center rounded-xl bg-primary-50 text-primary-700"><Icon name={item.icon} class="w-5 h-5" /></div>
+<section class="border-y border-neutral-200/80 bg-neutral-50/70 py-10">
+  <div class="max-w-7xl mx-auto px-5">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-10">
+      {pillars.map((item, i) => (
+        <div class="group flex items-start gap-3.5" data-aos="fade-up" data-aos-delay={i * 70}>
+          <div class="shrink-0 grid h-10 w-10 place-items-center rounded-xl bg-white text-accent-600 ring-1 ring-neutral-200/90 shadow-xs">
+            <Icon name={item.icon} class="w-5 h-5" />
+          </div>
           <div>
-            <div class="font-semibold text-primary-900 text-sm leading-tight">{item.label}</div>
-            <div class="text-neutral-600 text-xs mt-1">{item.sub}</div>
+            <div class="font-heading font-semibold text-primary-900 text-sm leading-snug">
+              {item.label}
+            </div>
+            <p class="text-neutral-600 text-xs mt-1 leading-relaxed">
+              {item.sub}
+            </p>
           </div>
         </div>
       ))}

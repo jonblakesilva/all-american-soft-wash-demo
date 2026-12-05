@@ -1,114 +1,126 @@
 // ─── Business Configuration ───────────────────────────────────────────────────
-// Update this file once per client site. Every page, schema, and component
-// reads from here, you should not need to change business details anywhere else.
+// All American Soft Wash LLC, Perrysburg & Greater Toledo, OH + Southeast MI
 
 export const business = {
   // ── Identity ──
-  name: "Your Business Name",
-  tagline: "Professional service you can count on, done right the first time.",
-  niche: "Home Services",          // e.g. "HVAC", "Roofing", "Plumbing", "Lawn Care"
-  yearFounded: 2010,               // used in "X years in business" stats
-  licenseNumber: "LIC-000000",     // show on About / footer (set "" to hide)
+  name: "All American Soft Wash LLC",
+  shortName: "All American Soft Wash",
+  founder: "Ryan Taber",
+  tagline:
+    "Low-pressure soft washing, architectural exterior care, and commercial surface restoration across Northwest Ohio and Southeast Michigan.",
+  niche: "Soft Washing & Exterior Care",
+  yearFounded: 2021,
+  licenseNumber: "", // Confirm license details with owner before displaying
 
   // ── Contact ──
-  phone: "(555) 555-5555",
-  phoneRaw: "5555555555",          // digits only, used in tel: links
-  // Optional. If `phone` above is a call-tracking number (for example a rented-site or ad number),
-  // put the business's REAL main line here. Search engines (the LocalBusiness data) will use it, so it
-  // matches the Google Business Profile. Leave "" to use `phone`. Format it the same way as `phone`.
-  schemaPhone: "",
-  email: "hello@yourbusiness.com",
+  phone: "(419) 705-1144",
+  phoneRaw: "4197051144",
+  schemaPhone: "(419) 705-1144",
+  email: "info@allamericansoftwashllc.com",
 
   // ── Hours (optional) ──
-  // Schema.org format, one entry per range, for example ["Mo-Fr 08:00-17:00", "Sa 09:00-13:00"].
-  // Leave [] to leave hours out of the search-engine data.
-  hours: [] as string[],
+  hours: [] as string[], // Confirm exact operating hours with owner before adding to schema
 
   // ── Location ──
-  // Service-area businesses often have no public street address.
-  // Fill city/state/zip for local SEO without exposing a home address.
-  city: "Your City",
-  state: "ST",
-  zip: "00000",
-  serviceRadius: "30 mile radius", // e.g. "50 miles", "metro area"
-  lat: 41.6638,   // city center coordinates for map embeds, update per client
-  lng: -83.5552,
+  // Contact page shows city and ZIP only; street address omitted pending owner confirmation.
+  city: "Perrysburg",
+  metro: "Toledo",
+  state: "OH",
+  zip: "43551",
+  serviceRadius: "Northwest Ohio & Southeast Michigan",
+  lat: 41.557,
+  lng: -83.6272,
 
   // ── Google ──
-  // placeId: get it from Google Maps → Share → copy the Place ID, or use
-  //   https://developers.google.com/maps/documentation/javascript/examples/places-placeid-finder
-  // Enable "Places API (New)" and "Maps Embed API" in Google Cloud Console.
-  // Set GOOGLE_PLACES_API_KEY and PUBLIC_GOOGLE_MAPS_KEY in Cloudflare env vars.
-  placeId: "",      // e.g. "ChIJN1t_tDeuEmsRUsoyG83frY4"
-  // Optional: your Google Maps listing link (Google Maps > your business > Share > copy link).
-  // Added to the search-engine data so Google can connect this site to your listing. "" to skip.
-  googleMapsUrl: "",
+  placeId: "",
+  googleMapsUrl: "https://maps.app.goo.gl/zKAJGhekH9V98oki7",
 
-  // ── Hero photo (optional) ──
-  // A wide photo of your work for the top of the home page, saved in public/images/ (WebP, about 1600px wide).
-  // Leave "" to use the clean color background. heroImageAlt describes the photo: subject, service, city.
-  heroImage: "",
-  heroImageAlt: "",
+  // ── Brand & Hero Media ──
+  logo: "/images/all-american-soft-wash-logo.webp",
+  heroImage: "/images/all-american-hero-estate.webp",
+  heroImageAlt:
+    "Freshly soft-washed luxury brick and white siding home in Perrysburg, Ohio",
 
-  // ── Links used by /quiz, /survey and /links ──
-  // bookingUrl: your online booking calendar (free estimate). Used by the quiz result screen and /links.
-  // reviewUrl:  your direct Google review link (Google Business Profile > "Ask for reviews" > copy link).
-  // storeUrl:   optional. Leave "" and the "Visit our store" button on /links is hidden.
-  bookingUrl: "https://yourbusiness.com/book",
-  reviewUrl: "https://g.page/r/REPLACE_WITH_REVIEW_ID/review",
+  // ── Links ──
+  bookingUrl: "/contact",
+  reviewUrl: "https://g.page/r/CdWQ5KYrPYFfEBM/review",
   storeUrl: "",
 
   // ── Social ──
   socials: {
-    facebook:  "",   // full URL: https://facebook.com/yourbusiness
-    instagram: "",   // full URL: https://instagram.com/yourbusiness
-    google:    "",   // Google Business Profile URL (for review link CTA)
-    nextdoor:  "",   // Nextdoor business page URL
-    tiktok:    "",   // full URL: https://tiktok.com/@yourbusiness
-    youtube:   "",   // full URL: https://youtube.com/@yourbusiness
+    facebook: "https://www.facebook.com/allamericansoftwashohio",
+    instagram: "https://www.instagram.com/allamericansoftwashllc/",
+    google: "https://maps.app.goo.gl/zKAJGhekH9V98oki7",
+    nextdoor: "",
+    tiktok: "",
+    youtube: "https://www.youtube.com/@allamericansoftwashllc",
   },
 
   // ── Trust / SEO signals ──
-  reviewCount: 200,           // shown in hero and trust bar ("200+ reviews")
-  rating: "4.9",              // shown as "Rated 4.9/5"
-  // Put the star rating and reviews into search-engine data (schema)? Leave false until
-  // reviewCount and rating above are your REAL Google numbers. Fake ratings in schema can get a site penalized.
+  // Keep showRatingInSchema false until live Google count and rating are verified by owner.
+  reviewCount: 100,
+  rating: "5.0",
   showRatingInSchema: false,
-  priceRange: "$$",           // search-engine price hint: "$" cheap, "$$" typical, "$$$" premium, "$$$$" high end
-  guaranteeText: "100% Satisfaction Guaranteed",
-  // Short claims shown under the main buttons (separated by dots). Only list what is TRUE for you.
-  // Examples: "Free estimate", "No obligation", "Licensed & insured", "Same-day response".
-  ctaProof: ["Free estimate", "No obligation"],
+  priceRange: "$$",
+  guaranteeText: "Plant-Safe Soft Wash Process",
+  ctaProof: ["Free Written Estimates", "Residential & Commercial", "Founded in Perrysburg"],
 
-  // ── Quick-stats (homepage stat band) ──
+  // ── Quick-stats ──
   stats: {
-    jobsCompleted:    500,   // e.g. 500+ jobs completed
-    yearsInBusiness:  15,    // override or calculate from yearFounded
-    satisfactionRate: 98,    // percentage
-    citiesServed:     12,    // number of cities/towns in service area
+    jobsCompleted: 600,
+    yearsInBusiness: 5,
+    satisfactionRate: 99,
+    citiesServed: 11,
   },
 
   // ── Optional pages ──
-  // Switch a page off (false) if the business does not offer it. The page is then not built,
-  // its footer link disappears and it stays out of the sitemap. Content: src/optional-pages/.
   optionalPages: {
-    emergency: true,   // /emergency: promises fast, after-hours response. Only if they really do it.
-    offers: true,      // /offers: current deals and discounts. Edit the offers first.
-    financing: true,   // /financing: payment plans. Only if they offer financing through a real lender.
+    emergency: false,
+    offers: false,
+    financing: false,
   },
 
-  // ── Services (short list for footer quick-links) ──
-  // Full service pages live in src/content/services/, this is just for the footer.
+  // ── Services (short list for forms and footer) ──
   primaryServices: [
-    "Service One",
-    "Service Two",
-    "Service Three",
-    "Service Four",
-    "Service Five",
-    "Emergency Service",
+    "House Washing",
+    "Roof Soft Washing",
+    "Driveway & Concrete Cleaning",
+    "Commercial Building Washing",
+    "Deck & Wood Staining",
+    "Exterior & Interior Painting",
   ],
-  // ── Home page FAQs (optional) ──
-  // Shown in the FAQ section of the home page. Leave [] to use the built-in default questions.
-  // Edit these so every answer is true for your business. Never promise a result you cannot back up.
-  faqs: [] as { question: string; answer: string }[],
+
+  // ── Home page FAQs ──
+  faqs: [
+    {
+      question: "What is the difference between soft washing and high-pressure washing?",
+      answer:
+        "Soft washing uses biodegradable cleaning solutions at low pressure to eliminate algae, mildew, and organic staining at the root without etching siding, stripping paint, or loosening roof shingles. High-pressure surface cleaning is reserved for durable concrete driveways, walkways, and commercial flatwork.",
+    },
+    {
+      question: "How do you protect plants, landscaping, and delicate trim during a wash?",
+      answer:
+        "Before any treatment begins, our crew pre-soaks surrounding shrubbery, flower beds, and lawn edges with fresh water, covers sensitive plantings when needed, and performs a thorough post-wash rinse so your landscaping stays healthy.",
+    },
+    {
+      question: "Are the black streaks on my roof dirt or something else?",
+      answer:
+        "Those dark streaks are Gloeocapsa magma, a hardy algae that feeds on the limestone filler inside asphalt shingles. Our no-pressure roof soft wash neutralizes the growth safely without voiding shingle warranties or dislodging protective granules.",
+    },
+    {
+      question: "Which Ohio and Michigan communities do you serve?",
+      answer:
+        "Based in Perrysburg, OH, we serve Toledo, Sylvania, Maumee, Bowling Green, Monclova, and Waterville in Ohio, along with Ann Arbor, Temperance, Lambertville, and Bedford Township in Southeast Michigan.",
+    },
+    {
+      question: "Do you handle commercial buildings, fleets, and multi-unit properties?",
+      answer:
+        "Yes. Our commercial division handles multi-story apartment complexes, storefronts, industrial steel facilities, and commercial truck fleets with flexible scheduling to minimize disruption to tenants and operations.",
+    },
+    {
+      question: "Do you also offer wood staining, painting, and exterior touch-ups?",
+      answer:
+        "Yes. Alongside soft washing and pressure washing, All American Soft Wash LLC provides deck and pergola staining, concrete sealing, interior and exterior painting, and light handyman services so one trusted crew can restore your property.",
+    },
+  ],
 };

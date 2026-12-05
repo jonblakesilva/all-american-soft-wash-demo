@@ -159,30 +159,27 @@ const faqItems = [
 
           <a
             href={`tel:${business.phoneRaw}`}
-            class="flex items-center justify-center gap-2 w-full bg-accent-500 hover:bg-accent-600 text-white font-bold py-3.5 rounded-xl transition-colors text-base mb-3"
+            class="flex items-center justify-center gap-2 w-full bg-accent-600 hover:bg-accent-500 text-white font-semibold py-3.5 rounded-xl transition-colors text-base mb-3"
           >
-            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-              <path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24 11.5 11.5 0 003.6.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1 11.5 11.5 0 00.57 3.6 1 1 0 01-.24 1.01l-2.21 2.18z"/>
-            </svg>
+            <Icon name="lucide:phone" class="w-4 h-4 shrink-0" />
             {business.phone}
           </a>
           <a
             href="/contact"
-            class="flex items-center justify-center w-full border-2 border-white/30 hover:border-white/60 text-white font-semibold py-3 rounded-xl transition-colors text-sm"
+            class="flex items-center justify-center gap-2 w-full border border-white/30 hover:border-white/60 text-white font-semibold py-3 rounded-xl transition-colors text-sm"
           >
-            Request Online →
+            Request an Estimate
+            <Icon name="lucide:arrow-right" class="w-4 h-4 shrink-0" />
           </a>
 
-          <div class="mt-6 pt-6 border-t border-white/10 space-y-2">
+          <div class="mt-6 pt-6 border-t border-white/10 space-y-2.5">
             {[
-              "Free estimates",
-              "Licensed & insured",
-              business.guaranteeText,
+              "Free written estimates",
+              "Plant-safe soft wash process",
+              "Residential & commercial crew",
             ].map((item) => (
-              <div class="flex items-center gap-2 text-xs text-white/70">
-                <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 text-accent-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
-                </svg>
+              <div class="flex items-center gap-2 text-xs text-white/75">
+                <Icon name="lucide:check" class="w-3.5 h-3.5 text-accent-400 shrink-0" />
                 {item}
               </div>
             ))}
