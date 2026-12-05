@@ -2,6 +2,7 @@
 import { getCollection, render } from "astro:content";
 import Layout from "@/layouts/Layout.astro";
 import FaqAccordion from "@/components/faqaccordion.astro";
+import ServiceAreaMap from "@/components/serviceareamap.astro";
 import Cta from "@/components/cta.astro";
 import { Icon } from "astro-icon/components";
 import { business } from "@/config/business";
@@ -193,5 +194,11 @@ const faqItems = [
     </div>
   </section>
 
+  <ServiceAreaMap
+    query={`${city}, ${state}`}
+    zoom={12}
+    heading={`Local Service Map for ${city}, ${state}`}
+    subheading={`We serve residential estates, HOAs, apartments, and commercial facilities throughout ${city}, ${state} and nearby communities.`}
+  />
   <Cta />
 </Layout>

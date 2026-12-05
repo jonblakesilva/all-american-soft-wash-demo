@@ -11,11 +11,14 @@ image:
   alt: "Before and after commercial tanker truck washing removing winter road salt in Toledo, Ohio by All American Soft Wash LLC"
 ---
 
-## Keep Your Fleet Sharp and Protected From Road Salt
+## Mobile Two-Step Fleet Washing That Protects Paint and Brand Wraps
 
-Diesel soot, road film, and Ohio winter brine corrode frames and dull company wraps. We come directly to your yard to wash box trucks, tractors, trailers, and heavy equipment on a recurring schedule.
+Ohio winter brine, diesel exhaust soot, and highway grime corrode aluminum tanks, dull company graphics, and eat away at undercarriage components. Instead of paying drivers to sit in truck-wash lines, our mobile fleet rig comes directly to your yard during downtime.
 
-### How Our Fleet Washing Works
-1. **On-Site Yard Arrival:** We wash your fleet right at your Toledo or Perrysburg lot during downtime.
-2. **Two-Step Detergent Wash:** Road film and exhaust soot are broken down safely without harming vinyl decals or aluminum trim.
-3. **Spot-Free Rinse:** Vehicles dry clean and ready for the road on weekly, bi-weekly, or monthly schedules.
+### Fleets & Equipment We Maintain
+- **Fuel Tankers, Semis & Box Trucks:** Two-step acid-and-alkaline neutralization strips heavy winter salt film cleanly without dulling polished aluminum or custom vinyl wraps.
+- **Commercial Service Vans & Utility Fleets:** Ideal for regional delivery fleets, contractors, and [Municipal Public-Works Fleets](/who-we-help/municipalities).
+- **Heavy Equipment & Trailers:** Degreasing and mud removal for construction and industrial equipment across [Toledo](/service-areas/toledo-oh) and [Perrysburg](/service-areas/perrysburg-oh).
+
+### Reliable Yard Schedules
+Choose weekly, bi-weekly, or monthly yard service with consistent invoicing and zero driver downtime. View our recent Sheetz tanker transformation in the [Project Gallery](/gallery) or request a fleet quote on our [Contact Page](/contact).

@@ -11,11 +11,14 @@ image:
   alt: "Commercial building soft washing in Toledo and Perrysburg, Ohio"
 ---
 
-## Dependable Exterior Maintenance for Commercial Properties
+## Commercial Building Soft Washing Engineered for Scale and Compliance
 
-Your building exterior shapes tenant retention and customer trust. Our commercial crew handles multi-unit apartment buildings in Perrysburg, office parks in Sylvania, and industrial steel facilities in Toledo, including sites with strict water-management or no-drain requirements.
+Whether you manage a multi-building apartment complex in [Perrysburg](/service-areas/perrysburg-oh), a medical office park in [Sylvania](/service-areas/sylvania-oh), or an industrial steel facility in [Toledo](/service-areas/toledo-oh), clean exteriors protect asset value and tenant retention.
 
-### How Our Commercial Building Wash Works
-1. **Site Plan & Scheduling:** We coordinate off-hours or low-traffic windows, signage protection, and drainage plans with your property manager.
-2. **Low-Pressure Facade Soft Wash:** Stucco, EIFS, brick, metal panels, and siding are cleaned evenly without risking seals or windows.
-3. **Manager Sign-Off:** Walkways and entrances are rinsed clean and documented for your maintenance records.
+### Specialized Commercial Experience
+- **Multi-Story Apartment & Condo Exteriors:** Ground-controlled commercial soft wash rigs reach upper-story siding, EIFS, stucco, and brick cleanly without heavy lift disruption. See our [Condos & Apartments](/who-we-help/condos) program.
+- **Industrial & No-Drain Facilities:** Our crew has direct experience washing Toledo industrial steel buildings that lack standard floor drains, executing controlled water management cleanly.
+- **Post-Construction Exterior Cleanup:** Removes mortar dust, mud splatter, and job-site residue ahead of final occupancy walkthroughs.
+
+### Built Around Your Operations
+We coordinate off-hours windows, cone off pedestrian zones, and offer recurring annual or bi-annual plans. Compare long-term maintenance ROI in our [Maintenance Savings Calculator](/tools/savings-calculator) or explore our full [Commercial Sector](/who-we-help/commercial) capabilities.

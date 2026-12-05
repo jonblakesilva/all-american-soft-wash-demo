@@ -11,11 +11,18 @@ image:
   alt: "Concrete driveway and patio sealing in Perrysburg, Ohio"
 ---
 
-## Defend Concrete Against Ohio Winters
+## Shield Your Concrete From Freeze-Thaw Spalling and Road Salt
 
-Unsealed concrete absorbs rainwater and de-icing salts that expand during freeze-thaw cycles, causing surface flaking and cracking. Our penetrating silane-siloxane sealers bond inside the pores without creating a slippery plastic sheen.
+Replacing a pitted concrete driveway costs thousands of dollars. Most surface flaking in Northwest Ohio happens because unsealed concrete acts like a sponge, absorbing winter brine and rainwater that expands internally when temperatures drop below freezing.
 
-### How Our Concrete Sealing Works
-1. **Deep Surface Cleaning:** Concrete is thoroughly washed and cleared of oils, dirt, and salt residue.
-2. **Moisture Verification:** We allow the slab to dry completely so sealer penetrates deeply.
-3. **Even Sealer Application:** Commercial sprayers apply uniform breathable protection that repels water and road salt for years.
+### Why Penetrating Silane-Siloxane Sealers Outperform Surface Coatings
+- **Deep Sub-Surface Bond:** Reacts chemically inside concrete pores to form a hydrophobic water-and-salt barrier.
+- **Zero Slippery Plastic Sheen:** Keeps the natural matte texture of broom-finished concrete so driveways and walkways stay safe in rain and snow.
+- **Breathable Vapor Release:** Allows subsurface moisture to escape cleanly without peeling, yellowing, or flaking.
+
+### Our Prep-First Sealing Workflow
+1. **Commercial Surface Wash:** Every slab begins with thorough [Driveway Washing](/services/driveway-washing) or [Patio Cleaning](/services/patio-cleaning) to open clean pores.
+2. **Moisture Verification:** We allow proper drying time so the penetrating sealer absorbs deeply and evenly.
+3. **Uniform Commercial Application:** Even coverage across driveways, garage aprons, sidewalks, and pool decks.
+
+See how preventative sealing protects your investment in our [Maintenance Savings Calculator](/tools/savings-calculator).

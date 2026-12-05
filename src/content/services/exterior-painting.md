@@ -11,11 +11,15 @@ image:
   alt: "Exterior house painting in Perrysburg and Toledo, Ohio by All American Soft Wash LLC"
 ---
 
-## Lasting Exterior Paint Starts With Spotless Prep
+## Architectural Exterior Painting Built on Spotless Surface Prep
 
-Paint fails early when applied over chalky oxidation or hidden mildew. Because we are exterior washing specialists first, every siding board, trim edge, and soffit is thoroughly cleaned and prepped before primer and finish coats go on.
+Most premature exterior paint failure happens because coatings were rolled over chalky oxidation, hidden algae spores, or uncaulked trim gaps. Because All American Soft Wash LLC is an exterior cleaning specialist first, every surface we paint starts completely clean, sound, and properly primed.
 
-### How Our Exterior Painting Works
-1. **Full Soft Wash & Scrape:** We wash away mildew and loose paint, sand rough edges, and caulk open trim seams.
-2. **Primer & Architectural Coatings:** High-build primers and weather-rated exterior paints are applied evenly.
-3. **Detail Walkthrough:** Trim lines, doors, and hardware are inspected for crisp coverage and spotless cleanup.
+### Residential Exterior Painting Scope
+- **Full Siding & Wood Clapboard Repaints:** Thorough washing, scraping, sanding, priming, and weather-rated finish coats.
+- **Trim, Fascia, Soffits & Shutters:** Crisp architectural lines that frame brick and stone homes cleanly.
+- **Front Entry Doors & Garage Trim:** Durable satin or semi-gloss finishes that elevate curb appeal immediately.
+- **Minor Carpentry & Caulking:** Gap sealing and trim touch-ups handled seamlessly alongside [Handyman Services](/services/handyman-services).
+
+### One Crew From Wash to Finish Coat
+Save time coordinating separate contractors. We handle the initial [House Washing](/services/house-washing), exterior painting, and optional [Interior Painting](/services/interior-painting) across [Perrysburg](/service-areas/perrysburg-oh), [Maumee](/service-areas/maumee-oh), and [Toledo](/service-areas/toledo-oh).

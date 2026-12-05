@@ -2,6 +2,7 @@
 import { getCollection } from "astro:content";
 import Layout from "@/layouts/Layout.astro";
 import { business } from "@/config/business";
+import ServiceAreaMap from "@/components/serviceareamap.astro";
 import Cta from "@/components/cta.astro";
 
 const locations = (await getCollection("locations", ({ data }) => !data.draft))
@@ -82,5 +83,6 @@ const locations = (await getCollection("locations", ({ data }) => !data.draft))
     </div>
   </section>
 
+  <ServiceAreaMap />
   <Cta />
 </Layout>

@@ -11,6 +11,7 @@ import BeforeAfter from "@/components/beforeafter.astro";
 import VideoShowcase from "@/components/videoshowcase.astro";
 import Testimonials from "@/components/testimonials.astro";
 import FaqAccordion from "@/components/faqaccordion.astro";
+import ServiceAreaMap from "@/components/serviceareamap.astro";
 import Cta from "@/components/cta.astro";
 import { Icon } from "astro-icon/components";
 import { business } from "@/config/business";
@@ -62,5 +63,6 @@ const homeFaqs = business.faqs;
     </div>
   </section>
 
+  <ServiceAreaMap />
   <Cta />
 </Layout>

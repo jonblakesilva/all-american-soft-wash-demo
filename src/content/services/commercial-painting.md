@@ -11,11 +11,13 @@ image:
   alt: "Commercial office and building painting in Toledo and Perrysburg, Ohio"
 ---
 
-## Clean, On-Schedule Commercial Finishes
+## Low-Disruption Interior & Exterior Commercial Painting
 
-Refresh lobbies, corridors, retail interiors, and commercial exteriors without halting business. We combine thorough surface preparation with durable commercial coatings built for high-traffic spaces.
+Fresh, durable coatings protect commercial walls from heavy foot traffic while reinforcing a polished brand image for clients and tenants. We phase work cleanly around staff schedules, retail hours, and tenant corridors.
 
-### How Our Commercial Painting Works
-1. **Scope & Phased Schedule:** We plan work zones around staff, tenants, or evening hours.
-2. **Commercial Prep & Coating:** Low-VOC interior paints and weather-resistant exterior coatings are applied cleanly.
-3. **Walkthrough & Touch-Ups:** Every corridor and elevation is inspected with your facilities lead before completion.
+### Commercial Spaces We Paint
+- **Offices, Lobbies & Conference Suites:** Low-VOC interior paints that cure quickly with minimal odor.
+- **Multi-Family Hallways & Breezeways:** Scuff-resistant coatings for [Condo & Apartment](/who-we-help/condos) common areas and exterior trim.
+- **Retail Facades & Metal Doors:** Prep-first exterior coatings backed by our own [Commercial Building Washing](/services/building-washing) crew.
+
+Request a phased commercial proposal across [Toledo](/service-areas/toledo-oh), [Perrysburg](/service-areas/perrysburg-oh), and [Ann Arbor, MI](/service-areas/ann-arbor-mi).

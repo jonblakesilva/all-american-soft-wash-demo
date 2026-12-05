@@ -11,11 +11,15 @@ image:
   alt: "Backyard patio and stone paver cleaning in Perrysburg and Toledo, Ohio"
 ---
 
-## Restore Your Outdoor Entertaining Space
+## Safe, Thorough Restoration for Patios, Pavers, and Pool Decks
 
-Shaded patios in Northwest Ohio collect moss, leaf tannins, and slick green algae quickly. We tailor pressure and cleaning chemistry to concrete, stamped concrete, flagstone, and interlocking pavers so joints stay intact.
+Outdoor entertaining spaces collect shade, fallen leaves, grill drips, and slick green algae that make stone and concrete hazardous when wet. Because stamped concrete, flagstone, and interlocking pavers each react differently to water pressure, we match our chemistry and flow rate to your exact hardscape.
 
-### How Our Patio Cleaning Works
-1. **Surface Inspection:** We match the wash method to your stone, paver, or stamped concrete material.
-2. **Targeted Soft Wash & Rinse:** Organic stains and slick buildup are lifted cleanly without blasting out polymeric sand or chipping edges.
-3. **Furniture & Perimeter Reset:** Adjacent siding, glass doors, and landscaping are rinsed clean so your patio is ready to enjoy.
+### Outdoor Living Surfaces We Restore
+- **Poolside Concrete & Coping:** Plant- and pool-safe soft washing removes slippery biofilm around swimming pools without disturbing surrounding landscaping.
+- **Stamped & Colored Concrete:** Gentle chemical pre-soaks lift grime without stripping decorative color hardeners or surface sealers.
+- **Brick & Interlocking Pavers:** Controlled rinsing cleans stone faces cleanly while preserving joint integrity.
+- **Outdoor Kitchens & Retaining Walls:** Brightens seating walls, firepit surrounds, and limestone steps.
+
+### Complete Backyard Refresh
+Many homeowners across [Sylvania](/service-areas/sylvania-oh), [Monclova](/service-areas/monclova-oh), and [Perrysburg](/service-areas/perrysburg-oh) pair patio cleaning with [Deck Cleaning](/services/deck-cleaning), [Fence Cleaning](/services/fence-cleaning), or [Concrete Sealing](/services/concrete-sealing) ahead of spring and summer gatherings. Estimate project timing with our [Timeline Estimator](/tools/timeline-estimator) or explore [Residential Care](/who-we-help/residential).

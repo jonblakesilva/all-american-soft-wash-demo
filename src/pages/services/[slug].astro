@@ -3,6 +3,7 @@ import { getCollection, render } from "astro:content";
 import Layout from "@/layouts/Layout.astro";
 import ServiceSchema from "@/components/serviceschema.astro";
 import FaqAccordion from "@/components/faqaccordion.astro";
+import ServiceAreaMap from "@/components/serviceareamap.astro";
 import Cta from "@/components/cta.astro";
 import { Icon } from "astro-icon/components";
 import { business } from "@/config/business";
@@ -308,5 +309,9 @@ const faqItems = [
     </div>
   </section>
 
+  <ServiceAreaMap
+    heading={`${service.data.title} Across Northwest Ohio & Southeast Michigan`}
+    subheading={`From our Perrysburg home base, we dispatch commercial soft wash rigs for ${service.data.title.toLowerCase()} across all 11 communities below.`}
+  />
   <Cta />
 </Layout>

@@ -11,11 +11,14 @@ image:
   alt: "Residential gutter cleaning and brightening in Perrysburg, Ohio"
 ---
 
-## Free-Flowing Gutters and Bright Fascia Lines
+## Protect Your Fascia, Soffits, and Foundation From Water Overflow
 
-Clogged gutters force rainwater behind fascia boards and down along your foundation walls. We clear troughs completely, flush every downspout, and remove dark electrostatic tiger striping from exterior aluminum faces.
+Clogged gutters hold pounds of wet leaves and shingle grit that pull hangers loose, rot wood fascia boards, and dump rainwater straight against basement walls. Routine spring and fall clearing keeps drainage moving cleanly away from your home.
 
-### How Our Gutter Service Works
-1. **Debris Clearing:** Leaves, shingle grit, and twigs are removed from gutters and roof valleys and bagged cleanly.
-2. **Downspout Flush:** We verify clear drainage through every elbow and underground extension.
-3. **Exterior Gutter Brightening:** Optional gentle scrubbing removes stubborn black oxidation streaks along the outer gutter face.
+### Complete Interior & Exterior Gutter Service
+- **Full Trough & Valley Clearing:** Leaves, maple helicopters, twigs, and roof sediment are removed cleanly from gutters and roof valleys and bagged off site.
+- **Downspout Flow Verification:** Every elbow and downspout drop is flushed so hidden clogs are cleared before the next heavy rain.
+- **Exterior Gutter Brightening (Tiger-Stripe Removal):** Electrostatic bonding creates dark vertical streaks on white aluminum gutter faces that standard soap cannot lift. Our specialty brightening treatment restores crisp white rooflines.
+
+### Ideal Seasonal Pairings
+Gutter clearing pairs naturally with [Roof Cleaning](/services/roof-cleaning), [House Washing](/services/house-washing), and [Window Cleaning](/services/window-cleaning). We also maintain multi-building gutters for [Condos & Apartments](/who-we-help/condos) and [HOAs](/who-we-help/hoas) across [Perrysburg](/service-areas/perrysburg-oh) and [Waterville](/service-areas/waterville-oh).
