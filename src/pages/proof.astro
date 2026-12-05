@@ -3,25 +3,121 @@ import Layout from "@/layouts/Layout.astro";
 import Testimonials from "@/components/testimonials.astro";
 import BeforeAfter from "@/components/beforeafter.astro";
 import Cta from "@/components/cta.astro";
+import { Icon } from "astro-icon/components";
 import { business } from "@/config/business";
+
+const profiles = [
+  {
+    name: "Google Business Profile",
+    note: "Verified local reviews & photos",
+    href: business.reviewUrl || business.googleMapsUrl,
+    icon: "lucide:map-pin",
+  },
+  {
+    name: "Facebook",
+    note: "Project updates across Perrysburg & Toledo",
+    href: business.socials.facebook,
+    icon: "lucide:facebook",
+  },
+  {
+    name: "Instagram",
+    note: "Recent transformations & soft wash work",
+    href: business.socials.instagram,
+    icon: "lucide:instagram",
+  },
+  {
+    name: "YouTube",
+    note: "Walkthroughs & exterior cleaning clips",
+    href: business.socials.youtube,
+    icon: "lucide:youtube",
+  },
+];
+
+const credentials = [
+  {
+    title: "Plant-Safe Soft Wash Protocol",
+    desc: "Every wash starts with a fresh-water landscape pre-soak and ends with a thorough post-wash rinse.",
+    icon: "lucide:leaf",
+  },
+  {
+    title: "Shingle-Safe Roof Process",
+    desc: "Zero high-pressure wands on roofs, protecting asphalt granules and manufacturer warranty standards.",
+    icon: "lucide:shield-check",
+  },
+  {
+    title: "Residential & Commercial Ready",
+    desc: "Equipped for custom homes, multi-unit apartments, HOAs, retail storefronts, and industrial facilities.",
+    icon: "lucide:building-2",
+  },
+  {
+    title: "Founded in Perrysburg, 2021",
+    desc: "Locally led by Ryan Taber serving 11 Northwest Ohio and Southeast Michigan communities.",
+    icon: "lucide:award",
+  },
+];
 ---
 
 <Layout
-  title="Reviews & Work Proof"
-  description={`See completed local projects and client reviews for ${business.name} across Perrysburg, Toledo, Sylvania, and Maumee, OH.`}
+  title="Reviews & Social Proof"
+  description={`Read client reviews, inspect real local projects, and verify exterior care standards from ${business.shortName} across Perrysburg and Toledo.`}
 >
-  <section class="bg-white pt-14 pb-12 lg:pt-20 lg:pb-16 border-b border-neutral-200/80">
+  <section class="bg-white pt-14 pb-16 lg:pt-20 lg:pb-20 border-b border-neutral-200/80">
     <div class="max-w-7xl mx-auto px-5">
       <div class="max-w-2xl">
         <p class="text-accent-700 font-semibold text-xs uppercase tracking-[0.18em] mb-4">
-          Verified Local Work
+          Verified Local Proof
         </p>
         <h1 class="font-heading text-4xl sm:text-5xl font-bold text-primary-900 leading-[1.06] tracking-[-0.025em]">
-          Client Reviews & Completed Projects
+          Client Reviews, Standards & Completed Work
         </h1>
         <p class="text-neutral-600 text-base sm:text-lg mt-4 leading-relaxed">
-          Explore real soft washing, roof restoration, and commercial cleaning results from across Northwest Ohio.
+          See why homeowners, property managers, and commercial facilities across Northwest Ohio trust our crew.
         </p>
+      </div>
+
+      <!-- Verified External Profile Links -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-10">
+        {profiles.filter((p) => p.href).map((profile) => (
+          <a
+            href={profile.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="group card-lift flex items-center justify-between gap-3 rounded-2xl bg-neutral-50 p-5 ring-1 ring-neutral-200/90 hover:ring-accent-300"
+          >
+            <div class="flex items-center gap-3">
+              <div class="grid h-10 w-10 place-items-center rounded-xl bg-white text-accent-600 ring-1 ring-neutral-200 shrink-0">
+                <Icon name={profile.icon} class="w-4 h-4" />
+              </div>
+              <div>
+                <div class="font-heading font-bold text-sm text-primary-900">{profile.name}</div>
+                <div class="text-xs text-neutral-500 mt-0.5">{profile.note}</div>
+              </div>
+            </div>
+            <Icon name="lucide:external-link" class="w-4 h-4 text-neutral-400 group-hover:text-accent-600 shrink-0" />
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Standards & Credentials -->
+  <section class="py-20 bg-neutral-50 border-b border-neutral-200/80">
+    <div class="max-w-7xl mx-auto px-5">
+      <div class="max-w-2xl mb-12" data-aos="fade-up">
+        <h2 class="font-heading text-3xl sm:text-4xl font-bold text-primary-900 leading-tight">
+          Our Standards on Every Property
+        </h2>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        {credentials.map((item, i) => (
+          <div class="rounded-2xl bg-white p-7 ring-1 ring-neutral-200/90" data-aos="fade-up" data-aos-delay={i * 70}>
+            <div class="grid h-11 w-11 place-items-center rounded-xl bg-accent-50 text-accent-600">
+              <Icon name={item.icon} class="w-5 h-5" />
+            </div>
+            <h3 class="font-heading font-bold text-lg text-primary-900 mt-5">{item.title}</h3>
+            <p class="text-neutral-600 text-sm leading-relaxed mt-2">{item.desc}</p>
+          </div>
+        ))}
       </div>
     </div>
   </section>

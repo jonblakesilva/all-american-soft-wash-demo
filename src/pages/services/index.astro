@@ -8,11 +8,8 @@ import Cta from "@/components/cta.astro";
 const allServices = (await getCollection("services", ({ data }) => !data.draft))
   .sort((a, b) => a.data.order - b.data.order);
 
-const isCommercial = (slug: string) =>
-  slug.startsWith("commercial-") || ["storefront-washing", "truck-fleet-washing", "building-washing"].includes(slug);
-
-const residential = allServices.filter((s) => !isCommercial(s.data.urlSlug));
-const commercial = allServices.filter((s) => isCommercial(s.data.urlSlug));
+const residential = allServices.filter((s) => s.data.category !== "commercial");
+const commercial = allServices.filter((s) => s.data.category === "commercial");
 ---
 
 <Layout

@@ -43,7 +43,8 @@ const servicesCollection = defineCollection({
     title: z.string(), // e.g. "Lawn Mowing"
     urlSlug: z.string(), // e.g. "lawn-mowing", used in the URL
     shortDesc: z.string(), // used on the services listing/cards + meta description
-    icon: z.string().optional(), // icon name from astro-icon (bx/uil sets)
+    icon: z.string().optional(), // icon name from astro-icon (lucide)
+    category: z.enum(['residential', 'commercial']).default('residential'),
     order: z.number().default(0), // controls listing order
     image: z.object({ src: z.string(), alt: z.string() }).optional(),
   }),

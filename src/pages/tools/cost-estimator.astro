@@ -1,200 +1,295 @@
 ---
 import Layout from "@/layouts/Layout.astro";
+import { Icon } from "astro-icon/components";
 import { business } from "@/config/business";
 
-// ─── CUSTOMIZE THIS ESTIMATOR ────────────────────────────────────────────────
-// This estimator is set up for services that are priced per job size.
-// If your niche prices differently (per hour, per unit, etc.),
-// adapt the inputs and calculation logic below.
-//
-// Option A: Per-size pricing (current setup, works for cleaning, landscaping, etc.)
-// Option B: Per-unit pricing (roofing by sq ft, painting by room, etc.)
-// Option C: Project-type pricing (HVAC by system type, plumbing by job type, etc.)
-// ─────────────────────────────────────────────────────────────────────────────
+const steps = [
+  {
+    step: "01",
+    title: "Select Surfaces & Size",
+    body: "Choose your exterior service, approximate square footage, and story height to generate a realistic Perrysburg ballpark.",
+    icon: "lucide:sliders-horizontal",
+  },
+  {
+    step: "02",
+    title: "Review Bundle Savings",
+    body: "Pairing house washing with roof cleaning, concrete washing, or windows lowers setup cost in one visit.",
+    icon: "lucide:layers",
+  },
+  {
+    step: "03",
+    title: "Lock In Your Written Quote",
+    body: "Call or request an on-site or satellite walkthrough to confirm exact pricing with zero hidden fees.",
+    icon: "lucide:clipboard-check",
+  },
+];
 ---
 
 <Layout
-  title="Free Cost Estimator"
-  description={`Instant ballpark estimate for ${business.niche} services in ${business.city}, ${business.state}. Get an exact quote by calling ${business.phone}.`}
+  title="Soft Wash Cost Estimator"
+  description={`Instant ballpark cost estimator for house soft washing, roof cleaning, driveway washing, and commercial exterior care in ${business.city} and Toledo, OH.`}
 >
-  <!-- Header -->
-  <section class="bg-primary-900 text-white py-16">
-    <div class="max-w-(--breakpoint-xl) mx-auto px-5">
+  <section class="bg-white pt-14 pb-16 lg:pt-20 lg:pb-20 border-b border-neutral-200/80">
+    <div class="max-w-7xl mx-auto px-5">
       <div class="max-w-2xl">
-        <p class="text-accent-400 font-semibold text-sm uppercase tracking-widest mb-4">Free Tool</p>
-        <h1 class="font-heading text-4xl lg:text-5xl font-bold text-white leading-tight">
-          Instant Cost Estimator
+        <p class="text-accent-700 font-semibold text-xs uppercase tracking-[0.18em] mb-4">
+          Instant Ballpark Tool
+        </p>
+        <h1 class="font-heading text-4xl sm:text-5xl font-bold text-primary-900 leading-[1.06] tracking-[-0.025em]">
+          Soft Wash & Exterior Cost Estimator
         </h1>
-        <p class="text-white/70 text-lg mt-4">
-          Get a ballpark price in seconds. This is a rough estimate, for an exact quote, just call or fill out the form.
+        <p class="text-neutral-600 text-base sm:text-lg mt-4 leading-relaxed">
+          Dial in your approximate home or building size to preview a realistic price range for Northwest Ohio exterior care.
         </p>
       </div>
     </div>
   </section>
 
-  <section class="py-16 bg-neutral-50">
-    <div class="max-w-(--breakpoint-xl) mx-auto px-5">
-      <div class="grid lg:grid-cols-2 gap-12 items-start max-w-4xl mx-auto">
+  <section class="py-16 lg:py-24 bg-neutral-50">
+    <div class="max-w-7xl mx-auto px-5">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
 
-        <!-- Estimator tool -->
-        <div class="bg-white rounded-2xl border border-neutral-200 p-8 shadow-[var(--shadow-card)]">
-          <h2 class="font-heading font-bold text-xl text-primary-900 mb-6">Estimate Your Project</h2>
+        <!-- Calculator Controls -->
+        <div class="lg:col-span-7 rounded-2xl bg-white p-8 lg:p-10 ring-1 ring-neutral-200/90 shadow-xs space-y-6">
+          <h2 class="font-heading text-2xl font-bold text-primary-900">Configure Your Property</h2>
 
-          <div class="space-y-6" id="estimator">
+          <div>
+            <label for="sw-service" class="block text-sm font-semibold text-neutral-800 mb-2">
+              Primary Exterior Service
+            </label>
+            <select
+              id="sw-service"
+              class="w-full h-12 px-4 rounded-xl border border-neutral-300 bg-white text-neutral-900 text-sm focus:outline-none focus:ring-2 focus:ring-accent-600"
+            >
+              <option value="house" selected>House Soft Washing (Vinyl, Brick, Stucco)</option>
+              <option value="roof">Roof Soft Washing (Black Algae Streak Removal)</option>
+              <option value="driveway">Driveway & Concrete Surface Cleaning</option>
+              <option value="deck">Deck Cleaning & Wood Brightening</option>
+              <option value="bundle">Full Estate Bundle (House + Roof + Driveway)</option>
+              <option value="commercial">Commercial Building / Multi-Unit Soft Wash</option>
+            </select>
+          </div>
 
-            <!-- Input 1: Job size / scope -->
-            <div>
-              <label for="jobSize" class="block text-sm font-medium text-neutral-700 mb-2">
-                <!-- CUSTOMIZE: Change this label to match your service.
-                     Examples: "Square footage", "Number of rooms", "System type" -->
-                Approximate size (sq ft)
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <label for="sw-sqft" class="text-sm font-semibold text-neutral-800">
+                Approximate Living / Surface Area
               </label>
-              <input
-                type="range"
-                id="jobSize"
-                min="500"
-                max="10000"
-                step="250"
-                value="2500"
-                class="w-full accent-accent-500"
-              />
-              <div class="flex justify-between text-xs text-neutral-500 mt-1">
-                <span>Small (500 sq ft)</span>
-                <span id="jobSizeValue" class="font-semibold text-neutral-900 text-sm">2,500 sq ft</span>
-                <span>Large (10,000 sq ft)</span>
-              </div>
+              <span id="sw-sqft-label" class="font-heading font-bold text-base text-accent-700">2,400 sq ft</span>
             </div>
+            <input
+              id="sw-sqft"
+              type="range"
+              min="1000"
+              max="6500"
+              step="200"
+              value="2400"
+              class="w-full accent-accent-600 cursor-pointer"
+            />
+            <div class="flex justify-between text-xs text-neutral-500 mt-1.5">
+              <span>1,000 sq ft</span>
+              <span>6,500+ sq ft</span>
+            </div>
+          </div>
 
-            <!-- Input 2: Service tier / frequency -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
             <div>
-              <label for="serviceType" class="block text-sm font-medium text-neutral-700 mb-2">
-                <!-- CUSTOMIZE: Change this label and options to match your service.
-                     Examples: service frequency, project type, material grade -->
-                Service type
+              <label for="sw-stories" class="block text-sm font-semibold text-neutral-800 mb-2">
+                Building Height / Access
               </label>
               <select
-                id="serviceType"
-                class="w-full border border-neutral-300 rounded-lg px-4 py-3 text-neutral-900 focus:border-accent-500 focus:ring-2 focus:ring-accent-500/20 focus:outline-none bg-white text-sm"
+                id="sw-stories"
+                class="w-full h-12 px-4 rounded-xl border border-neutral-300 bg-white text-neutral-900 text-sm focus:outline-none focus:ring-2 focus:ring-accent-600"
               >
-                <!-- CUSTOMIZE: Replace these with your actual service tiers or types -->
-                <option value="standard" selected>Standard service</option>
-                <option value="premium">Premium / deep service</option>
-                <option value="onetime">One-time service</option>
+                <option value="1">1-Story Ranch / Ground Level</option>
+                <option value="1.15" selected>2-Story Home / Standard Pitch</option>
+                <option value="1.35">3-Story / Steep Roof / Complex Access</option>
               </select>
             </div>
 
-            <!-- Output -->
-            <div class="bg-neutral-50 rounded-xl p-6 border border-neutral-200">
-              <p class="text-sm text-neutral-500 mb-1">Estimated price range</p>
-              <p id="estimateOutput" class="font-heading font-bold text-4xl text-primary-900">$--- - $---</p>
-              <p class="text-xs text-neutral-500 mt-2">
-                This is a rough estimate only. Actual pricing depends on specific conditions, access, and your exact requirements.
-              </p>
+            <div>
+              <label for="sw-buildup" class="block text-sm font-semibold text-neutral-800 mb-2">
+                Organic Buildup Level
+              </label>
+              <select
+                id="sw-buildup"
+                class="w-full h-12 px-4 rounded-xl border border-neutral-300 bg-white text-neutral-900 text-sm focus:outline-none focus:ring-2 focus:ring-accent-600"
+              >
+                <option value="1" selected>Light to Moderate (Routine Wash)</option>
+                <option value="1.2">Heavy Green Algae or Dark Roof Streaks</option>
+                <option value="1.35">Severe Moss, Lichen, or Multi-Year Neglect</option>
+              </select>
             </div>
+          </div>
 
+          <div class="pt-2">
+            <span class="block text-sm font-semibold text-neutral-800 mb-3">Optional Add-Ons</span>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <label class="flex items-center gap-3 p-3.5 rounded-xl border border-neutral-200 hover:border-accent-300 cursor-pointer transition-colors">
+                <input type="checkbox" id="addon-windows" class="w-4 h-4 accent-accent-600 rounded" />
+                <span class="text-sm text-neutral-800">Exterior Window Rinse (+$145)</span>
+              </label>
+              <label class="flex items-center gap-3 p-3.5 rounded-xl border border-neutral-200 hover:border-accent-300 cursor-pointer transition-colors">
+                <input type="checkbox" id="addon-gutters" class="w-4 h-4 accent-accent-600 rounded" />
+                <span class="text-sm text-neutral-800">Gutter Clearing & Brightening (+$185)</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Estimate Output -->
+        <div class="lg:col-span-5 rounded-2xl bg-primary-900 text-white p-8 lg:p-10 shadow-xl sticky top-24">
+          <div class="flex items-center gap-2.5 text-accent-300 text-xs font-semibold uppercase tracking-[0.16em]">
+            <Icon name="lucide:sparkles" class="w-4 h-4" />
+            Estimated Ballpark Range
+          </div>
+          <p id="sw-range" class="font-heading text-4xl sm:text-5xl font-bold text-white mt-4 tracking-tight">
+            $360 - $470
+          </p>
+          <p id="sw-method" class="text-white/75 text-sm mt-3 leading-relaxed">
+            Recommended method: Low-pressure biodegradable soft wash with full plant pre-soak and fresh-water post-rinse.
+          </p>
+
+          <div class="mt-7 pt-6 border-t border-white/15 space-y-2.5 text-sm text-white/80">
+            <div class="flex items-center gap-2.5">
+              <Icon name="lucide:check" class="w-4 h-4 text-accent-400 shrink-0" />
+              <span>Includes full shrub and flower-bed pre-soak</span>
+            </div>
+            <div class="flex items-center gap-2.5">
+              <Icon name="lucide:check" class="w-4 h-4 text-accent-400 shrink-0" />
+              <span>No obligation written confirmation before work starts</span>
+            </div>
+            <div class="flex items-center gap-2.5">
+              <Icon name="lucide:check" class="w-4 h-4 text-accent-400 shrink-0" />
+              <span>Serving Perrysburg, Toledo, and Southeast Michigan</span>
+            </div>
+          </div>
+
+          <div class="mt-8 flex flex-col gap-3">
             <a
               href="/contact"
-              class="block w-full text-center bg-accent-500 hover:bg-accent-600 text-white font-bold py-4 rounded-xl transition-colors"
+              class="flex items-center justify-center gap-2 w-full bg-accent-600 hover:bg-accent-500 text-white font-semibold h-12 rounded-xl transition-colors"
             >
-              Get an Exact Quote, Free
+              Request an Estimate
+              <Icon name="lucide:arrow-right" class="w-4 h-4" />
             </a>
-          </div>
-        </div>
-
-        <!-- Supporting info -->
-        <div class="space-y-6">
-          <div>
-            <h2 class="font-heading font-bold text-2xl text-primary-900 mb-3">
-              How We Price Our Services
-            </h2>
-            <p class="text-neutral-600 leading-relaxed text-sm">
-              <!-- CUSTOMIZE: Explain how your pricing actually works so customers trust the estimate. -->
-              Our pricing depends on [key factors that affect your pricing, e.g. "the size of the job, the condition
-              of the property, and the specific service selected"]. The estimator above gives you a starting range,
-              but every job is a little different.
-            </p>
-          </div>
-
-          <div class="space-y-4">
-            {[
-              {
-                title: "Free, no-obligation quotes",
-                desc: "Our estimates are always free and there's no pressure to book.",
-              },
-              {
-                title: "Upfront pricing, always",
-                desc: "We tell you the exact price before we start. No surprises at the end.",
-              },
-              {
-                title: "Price match guarantee",
-                // CUSTOMIZE or remove this guarantee
-                desc: "Found a lower price for the same service? Let us know and we'll match it.",
-              },
-            ].map((item) => (
-              <div class="flex gap-3">
-                <div class="w-8 h-8 bg-accent-100 text-accent-700 rounded-lg flex items-center justify-center shrink-0">
-                  <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
-                  </svg>
-                </div>
-                <div>
-                  <div class="font-semibold text-primary-900 text-sm">{item.title}</div>
-                  <div class="text-neutral-500 text-xs mt-0.5">{item.desc}</div>
-                </div>
-              </div>
-            ))}
-          </div>
-
-          <div class="bg-primary-900 text-white rounded-xl p-6">
-            <p class="font-semibold text-sm mb-2">Want a real number? Call us:</p>
             <a
               href={`tel:${business.phoneRaw}`}
-              class="text-accent-300 hover:text-accent-200 font-bold text-xl transition-colors"
+              class="flex items-center justify-center gap-2 w-full border border-white/25 hover:bg-white/10 text-white font-semibold h-12 rounded-xl transition-colors text-sm"
             >
-              {business.phone}
+              <Icon name="lucide:phone" class="w-4 h-4" />
+              Call {business.phone}
             </a>
-            <p class="text-white/50 text-xs mt-1">Mon-Sat 7am-7pm</p>
           </div>
+
+          <p class="text-white/55 text-xs mt-5 leading-relaxed">
+            Ballpark figures are for planning only. Exact pricing is confirmed after inspecting access, water supply, and surface condition.
+          </p>
         </div>
 
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works -->
+  <section class="py-20 bg-white border-t border-neutral-200/80">
+    <div class="max-w-7xl mx-auto px-5">
+      <div class="max-w-2xl mb-12" data-aos="fade-up">
+        <h2 class="font-heading text-3xl sm:text-4xl font-bold text-primary-900 leading-tight">
+          How Our Cost Estimate Process Works
+        </h2>
+        <p class="text-neutral-600 text-base mt-3 leading-relaxed">
+          Straightforward pricing from ballpark planning to final walkthrough.
+        </p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {steps.map((item, i) => (
+          <div class="rounded-2xl bg-neutral-50 p-7 ring-1 ring-neutral-200/90" data-aos="fade-up" data-aos-delay={i * 80}>
+            <div class="flex items-center justify-between mb-5">
+              <span class="grid h-11 w-11 place-items-center rounded-xl bg-primary-900 text-white font-heading font-bold text-base">
+                {item.step}
+              </span>
+              <Icon name={item.icon} class="w-5 h-5 text-accent-600" />
+            </div>
+            <h3 class="font-heading font-bold text-xl text-primary-900">{item.title}</h3>
+            <p class="text-neutral-600 text-sm sm:text-base leading-relaxed mt-2.5">{item.body}</p>
+          </div>
+        ))}
       </div>
     </div>
   </section>
 </Layout>
 
 <script>
-  // ─── CUSTOMIZE PRICING LOGIC ─────────────────────────────────────────────
-  // Adjust these rates to reflect your actual pricing ranges.
-  // BASE_RATE is dollars per unit (e.g. per 1,000 sq ft, per room, etc.)
-  // SERVICE_MULTIPLIERS adjust the base rate for different service types.
-  // ─────────────────────────────────────────────────────────────────────────
+  function initCostEstimator() {
+    const svc = document.getElementById("sw-service") as HTMLSelectElement | null;
+    const sqft = document.getElementById("sw-sqft") as HTMLInputElement | null;
+    const sqftLabel = document.getElementById("sw-sqft-label");
+    const stories = document.getElementById("sw-stories") as HTMLSelectElement | null;
+    const buildup = document.getElementById("sw-buildup") as HTMLSelectElement | null;
+    const addWin = document.getElementById("addon-windows") as HTMLInputElement | null;
+    const addGut = document.getElementById("addon-gutters") as HTMLInputElement | null;
+    const outRange = document.getElementById("sw-range");
+    const outMethod = document.getElementById("sw-method");
+    if (!svc || !sqft || !stories || !buildup || !outRange || !outMethod || !sqftLabel) return;
 
-  const BASE_RATE_PER_1000 = 12; // CUSTOMIZE: dollars per 1,000 sq ft (or per unit)
-  const SERVICE_MULTIPLIERS: Record<string, number> = {
-    standard: 1.0,
-    premium:  1.5,
-    onetime:  1.8,
-  };
+    const RATES: Record<string, { base: number; perSqft: number; note: string }> = {
+      house: {
+        base: 145,
+        perSqft: 0.085,
+        note: "Recommended method: Low-pressure biodegradable house soft wash with full plant pre-soak and spot-free rinse.",
+      },
+      roof: {
+        base: 225,
+        perSqft: 0.14,
+        note: "Recommended method: Zero-pressure roof soft wash that clears Gloeocapsa magma streaks without loosening shingle granules.",
+      },
+      driveway: {
+        base: 135,
+        perSqft: 0.075,
+        note: "Recommended method: Commercial rotary concrete surface cleaning with organic pre-treatment for zero zebra striping.",
+      },
+      deck: {
+        base: 165,
+        perSqft: 0.11,
+        note: "Recommended method: Gentle wood brightening wash tailored to cedar, pressure-treated pine, or composite boards.",
+      },
+      bundle: {
+        base: 390,
+        perSqft: 0.22,
+        note: "Recommended method: Full-property soft wash + roof treatment + rotary driveway cleaning with built-in multi-service savings.",
+      },
+      commercial: {
+        base: 450,
+        perSqft: 0.16,
+        note: "Recommended method: Off-hours commercial soft wash with pedestrian safety zones and controlled water management.",
+      },
+    };
 
-  const jobSizeInput    = document.getElementById("jobSize") as HTMLInputElement;
-  const jobSizeValue    = document.getElementById("jobSizeValue") as HTMLSpanElement;
-  const serviceSelect   = document.getElementById("serviceType") as HTMLSelectElement;
-  const estimateOutput  = document.getElementById("estimateOutput") as HTMLParagraphElement;
+    function update() {
+      const s = RATES[svc!.value] ?? RATES.house;
+      const area = Number(sqft!.value);
+      sqftLabel!.textContent = area.toLocaleString() + " sq ft";
 
-  function calculate() {
-    const size       = parseInt(jobSizeInput.value, 10);
-    const multiplier = SERVICE_MULTIPLIERS[serviceSelect.value] ?? 1;
+      const mult = Number(stories!.value) * Number(buildup!.value);
+      let extras = 0;
+      if (addWin?.checked) extras += 145;
+      if (addGut?.checked) extras += 185;
 
-    jobSizeValue.textContent = `${size.toLocaleString()} sq ft`;
+      const mid = (s.base + area * s.perSqft) * mult + extras;
+      const low = Math.round((mid * 0.88) / 10) * 10;
+      const high = Math.round((mid * 1.14) / 10) * 10;
+      outRange!.textContent = `$${low.toLocaleString()} - $${high.toLocaleString()}`;
+      outMethod!.textContent = s.note;
+    }
 
-    const base = (size / 1000) * BASE_RATE_PER_1000 * multiplier;
-    const low  = Math.round((base * 0.85) / 5) * 5;
-    const high = Math.round((base * 1.20) / 5) * 5;
-
-    estimateOutput.textContent = `$${low.toLocaleString()} - $${high.toLocaleString()}`;
+    [svc, sqft, stories, buildup, addWin, addGut].forEach((el) => {
+      el?.addEventListener("input", update);
+      el?.addEventListener("change", update);
+    });
+    update();
   }
 
-  jobSizeInput.addEventListener("input", calculate);
-  serviceSelect.addEventListener("change", calculate);
-  calculate();
+  document.addEventListener("astro:page-load", initCostEstimator);
+  initCostEstimator();
 </script>

@@ -1,168 +1,200 @@
 ---
 import Layout from "@/layouts/Layout.astro";
+import { Icon } from "astro-icon/components";
 import { business } from "@/config/business";
+
+const steps = [
+  {
+    step: "01",
+    title: "Arrival & Property Protection",
+    body: "We arrive within your confirmed window, pre-wet surrounding plants, and mask sensitive outlets or trim.",
+    icon: "lucide:shield-check",
+  },
+  {
+    step: "02",
+    title: "Calibrated Exterior Treatment",
+    body: "Commercial soft wash pumps and rotary surface cleaners complete each elevation efficiently with zero shortcuts.",
+    icon: "lucide:droplets",
+  },
+  {
+    step: "03",
+    title: "Final Rinse & Dry-Time Guidance",
+    body: "We rinse walkways and glass clean and share exact dry-time notes for concrete sealing, staining, or painting.",
+    icon: "lucide:check-circle-2",
+  },
+];
 ---
 
 <Layout
-  title="Project Timeline Estimator"
-  description={`Find out how long your ${business.niche} project will take. Free timeline estimator from ${business.name} in ${business.city}, ${business.state}.`}
+  title="Wash Timeline Estimator"
+  description={`Estimate how long your house soft wash, roof cleaning, deck staining, or commercial building wash will take with ${business.shortName}.`}
 >
-  <section class="bg-primary-900 text-white py-16">
-    <div class="max-w-(--breakpoint-xl) mx-auto px-5">
+  <section class="bg-white pt-14 pb-16 lg:pt-20 lg:pb-20 border-b border-neutral-200/80">
+    <div class="max-w-7xl mx-auto px-5">
       <div class="max-w-2xl">
-        <p class="text-accent-400 font-semibold text-sm uppercase tracking-widest mb-4">Free Tool</p>
-        <h1 class="font-heading text-4xl lg:text-5xl font-bold text-white leading-tight">
-          Project Timeline Estimator
+        <p class="text-accent-700 font-semibold text-xs uppercase tracking-[0.18em] mb-4">
+          Schedule Planning
+        </p>
+        <h1 class="font-heading text-4xl sm:text-5xl font-bold text-primary-900 leading-[1.06] tracking-[-0.025em]">
+          Exterior Wash & Restoration Timeline Estimator
         </h1>
-        <p class="text-white/70 text-lg mt-4">
-          Estimate how long your project will take based on job type and size. Actual timelines vary, call for a firm schedule.
+        <p class="text-neutral-600 text-base sm:text-lg mt-4 leading-relaxed">
+          Know how long our Perrysburg crew will be on site for residential soft washing, wood staining, or commercial maintenance.
         </p>
       </div>
     </div>
   </section>
 
-  <section class="py-16 bg-neutral-50">
-    <div class="max-w-(--breakpoint-xl) mx-auto px-5">
-      <div class="grid lg:grid-cols-2 gap-12 items-start max-w-4xl mx-auto">
+  <section class="py-16 lg:py-24 bg-neutral-50">
+    <div class="max-w-7xl mx-auto px-5">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
 
-        <!-- Tool -->
-        <div class="bg-white rounded-2xl border border-neutral-200 p-8 shadow-[var(--shadow-card)]">
-          <h2 class="font-heading font-bold text-xl text-primary-900 mb-6">Estimate Your Timeline</h2>
+        <div class="lg:col-span-7 rounded-2xl bg-white p-8 lg:p-10 ring-1 ring-neutral-200/90 shadow-xs space-y-6">
+          <h2 class="font-heading text-2xl font-bold text-primary-900">Select Your Scope</h2>
 
-          <div class="space-y-6" id="timeline-tool">
-            <div>
-              <label for="jobType" class="block text-sm font-medium text-neutral-700 mb-2">
-                <!-- CUSTOMIZE: Replace with your service types -->
-                Job type
-              </label>
-              <select id="jobType" class="w-full border border-neutral-300 rounded-lg px-4 py-3 text-neutral-900 focus:border-accent-500 focus:ring-2 focus:ring-accent-500/20 focus:outline-none bg-white text-sm">
-                <option value="small">Small job (single tree / simple task)</option>
-                <option value="medium" selected>Medium job (2-4 trees / multi-area)</option>
-                <option value="large">Large job (5+ trees / full property)</option>
-                <option value="emergency">Emergency / storm response</option>
-              </select>
-            </div>
-
-            <div>
-              <label for="propertySize" class="block text-sm font-medium text-neutral-700 mb-2">
-                Property type
-              </label>
-              <select id="propertySize" class="w-full border border-neutral-300 rounded-lg px-4 py-3 text-neutral-900 focus:border-accent-500 focus:ring-2 focus:ring-accent-500/20 focus:outline-none bg-white text-sm">
-                <option value="residential" selected>Residential</option>
-                <option value="commercial">Commercial</option>
-                <option value="rural">Rural / acreage</option>
-              </select>
-            </div>
-
-            <!-- Output -->
-            <div class="bg-neutral-50 rounded-xl p-6 border border-neutral-200">
-              <p class="text-sm text-neutral-500 mb-1">Estimated job duration</p>
-              <p id="durationOutput" class="font-heading font-bold text-4xl text-primary-900">2-4 hours</p>
-              <p id="crewOutput" class="text-neutral-500 text-sm mt-2">Typical crew: 3 people</p>
-              <p class="text-xs text-neutral-500 mt-2">
-                Actual time depends on site conditions, equipment access, and specific requirements.
-              </p>
-            </div>
-
-            <a
-              href="/contact"
-              class="block w-full text-center bg-accent-500 hover:bg-accent-600 text-white font-bold py-4 rounded-xl transition-colors"
-            >
-              Schedule My Project
-            </a>
-          </div>
-        </div>
-
-        <!-- Info -->
-        <div class="space-y-6">
           <div>
-            <h2 class="font-heading font-bold text-2xl text-primary-900 mb-3">What Affects Your Timeline?</h2>
-            <p class="text-neutral-600 leading-relaxed text-sm">
-              <!-- CUSTOMIZE: Adjust this copy for your specific service. -->
-              Several factors influence how long a job takes: the number and size of trees or work areas,
-              equipment access on your property, the complexity of the work, and how close structures or
-              power lines are. Our crew gives you a firm time estimate before any work begins.
-            </p>
+            <label for="tl-scope" class="block text-sm font-semibold text-neutral-800 mb-2">
+              Project Scope
+            </label>
+            <select
+              id="tl-scope"
+              class="w-full h-12 px-4 rounded-xl border border-neutral-300 bg-white text-neutral-900 text-sm focus:outline-none focus:ring-2 focus:ring-accent-600"
+            >
+              <option value="house" selected>House Soft Washing</option>
+              <option value="roof">Roof Soft Washing</option>
+              <option value="concrete">Driveway / Patio Wash & Concrete Sealing</option>
+              <option value="bundle">Full Estate Wash (House + Roof + Concrete)</option>
+              <option value="stain">Deck Cleaning & Penetrating Wood Staining</option>
+              <option value="commercial">Commercial / Multi-Unit Building Wash</option>
+            </select>
           </div>
 
-          <div class="space-y-4">
-            {[
-              { title: "We show up on time", desc: "Your scheduled window is the time we arrive, not a 4-hour range." },
-              { title: "One visit, done right", desc: "We bring the right crew and equipment to finish the job in a single visit whenever possible." },
-              { title: "Site left clean", desc: "Cleanup is included. We don't leave until the property is spotless." },
-            ].map((item) => (
-              <div class="flex gap-3">
-                <div class="w-8 h-8 bg-accent-100 text-accent-700 rounded-lg flex items-center justify-center shrink-0">
-                  <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
-                  </svg>
-                </div>
-                <div>
-                  <div class="font-semibold text-primary-900 text-sm">{item.title}</div>
-                  <div class="text-neutral-500 text-xs mt-0.5">{item.desc}</div>
-                </div>
-              </div>
-            ))}
-          </div>
-
-          <div class="bg-primary-900 text-white rounded-xl p-6">
-            <p class="font-semibold text-sm mb-2">Get an exact timeline:</p>
-            <a href={`tel:${business.phoneRaw}`} class="text-accent-300 hover:text-accent-200 font-bold text-xl transition-colors">
-              {business.phone}
-            </a>
-            <p class="text-white/50 text-xs mt-1">Mon-Sat 7am-7pm</p>
+          <div>
+            <label for="tl-size" class="block text-sm font-semibold text-neutral-800 mb-2">
+              Property Scale
+            </label>
+            <select
+              id="tl-size"
+              class="w-full h-12 px-4 rounded-xl border border-neutral-300 bg-white text-neutral-900 text-sm focus:outline-none focus:ring-2 focus:ring-accent-600"
+            >
+              <option value="small">Compact (Under 2,000 sq ft / Single Storefront)</option>
+              <option value="medium" selected>Standard (2,000 to 3,800 sq ft / 1-2 Buildings)</option>
+              <option value="large">Estate / Multi-Building (4,000+ sq ft / HOA / Complex)</option>
+            </select>
           </div>
         </div>
 
+        <div class="lg:col-span-5 rounded-2xl bg-primary-900 text-white p-8 lg:p-10 shadow-xl space-y-5">
+          <div class="flex items-center gap-2 text-accent-300 text-xs font-semibold uppercase tracking-[0.16em]">
+            <Icon name="lucide:clock" class="w-4 h-4" />
+            Estimated On-Site Duration
+          </div>
+          <p id="tl-duration" class="font-heading text-4xl sm:text-5xl font-bold text-white">
+            2 to 3 Hours
+          </p>
+          <p id="tl-crew" class="text-accent-200 text-sm font-medium">
+            Typical crew: 2 technicians · Same-day usability
+          </p>
+          <p id="tl-note" class="text-white/75 text-sm leading-relaxed pt-2 border-t border-white/15">
+            Includes full landscape pre-soak, soft wash dwell time, and fresh-water post-rinse.
+          </p>
+
+          <a
+            href="/contact"
+            class="flex items-center justify-center gap-2 w-full bg-accent-600 hover:bg-accent-500 text-white font-semibold h-12 rounded-xl transition-colors"
+          >
+            Request an Estimate
+            <Icon name="lucide:arrow-right" class="w-4 h-4" />
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works -->
+  <section class="py-20 bg-white border-t border-neutral-200/80">
+    <div class="max-w-7xl mx-auto px-5">
+      <div class="max-w-2xl mb-12" data-aos="fade-up">
+        <h2 class="font-heading text-3xl sm:text-4xl font-bold text-primary-900 leading-tight">
+          How Service Day Runs
+        </h2>
+        <p class="text-neutral-600 text-base mt-3 leading-relaxed">
+          Punctual arrival, protected landscaping, and clear communication from start to finish.
+        </p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {steps.map((item, i) => (
+          <div class="rounded-2xl bg-neutral-50 p-7 ring-1 ring-neutral-200/90" data-aos="fade-up" data-aos-delay={i * 80}>
+            <div class="flex items-center justify-between mb-5">
+              <span class="grid h-11 w-11 place-items-center rounded-xl bg-primary-900 text-white font-heading font-bold text-base">
+                {item.step}
+              </span>
+              <Icon name={item.icon} class="w-5 h-5 text-accent-600" />
+            </div>
+            <h3 class="font-heading font-bold text-xl text-primary-900">{item.title}</h3>
+            <p class="text-neutral-600 text-sm sm:text-base leading-relaxed mt-2.5">{item.body}</p>
+          </div>
+        ))}
       </div>
     </div>
   </section>
 </Layout>
 
 <script>
-  // CUSTOMIZE: Adjust these durations and crew sizes for your actual service.
-  type JobType = "small" | "medium" | "large" | "emergency";
-  type PropertyType = "residential" | "commercial" | "rural";
+  function initTimeline() {
+    const scopeEl = document.getElementById("tl-scope") as HTMLSelectElement | null;
+    const sizeEl = document.getElementById("tl-size") as HTMLSelectElement | null;
+    const outDur = document.getElementById("tl-duration");
+    const outCrew = document.getElementById("tl-crew");
+    const outNote = document.getElementById("tl-note");
+    if (!scopeEl || !sizeEl || !outDur || !outCrew || !outNote) return;
 
-  const DURATIONS: Record<JobType, Record<PropertyType, { time: string; crew: string }>> = {
-    small: {
-      residential: { time: "1-2 hours",  crew: "2 people" },
-      commercial:  { time: "2-3 hours",  crew: "2-3 people" },
-      rural:       { time: "2-4 hours",  crew: "2-3 people" },
-    },
-    medium: {
-      residential: { time: "3-5 hours",  crew: "3 people" },
-      commercial:  { time: "4-6 hours",  crew: "3-4 people" },
-      rural:       { time: "4-8 hours",  crew: "3-4 people" },
-    },
-    large: {
-      residential: { time: "1-2 days",   crew: "4-5 people" },
-      commercial:  { time: "2-3 days",   crew: "4-5 people" },
-      rural:       { time: "2-4 days",   crew: "4-6 people" },
-    },
-    emergency: {
-      residential: { time: "2-4 hours",  crew: "3-4 people" },
-      commercial:  { time: "2-5 hours",  crew: "3-5 people" },
-      rural:       { time: "3-6 hours",  crew: "3-5 people" },
-    },
-  };
+    const MATRIX: Record<string, Record<string, { dur: string; crew: string; note: string }>> = {
+      house: {
+        small: { dur: "1.5 to 2 Hours", crew: "2 technicians · Same-day usability", note: "Includes shrub pre-soak, low-pressure siding soft wash, and thorough window/trim rinse." },
+        medium: { dur: "2 to 3 Hours", crew: "2 technicians · Same-day usability", note: "Includes full landscape pre-soak, soft wash dwell time, and fresh-water post-rinse." },
+        large: { dur: "3.5 to 5 Hours", crew: "2 to 3 technicians · Same-day usability", note: "Tailored for multi-elevation estates with complex rooflines, brick, and extensive landscaping." },
+      },
+      roof: {
+        small: { dur: "1.5 to 2.5 Hours", crew: "2 technicians · Plant protection included", note: "Zero-pressure roof treatment clears algae streaks safely while protecting gutters and shrubs." },
+        medium: { dur: "2.5 to 4 Hours", crew: "2 technicians · Plant protection included", note: "Covers full asphalt or metal roof slopes with thorough downspout and landscaping dilution." },
+        large: { dur: "4 to 6 Hours", crew: "2 to 3 technicians · Steep-pitch care", note: "Scheduled with dedicated runoff control for large estates or multi-gable roofs." },
+      },
+      concrete: {
+        small: { dur: "2 Hours (+ Dry Window)", crew: "2 technicians · 24-hr cure if sealed", note: "Rotary cleaning completes in one visit; penetrating sealer applies once slab dries." },
+        medium: { dur: "3 Hours (+ Dry Window)", crew: "2 technicians · 24-hr cure if sealed", note: "Includes pre-treatment, uniform rotary surface cleaning, and optional next-day sealing." },
+        large: { dur: "Half Day (+ Dry Window)", crew: "2 to 3 technicians · 24-hr cure if sealed", note: "Covers long estate driveways, walkways, and backyard pool decks or patios." },
+      },
+      bundle: {
+        small: { dur: "3 to 4 Hours", crew: "2 technicians · Single-visit bundle", note: "House wash, roof soft wash, and driveway cleaning coordinated in one efficient visit." },
+        medium: { dur: "4 to 6 Hours", crew: "2 to 3 technicians · Single-visit bundle", note: "Full exterior reset completed in a single day with zero repeat mobilization." },
+        large: { dur: "Full Day (6 to 8 Hours)", crew: "3 technicians · Complete estate reset", note: "Comprehensive siding, roof, concrete, and window care across large properties." },
+      },
+      stain: {
+        small: { dur: "2 Visits (Wash + Stain)", crew: "2 technicians · 48-hr wood dry time", note: "Visit 1 washes and brightens wood; Visit 2 applies penetrating stain once moisture reads optimal." },
+        medium: { dur: "2 Visits (Wash + Stain)", crew: "2 technicians · 48-hr wood dry time", note: "Allows natural lumber to dry thoroughly between cleaning and stain application." },
+        large: { dur: "2 to 3 Days Phased", crew: "2 to 3 technicians · Multi-level decks/pergolas", note: "Includes masking adjacent stone/siding and even finish coats across rails and spindles." },
+      },
+      commercial: {
+        small: { dur: "2 to 4 Hours (Off-Hours)", crew: "2 technicians · Zero customer disruption", note: "Scheduled early morning or evening around retail or office hours." },
+        medium: { dur: "Half to Full Day", crew: "2 to 3 technicians · Phased zone control", note: "Coordinated with property managers for clear entrances and parking access." },
+        large: { dur: "1 to 3 Days Phased", crew: "3+ technicians · Building-by-building schedule", note: "Ideal for multi-unit apartment complexes, HOAs, and industrial Toledo facilities." },
+      },
+    };
 
-  const jobTypeEl     = document.getElementById("jobType") as HTMLSelectElement;
-  const propertySizeEl = document.getElementById("propertySize") as HTMLSelectElement;
-  const durationOut   = document.getElementById("durationOutput") as HTMLParagraphElement;
-  const crewOut       = document.getElementById("crewOutput") as HTMLParagraphElement;
-
-  function update() {
-    const jt = jobTypeEl.value as JobType;
-    const ps = propertySizeEl.value as PropertyType;
-    const result = DURATIONS[jt]?.[ps];
-    if (result) {
-      durationOut.textContent = result.time;
-      crewOut.textContent = `Typical crew: ${result.crew}`;
+    function update() {
+      const row = MATRIX[scopeEl!.value]?.[sizeEl!.value] ?? MATRIX.house.medium;
+      outDur!.textContent = row.dur;
+      outCrew!.textContent = row.crew;
+      outNote!.textContent = row.note;
     }
+
+    scopeEl.addEventListener("change", update);
+    sizeEl.addEventListener("change", update);
+    update();
   }
 
-  jobTypeEl.addEventListener("change", update);
-  propertySizeEl.addEventListener("change", update);
-  update();
+  document.addEventListener("astro:page-load", initTimeline);
+  initTimeline();
 </script>

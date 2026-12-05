@@ -2,9 +2,10 @@
 draft: false
 title: "Storefront Washing"
 urlSlug: "storefront-washing"
-shortDesc: "Entryway, awning, sidewalk, and facade cleaning that keeps retail and dining businesses spotless."
+category: "commercial"
+shortDesc: "Sidewalk, awning, entryway, and facade cleaning that keeps retail centers and restaurants spotless across Sylvania, Perrysburg, and Toledo."
 icon: "lucide:store"
-order: 9
+order: 15
 image:
   src: "/images/all-american-storefront-washing-toledo.webp"
   alt: "Commercial storefront washing in Sylvania and Toledo, Ohio"
@@ -12,10 +13,9 @@ image:
 
 ## Keep Customer Entrances Spotless Year-Round
 
-High foot traffic brings gum, drink spills, spider webs, and grime to your front walkway and signage. Our storefront washing service restores bright concrete, clean facades, and welcoming entryways without disrupting business hours.
+Heavy foot traffic leaves gum, drink spills, spider webs, and grease stains right outside your front doors. Our storefront washing program restores bright concrete walkways and clean awnings on a schedule that never disrupts customers.
 
-### Ideal For
-- Retail centers and boutique shops in Perrysburg and Sylvania
-- Restaurants, cafes, and drive-thru lanes
-- Medical offices, banks, and professional plazas
-- Scheduled monthly, quarterly, or seasonal maintenance plans
+### How Our Storefront Program Works
+1. **Off-Hours Dispatch:** We schedule early-morning or evening washes around your operating hours.
+2. **Gum, Spill & Facade Treatment:** Heated and chemical-assisted cleaning clears concrete walkways, entry glass frames, and signage.
+3. **Recurring Upkeep Options:** Choose one-time refreshes or monthly/quarterly storefront maintenance.

@@ -1,6 +1,6 @@
 ---
 draft: false
-title: "Why Black Roof Streaks Appear in Northwest Ohio and How to Remove Them Safely"
+title: "Removing Black Roof Streaks Safely"
 snippet: "Those dark streaks on your shingles are living algae, not dirt. Here is how no-pressure roof soft washing restores curb appeal and protects shingle life."
 image:
   src: "/images/all-american-roof-cleaning-toledo.webp"

@@ -1,48 +1,235 @@
 ---
 import Layout from "@/layouts/Layout.astro";
-import FormEmbed from "@/components/formembed.astro";
+import { Icon } from "astro-icon/components";
 import { business } from "@/config/business";
+
+const steps = [
+  {
+    step: "01",
+    title: "Answer 4 Quick Questions",
+    body: "Tell us your property type, primary surfaces, and visible algae or staining concerns.",
+    icon: "lucide:clipboard-list",
+  },
+  {
+    step: "02",
+    title: "Get Your Soft Wash Plan",
+    body: "Instantly see the exact safe wash methods and recommended service sequence for your property.",
+    icon: "lucide:sparkles",
+  },
+  {
+    step: "03",
+    title: "Request Your Written Estimate",
+    body: "Share your plan with our Perrysburg team for transparent pricing and fast scheduling.",
+    icon: "lucide:arrow-right",
+  },
+];
 ---
 
 <Layout
-  title="Find the Right Service"
-  description={`Answer a few quick questions and ${business.name} will point you to the right service for your ${business.city}, ${business.state} property.`}
+  title="Exterior Property Assessment"
+  description={`Take our 60-second exterior property assessment to match your home, HOA, or commercial building with the safest soft wash plan from ${business.shortName}.`}
 >
-  <section class="bg-primary-900 text-white py-14 lg:py-16">
-    <div class="max-w-2xl mx-auto px-5 text-center">
-      <p class="text-accent-400 font-semibold text-sm uppercase tracking-widest mb-3">60-second quiz</p>
-      <h1 class="font-heading text-4xl lg:text-5xl font-bold text-white leading-tight">Find the right service</h1>
-      <p class="text-white/70 text-lg mt-4">Not sure what you need? Answer a few quick questions and we will point you in the right direction.</p>
+  <section class="bg-white pt-14 pb-16 lg:pt-20 lg:pb-20 border-b border-neutral-200/80">
+    <div class="max-w-7xl mx-auto px-5">
+      <div class="max-w-2xl">
+        <p class="text-accent-700 font-semibold text-xs uppercase tracking-[0.18em] mb-4">
+          60-Second Diagnostic
+        </p>
+        <h1 class="font-heading text-4xl sm:text-5xl font-bold text-primary-900 leading-[1.06] tracking-[-0.025em]">
+          Exterior Property Assessment
+        </h1>
+        <p class="text-neutral-600 text-base sm:text-lg mt-4 leading-relaxed">
+          Not sure whether your property needs low-pressure soft washing, rotary concrete cleaning, or wood restoration? Find your ideal care plan in seconds.
+        </p>
+      </div>
     </div>
   </section>
 
-  <section class="py-12 bg-neutral-50">
-    <div class="max-w-2xl mx-auto px-5 space-y-8">
-      <div class="bg-white border border-neutral-200 rounded-2xl p-6 sm:p-9">
-        <FormEmbed slot="quizEmbed" fallbackText="Prefer to talk it through? Give us a call." />
-      </div>
+  <section class="py-16 lg:py-24 bg-neutral-50">
+    <div class="max-w-4xl mx-auto px-5">
+      <div class="rounded-2xl bg-white p-8 lg:p-10 ring-1 ring-neutral-200/90 shadow-xs">
+        <form id="property-assessment" class="space-y-8">
 
-      <div class="bg-white border border-neutral-200 rounded-2xl p-6 sm:p-9 text-center">
-        <h2 class="font-heading text-2xl font-bold text-primary-900 mb-2">Ready to pick a time?</h2>
-        <p class="text-neutral-600 mb-6">Book your free estimate now, or call us.</p>
-        <div class="grid sm:grid-cols-2 gap-3">
-          <a
-            href={business.bookingUrl}
-            class="bg-accent-500 hover:bg-accent-600 text-white font-bold py-4 rounded-xl transition-colors"
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-wider text-accent-700 mb-2">Question 1 of 4</p>
+            <label for="qa-sector" class="block font-heading text-xl font-bold text-primary-900 mb-3">
+              What type of property are you maintaining?
+            </label>
+            <select id="qa-sector" class="w-full h-12 px-4 rounded-xl border border-neutral-300 bg-white text-neutral-900 text-sm focus:outline-none focus:ring-2 focus:ring-accent-600">
+              <option value="residential">Residential Home / Estate</option>
+              <option value="commercial">Commercial Storefront / Office / Industrial</option>
+              <option value="hoa">HOA Common Areas / Neighborhood</option>
+              <option value="condo">Condo or Multi-Family Apartment Complex</option>
+              <option value="municipality">Municipal / Public Facility</option>
+            </select>
+          </div>
+
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-wider text-accent-700 mb-2">Question 2 of 4</p>
+            <label for="qa-concern" class="block font-heading text-xl font-bold text-primary-900 mb-3">
+              What is your top exterior concern right now?
+            </label>
+            <select id="qa-concern" class="w-full h-12 px-4 rounded-xl border border-neutral-300 bg-white text-neutral-900 text-sm focus:outline-none focus:ring-2 focus:ring-accent-600">
+              <option value="siding">Green algae, mildew, or cobwebs on siding</option>
+              <option value="roof">Black streaks, moss, or lichen on roof shingles</option>
+              <option value="concrete">Dark concrete driveway, patio, or winter salt residue</option>
+              <option value="wood">Gray, weathered deck, fence, or pergola needing stain</option>
+              <option value="commercial-facade">Dirty commercial facade, walkways, or fleet vehicles</option>
+            </select>
+          </div>
+
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-wider text-accent-700 mb-2">Question 3 of 4</p>
+            <label for="qa-last" class="block font-heading text-xl font-bold text-primary-900 mb-3">
+              When was the property last professionally cleaned?
+            </label>
+            <select id="qa-last" class="w-full h-12 px-4 rounded-xl border border-neutral-300 bg-white text-neutral-900 text-sm focus:outline-none focus:ring-2 focus:ring-accent-600">
+              <option value="recent">Within the last 12 months (Routine upkeep)</option>
+              <option value="mid" selected>1 to 3 years ago (Moderate buildup)</option>
+              <option value="long">Over 3 years ago or never cleaned (Deep restoration)</option>
+            </select>
+          </div>
+
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-wider text-accent-700 mb-2">Question 4 of 4</p>
+            <label for="qa-extra" class="block font-heading text-xl font-bold text-primary-900 mb-3">
+              Would you like to pair washing with finishing work?
+            </label>
+            <select id="qa-extra" class="w-full h-12 px-4 rounded-xl border border-neutral-300 bg-white text-neutral-900 text-sm focus:outline-none focus:ring-2 focus:ring-accent-600">
+              <option value="wash-only">Soft washing and exterior cleaning only</option>
+              <option value="seal">Add penetrating concrete sealing for winter protection</option>
+              <option value="stain">Add deck, pergola, or fence wood staining</option>
+              <option value="paint">Add interior or exterior painting / handyman touch-ups</option>
+            </select>
+          </div>
+
+          <button
+            type="submit"
+            class="w-full inline-flex items-center justify-center gap-2 bg-accent-600 hover:bg-accent-700 text-white font-semibold h-13 rounded-xl transition-all active:scale-[0.98] cursor-pointer"
           >
-            Book a free estimate
-          </a>
-          <a
-            href={`tel:${business.phoneRaw}`}
-            class="bg-primary-900 hover:bg-primary-800 text-white font-bold py-4 rounded-xl transition-colors"
-          >
-            Call {business.phone}
-          </a>
+            Generate My Exterior Care Plan
+            <Icon name="lucide:sparkles" class="w-4 h-4" />
+          </button>
+        </form>
+
+        <!-- Dynamic Assessment Result -->
+        <div id="qa-result" class="hidden mt-8 rounded-2xl bg-primary-900 text-white p-8 space-y-5">
+          <div class="flex items-center gap-2 text-accent-300 text-xs font-semibold uppercase tracking-[0.16em]">
+            <Icon name="lucide:check-circle-2" class="w-4 h-4" />
+            Recommended Care Plan
+          </div>
+          <h2 id="qa-title" class="font-heading text-2xl sm:text-3xl font-bold text-white"></h2>
+          <p id="qa-body" class="text-white/80 text-sm sm:text-base leading-relaxed"></p>
+          <div class="flex flex-wrap gap-3 pt-2">
+            <a
+              href="/contact"
+              class="inline-flex items-center gap-2 bg-accent-600 hover:bg-accent-500 text-white font-semibold px-6 h-12 rounded-xl transition-colors text-sm"
+            >
+              Request an Estimate
+              <Icon name="lucide:arrow-right" class="w-4 h-4" />
+            </a>
+            <a
+              id="qa-service-link"
+              href="/services"
+              class="inline-flex items-center gap-2 border border-white/25 hover:bg-white/10 text-white font-semibold px-6 h-12 rounded-xl transition-colors text-sm"
+            >
+              View Recommended Service
+            </a>
+          </div>
         </div>
-        {business.ctaProof.length > 0 && (
-          <p class="text-neutral-500 text-sm mt-4">{business.ctaProof.join(" · ")} · Rated {business.rating}/5 by {business.reviewCount}+ customers</p>
-        )}
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works -->
+  <section class="py-20 bg-white border-t border-neutral-200/80">
+    <div class="max-w-7xl mx-auto px-5">
+      <div class="max-w-2xl mb-12" data-aos="fade-up">
+        <h2 class="font-heading text-3xl sm:text-4xl font-bold text-primary-900 leading-tight">
+          How the Exterior Assessment Works
+        </h2>
+        <p class="text-neutral-600 text-base mt-3 leading-relaxed">
+          Match your surfaces to the right low-pressure chemistry before anyone sets foot on your property.
+        </p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {steps.map((item, i) => (
+          <div class="rounded-2xl bg-neutral-50 p-7 ring-1 ring-neutral-200/90" data-aos="fade-up" data-aos-delay={i * 80}>
+            <div class="flex items-center justify-between mb-5">
+              <span class="grid h-11 w-11 place-items-center rounded-xl bg-primary-900 text-white font-heading font-bold text-base">
+                {item.step}
+              </span>
+              <Icon name={item.icon} class="w-5 h-5 text-accent-600" />
+            </div>
+            <h3 class="font-heading font-bold text-xl text-primary-900">{item.title}</h3>
+            <p class="text-neutral-600 text-sm sm:text-base leading-relaxed mt-2.5">{item.body}</p>
+          </div>
+        ))}
       </div>
     </div>
   </section>
 </Layout>
+
+<script>
+  function initAssessment() {
+    const form = document.getElementById("property-assessment") as HTMLFormElement | null;
+    const result = document.getElementById("qa-result");
+    const titleEl = document.getElementById("qa-title");
+    const bodyEl = document.getElementById("qa-body");
+    const linkEl = document.getElementById("qa-service-link") as HTMLAnchorElement | null;
+    if (!form || !result || !titleEl || !bodyEl || !linkEl) return;
+
+    const PLANS: Record<string, { title: string; body: string; href: string }> = {
+      siding: {
+        title: "Low-Pressure House Soft Wash + Plant Protection",
+        body: "Use biodegradable low-pressure soft washing to neutralize green algae and mildew without risking siding seals or painted trim. Pair with exterior window rinsing for crisp curb appeal.",
+        href: "/services/house-washing",
+      },
+      roof: {
+        title: "No-Pressure Roof Soft Wash (Shingle-Safe)",
+        body: "Avoid high-pressure blasting on shingles. Our zero-pressure roof treatment eliminates Gloeocapsa magma black streaks and loosens moss gently while protecting gutters and shrubs.",
+        href: "/services/roof-cleaning",
+      },
+      concrete: {
+        title: "Commercial Rotary Concrete Cleaning + Optional Sealing",
+        body: "Lift embedded tire marks, organic stains, and Ohio road salt evenly using rotary surface cleaners, then lock out freeze-thaw moisture with a breathable penetrating concrete sealer.",
+        href: "/services/driveway-washing",
+      },
+      wood: {
+        title: "Gentle Wood Brightening + Penetrating Stain",
+        body: "Clean and neutralize gray wood fibers without splintering boards, allow proper drying, and apply a penetrating stain to protect decks, fences, or pergolas from UV and winter moisture.",
+        href: "/services/wood-staining",
+      },
+      "commercial-facade": {
+        title: "Scheduled Commercial Building & Entryway Care",
+        body: "Coordinate off-hours commercial building soft washing, storefront walkway sanitation, or fleet washing with clear safety perimeters and recurring upkeep options.",
+        href: "/services/building-washing",
+      },
+    };
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const concern = (document.getElementById("qa-concern") as HTMLSelectElement).value;
+      const extra = (document.getElementById("qa-extra") as HTMLSelectElement).value;
+      const plan = PLANS[concern] ?? PLANS.siding;
+
+      const extraNote =
+        extra === "seal"
+          ? " Recommended add-on: Penetrating concrete sealing once surfaces dry."
+          : extra === "stain"
+            ? " Recommended add-on: Follow-up wood staining after moisture check."
+            : extra === "paint"
+              ? " Recommended add-on: Prep-first exterior/interior painting or handyman punch-list."
+              : "";
+
+      titleEl.textContent = plan.title;
+      bodyEl.textContent = plan.body + extraNote;
+      linkEl.href = plan.href;
+      result.classList.remove("hidden");
+      result.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
+  }
+
+  document.addEventListener("astro:page-load", initAssessment);
+  initAssessment();
+</script>

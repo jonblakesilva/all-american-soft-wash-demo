@@ -1,6 +1,6 @@
 ---
 draft: false
-title: "Soft Washing vs. Pressure Washing: Which Method Fits Your Home?"
+title: "Soft Washing vs. Pressure Washing"
 snippet: "Learn when low-pressure soft washing protects siding and roofs, and where commercial surface cleaning shines on Northwest Ohio concrete."
 image:
   src: "/images/all-american-house-washing-toledo.webp"

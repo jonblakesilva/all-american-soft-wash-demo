@@ -1,6 +1,6 @@
 ---
 draft: false
-title: "Why Deck Cleaning and Wood Staining Work Better Together"
+title: "Deck Cleaning & Wood Staining Guide"
 snippet: "Proper wood cleaning opens pores and clears mildew so penetrating stain bonds evenly and protects your deck or pergola through Ohio winters."
 image:
   src: "/images/all-american-wood-staining-toledo.webp"

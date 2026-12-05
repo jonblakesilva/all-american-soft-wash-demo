@@ -2,7 +2,8 @@
 draft: false
 title: "House Washing"
 urlSlug: "house-washing"
-shortDesc: "Low-pressure soft washing that safely lifts algae, mildew, and oxidation from vinyl, brick, stucco, and painted trim."
+category: "residential"
+shortDesc: "Low-pressure soft washing that safely lifts algae, mildew, and grime from vinyl, brick, stucco, and painted trim in Perrysburg and Toledo."
 icon: "lucide:home"
 order: 1
 image:
@@ -12,13 +13,12 @@ image:
 
 ## Gentle Soft Washing Built for Modern Siding
 
-High-pressure water can force moisture behind siding panels, scar wood grain, and strip paint. Our soft wash system applies biodegradable cleaning solutions at garden-hose pressure to neutralize green algae, cobwebs, and grime at the root.
+High-pressure water can force moisture behind siding panels, scar wood grain, and strip exterior paint. Our soft wash system applies biodegradable cleaning solutions at garden-hose pressure to eliminate green algae, cobwebs, and organic buildup at the root.
 
-### What Is Included
-- Full pre-soak of adjacent shrubs, flower beds, and lawn borders before treatment
-- Low-pressure soft wash across siding, soffits, fascia, and exterior trim
-- Careful hand-rinsing of windows, doors, and entryways
-- Post-wash landscape rinse and on-site quality walkthrough
+### How Our House Washing Works
+1. **Landscape Pre-Soak:** We saturate adjacent shrubs, flower beds, and lawn borders with fresh water before any solution touches your siding.
+2. **Low-Pressure Soft Wash:** Calibrated biodegradable detergents dissolve algae, mildew, and dirt across siding, soffits, fascia, and trim without etching surfaces.
+3. **Spot-Free Rinse & Walkthrough:** Every elevation, window frame, and entryway is rinsed clean and inspected with you before we pack up.
 
 ### Proven Local Results
-From historic homes in Maumee to custom residences across Perrysburg and Sylvania, our crew restores bright curb appeal without risking siding seals or window frames.
+From historic homes in Maumee to custom residences across Perrysburg and Sylvania, our crew restores bright curb appeal while protecting window seals and landscaping.

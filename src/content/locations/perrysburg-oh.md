@@ -3,7 +3,7 @@ draft: false
 city: "Perrysburg"
 state: "OH"
 urlSlug: "perrysburg-oh"
-shortDesc: "Home base of All American Soft Wash LLC. Full-service residential soft washing, roof cleaning, concrete restoration, and commercial exterior care across Perrysburg."
+shortDesc: "Home base of All American Soft Wash LLC. Residential soft washing, roof cleaning, concrete care, and commercial exterior washing in Perrysburg."
 order: 1
 ---
 

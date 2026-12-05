@@ -2,16 +2,13 @@
 import { getCollection } from "astro:content";
 import { Icon } from "astro-icon/components";
 import { business } from "@/config/business";
+import { audiences } from "@/data/audiences";
 
 const allServices = (await getCollection("services", ({ data }) => !data.draft))
   .sort((a, b) => a.data.order - b.data.order);
 
-const residentialServices = allServices.filter(
-  (s) => !s.data.urlSlug.startsWith("commercial-") && !["storefront-washing", "truck-fleet-washing", "building-washing"].includes(s.data.urlSlug)
-);
-const commercialServices = allServices.filter(
-  (s) => s.data.urlSlug.startsWith("commercial-") || ["storefront-washing", "truck-fleet-washing", "building-washing"].includes(s.data.urlSlug)
-);
+const residentialServices = allServices.filter((s) => s.data.category !== "commercial");
+const commercialServices = allServices.filter((s) => s.data.category === "commercial");
 
 const topLocations = (await getCollection("locations", ({ data }) => !data.draft))
   .sort((a, b) => a.data.order - b.data.order)
@@ -34,31 +31,31 @@ function isActive(path: string) {
         <img
           src={business.logo}
           alt={`${business.name} logo`}
-          width="42"
-          height="42"
+          width="40"
+          height="40"
           class="h-10 w-auto object-contain rounded-lg"
           loading="eager"
           decoding="async"
         />
         <div class="flex flex-col">
-          <span class="font-heading font-bold text-base sm:text-lg text-primary-900 leading-none tracking-tight">
+          <span class="font-heading font-bold text-base text-primary-900 leading-none tracking-tight">
             All American
           </span>
-          <span class="text-[11px] font-medium uppercase tracking-[0.14em] text-neutral-500 mt-0.5 leading-none">
+          <span class="text-[10px] font-medium uppercase tracking-[0.14em] text-neutral-500 mt-0.5 leading-none">
             Soft Wash LLC
           </span>
         </div>
       </a>
 
       <!-- Desktop Single-Line Navigation -->
-      <ul class="hidden lg:flex items-center gap-1" role="list">
+      <ul class="hidden lg:flex items-center gap-0.5" role="list">
 
-        <!-- Residential Dropdown -->
+        <!-- Residential Dropdown (2-col clean grid for all 13 services) -->
         <li class="relative group">
           <button
             type="button"
             class:list={[
-              "flex items-center gap-1 px-3 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-colors duration-150",
+              "flex items-center gap-1 px-2.5 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-colors duration-150",
               isActive("/services")
                 ? "text-accent-700 bg-accent-50"
                 : "text-neutral-700 hover:text-primary-900 hover:bg-neutral-100",
@@ -69,33 +66,35 @@ function isActive(path: string) {
             <Icon name="lucide:chevron-down" class="w-3.5 h-3.5 text-neutral-400 transition-transform duration-200 group-hover:rotate-180" />
           </button>
           <div class="absolute top-full left-0 pt-2 invisible opacity-0 translate-y-1 group-hover:visible group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-200 z-50">
-            <div class="bg-white rounded-2xl shadow-xl border border-neutral-200/80 p-2 min-w-64">
-              {residentialServices.map((service) => (
-                <a
-                  href={`/services/${service.data.urlSlug}`}
-                  class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm text-neutral-700 hover:text-primary-900 hover:bg-neutral-50 transition-colors"
-                >
-                  <Icon name={service.data.icon || "lucide:sparkles"} class="w-4 h-4 text-accent-600 shrink-0" />
-                  <span>{service.data.title}</span>
-                </a>
-              ))}
-              <div class="my-1.5 border-t border-neutral-100"></div>
+            <div class="bg-white rounded-2xl shadow-xl border border-neutral-200/80 p-3 w-[480px]">
+              <div class="grid grid-cols-2 gap-1">
+                {residentialServices.map((service) => (
+                  <a
+                    href={`/services/${service.data.urlSlug}`}
+                    class="flex items-center gap-2.5 px-3 py-2 rounded-xl text-sm text-neutral-700 hover:text-primary-900 hover:bg-neutral-50 transition-colors"
+                  >
+                    <Icon name={service.data.icon || "lucide:sparkles"} class="w-4 h-4 text-accent-600 shrink-0" />
+                    <span class="truncate">{service.data.title}</span>
+                  </a>
+                ))}
+              </div>
+              <div class="my-2 border-t border-neutral-100"></div>
               <a
-                href="/services"
+                href="/services#residential"
                 class="flex items-center justify-between px-3 py-2 rounded-xl text-sm font-semibold text-accent-700 hover:bg-accent-50 transition-colors"
               >
-                <span>All Residential Services</span>
+                <span>All 13 Residential Services</span>
                 <Icon name="lucide:arrow-right" class="w-4 h-4" />
               </a>
             </div>
           </div>
         </li>
 
-        <!-- Commercial Dropdown -->
+        <!-- Commercial Dropdown (all 6 services) -->
         <li class="relative group">
           <button
             type="button"
-            class="flex items-center gap-1 px-3 py-2 rounded-lg text-sm font-medium whitespace-nowrap text-neutral-700 hover:text-primary-900 hover:bg-neutral-100 transition-colors duration-150"
+            class="flex items-center gap-1 px-2.5 py-2 rounded-lg text-sm font-medium whitespace-nowrap text-neutral-700 hover:text-primary-900 hover:bg-neutral-100 transition-colors duration-150"
             aria-haspopup="true"
           >
             Commercial
@@ -106,7 +105,7 @@ function isActive(path: string) {
               {commercialServices.map((service) => (
                 <a
                   href={`/services/${service.data.urlSlug}`}
-                  class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm text-neutral-700 hover:text-primary-900 hover:bg-neutral-50 transition-colors"
+                  class="flex items-center gap-3 px-3 py-2 rounded-xl text-sm text-neutral-700 hover:text-primary-900 hover:bg-neutral-50 transition-colors"
                 >
                   <Icon name={service.data.icon || "lucide:building-2"} class="w-4 h-4 text-accent-600 shrink-0" />
                   <span>{service.data.title}</span>
@@ -124,23 +123,61 @@ function isActive(path: string) {
           </div>
         </li>
 
+        <!-- Who We Help Dropdown -->
+        <li class="relative group">
+          <button
+            type="button"
+            class:list={[
+              "flex items-center gap-1 px-2.5 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-colors duration-150",
+              isActive("/who-we-help")
+                ? "text-accent-700 bg-accent-50"
+                : "text-neutral-700 hover:text-primary-900 hover:bg-neutral-100",
+            ]}
+            aria-haspopup="true"
+          >
+            Who We Help
+            <Icon name="lucide:chevron-down" class="w-3.5 h-3.5 text-neutral-400 transition-transform duration-200 group-hover:rotate-180" />
+          </button>
+          <div class="absolute top-full left-0 pt-2 invisible opacity-0 translate-y-1 group-hover:visible group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-200 z-50">
+            <div class="bg-white rounded-2xl shadow-xl border border-neutral-200/80 p-2 min-w-64">
+              {audiences.map((seg) => (
+                <a
+                  href={`/who-we-help/${seg.slug}`}
+                  class="flex items-center gap-3 px-3 py-2 rounded-xl text-sm text-neutral-700 hover:text-primary-900 hover:bg-neutral-50 transition-colors"
+                >
+                  <Icon name={seg.icon} class="w-4 h-4 text-accent-600 shrink-0" />
+                  <span>{seg.name}</span>
+                </a>
+              ))}
+              <div class="my-1.5 border-t border-neutral-100"></div>
+              <a
+                href="/who-we-help"
+                class="flex items-center justify-between px-3 py-2 rounded-xl text-sm font-semibold text-accent-700 hover:bg-accent-50 transition-colors"
+              >
+                <span>All Property Sectors</span>
+                <Icon name="lucide:arrow-right" class="w-4 h-4" />
+              </a>
+            </div>
+          </div>
+        </li>
+
         <!-- Service Areas Dropdown -->
         <li class="relative group">
           <button
             type="button"
             class:list={[
-              "flex items-center gap-1 px-3 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-colors duration-150",
+              "flex items-center gap-1 px-2.5 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-colors duration-150",
               isActive("/service-areas")
                 ? "text-accent-700 bg-accent-50"
                 : "text-neutral-700 hover:text-primary-900 hover:bg-neutral-100",
             ]}
             aria-haspopup="true"
           >
-            Service Areas
+            Areas
             <Icon name="lucide:chevron-down" class="w-3.5 h-3.5 text-neutral-400 transition-transform duration-200 group-hover:rotate-180" />
           </button>
           <div class="absolute top-full left-0 pt-2 invisible opacity-0 translate-y-1 group-hover:visible group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-200 z-50">
-            <div class="bg-white rounded-2xl shadow-xl border border-neutral-200/80 p-2 min-w-56">
+            <div class="bg-white rounded-2xl shadow-xl border border-neutral-200/80 p-2 min-w-52">
               {topLocations.map((loc) => (
                 <a
                   href={`/service-areas/${loc.data.urlSlug}`}
@@ -162,16 +199,57 @@ function isActive(path: string) {
           </div>
         </li>
 
+        <!-- Calculators & Assessment Dropdown -->
+        <li class="relative group">
+          <button
+            type="button"
+            class:list={[
+              "flex items-center gap-1 px-2.5 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-colors duration-150",
+              isActive("/tools") || isActive("/quiz")
+                ? "text-accent-700 bg-accent-50"
+                : "text-neutral-700 hover:text-primary-900 hover:bg-neutral-100",
+            ]}
+            aria-haspopup="true"
+          >
+            Calculators
+            <Icon name="lucide:chevron-down" class="w-3.5 h-3.5 text-neutral-400 transition-transform duration-200 group-hover:rotate-180" />
+          </button>
+          <div class="absolute top-full right-0 pt-2 invisible opacity-0 translate-y-1 group-hover:visible group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-200 z-50">
+            <div class="bg-white rounded-2xl shadow-xl border border-neutral-200/80 p-2 min-w-64">
+              <a href="/tools/cost-estimator" class="flex items-center gap-3 px-3 py-2 rounded-xl text-sm text-neutral-700 hover:text-primary-900 hover:bg-neutral-50">
+                <Icon name="lucide:calculator" class="w-4 h-4 text-accent-600 shrink-0" />
+                Soft Wash Cost Estimator
+              </a>
+              <a href="/quiz" class="flex items-center gap-3 px-3 py-2 rounded-xl text-sm text-neutral-700 hover:text-primary-900 hover:bg-neutral-50">
+                <Icon name="lucide:clipboard-check" class="w-4 h-4 text-accent-600 shrink-0" />
+                Exterior Property Assessment
+              </a>
+              <a href="/tools/savings-calculator" class="flex items-center gap-3 px-3 py-2 rounded-xl text-sm text-neutral-700 hover:text-primary-900 hover:bg-neutral-50">
+                <Icon name="lucide:piggy-bank" class="w-4 h-4 text-accent-600 shrink-0" />
+                Maintenance Savings Calculator
+              </a>
+              <a href="/tools/timeline-estimator" class="flex items-center gap-3 px-3 py-2 rounded-xl text-sm text-neutral-700 hover:text-primary-900 hover:bg-neutral-50">
+                <Icon name="lucide:clock" class="w-4 h-4 text-accent-600 shrink-0" />
+                Project Timeline Estimator
+              </a>
+              <div class="my-1.5 border-t border-neutral-100"></div>
+              <a href="/tools" class="flex items-center justify-between px-3 py-2 rounded-xl text-sm font-semibold text-accent-700 hover:bg-accent-50">
+                <span>All Planning Tools</span>
+                <Icon name="lucide:arrow-right" class="w-4 h-4" />
+              </a>
+            </div>
+          </div>
+        </li>
+
         {[
           { title: "Projects", path: "/gallery" },
-          { title: "About", path: "/about" },
-          { title: "Contact", path: "/contact" },
+          { title: "Reviews", path: "/proof" },
         ].map((item) => (
           <li>
             <a
               href={item.path}
               class:list={[
-                "px-3 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-colors duration-150",
+                "px-2.5 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-colors duration-150",
                 isActive(item.path)
                   ? "text-accent-700 bg-accent-50"
                   : "text-neutral-700 hover:text-primary-900 hover:bg-neutral-100",
@@ -184,17 +262,17 @@ function isActive(path: string) {
       </ul>
 
       <!-- Desktop Phone + Single Primary CTA -->
-      <div class="hidden lg:flex items-center gap-4 shrink-0">
+      <div class="hidden lg:flex items-center gap-3.5 shrink-0">
         <a
           href={`tel:${business.phoneRaw}`}
-          class="inline-flex items-center gap-2 text-sm font-semibold text-primary-900 hover:text-accent-600 transition-colors whitespace-nowrap"
+          class="inline-flex items-center gap-1.5 text-sm font-semibold text-primary-900 hover:text-accent-600 transition-colors whitespace-nowrap"
         >
           <Icon name="lucide:phone" class="w-4 h-4 text-accent-600 shrink-0" />
           {business.phone}
         </a>
         <a
           href="/contact"
-          class="inline-flex items-center justify-center bg-accent-600 hover:bg-accent-700 text-white text-sm font-semibold px-5 h-10 rounded-xl whitespace-nowrap transition-all duration-200 shadow-sm active:scale-[0.98]"
+          class="inline-flex items-center justify-center bg-accent-600 hover:bg-accent-700 text-white text-sm font-semibold px-4 h-10 rounded-xl whitespace-nowrap transition-all duration-200 shadow-sm active:scale-[0.98]"
         >
           Request an Estimate
         </a>
@@ -215,23 +293,16 @@ function isActive(path: string) {
     </div>
 
     <!-- Mobile Menu Panel -->
-    <div id="mobile-menu" class="hidden lg:hidden border-t border-neutral-200 py-5">
+    <div id="mobile-menu" class="hidden lg:hidden border-t border-neutral-200 py-5 max-h-[80dvh] overflow-y-auto">
       <ul class="flex flex-col gap-1" role="list">
         <li>
-          <button
-            type="button"
-            data-accordion-toggle="mobile-residential"
-            class="flex items-center justify-between w-full px-3 py-2.5 rounded-xl text-base font-medium text-neutral-800 hover:bg-neutral-100 transition-colors"
-          >
-            <span>Residential Services</span>
+          <button type="button" data-accordion-toggle="mobile-residential" class="flex items-center justify-between w-full px-3 py-2.5 rounded-xl text-base font-medium text-neutral-800 hover:bg-neutral-100">
+            <span>Residential Services (13)</span>
             <Icon data-chevron name="lucide:chevron-down" class="w-4 h-4 text-neutral-500 transition-transform duration-200" />
           </button>
           <div id="mobile-residential" class="hidden pl-3 pb-1">
             {residentialServices.map((service) => (
-              <a
-                href={`/services/${service.data.urlSlug}`}
-                class="block px-3 py-2 text-sm text-neutral-600 hover:text-primary-900 hover:bg-neutral-50 rounded-lg"
-              >
+              <a href={`/services/${service.data.urlSlug}`} class="block px-3 py-2 text-sm text-neutral-600 hover:text-primary-900 rounded-lg">
                 {service.data.title}
               </a>
             ))}
@@ -239,20 +310,13 @@ function isActive(path: string) {
         </li>
 
         <li>
-          <button
-            type="button"
-            data-accordion-toggle="mobile-commercial"
-            class="flex items-center justify-between w-full px-3 py-2.5 rounded-xl text-base font-medium text-neutral-800 hover:bg-neutral-100 transition-colors"
-          >
-            <span>Commercial Services</span>
+          <button type="button" data-accordion-toggle="mobile-commercial" class="flex items-center justify-between w-full px-3 py-2.5 rounded-xl text-base font-medium text-neutral-800 hover:bg-neutral-100">
+            <span>Commercial Services (6)</span>
             <Icon data-chevron name="lucide:chevron-down" class="w-4 h-4 text-neutral-500 transition-transform duration-200" />
           </button>
           <div id="mobile-commercial" class="hidden pl-3 pb-1">
             {commercialServices.map((service) => (
-              <a
-                href={`/services/${service.data.urlSlug}`}
-                class="block px-3 py-2 text-sm text-neutral-600 hover:text-primary-900 hover:bg-neutral-50 rounded-lg"
-              >
+              <a href={`/services/${service.data.urlSlug}`} class="block px-3 py-2 text-sm text-neutral-600 hover:text-primary-900 rounded-lg">
                 {service.data.title}
               </a>
             ))}
@@ -260,39 +324,41 @@ function isActive(path: string) {
         </li>
 
         <li>
-          <button
-            type="button"
-            data-accordion-toggle="mobile-areas"
-            class="flex items-center justify-between w-full px-3 py-2.5 rounded-xl text-base font-medium text-neutral-800 hover:bg-neutral-100 transition-colors"
-          >
-            <span>Service Areas</span>
+          <button type="button" data-accordion-toggle="mobile-who" class="flex items-center justify-between w-full px-3 py-2.5 rounded-xl text-base font-medium text-neutral-800 hover:bg-neutral-100">
+            <span>Who We Help</span>
             <Icon data-chevron name="lucide:chevron-down" class="w-4 h-4 text-neutral-500 transition-transform duration-200" />
           </button>
-          <div id="mobile-areas" class="hidden pl-3 pb-1">
-            {topLocations.map((loc) => (
-              <a
-                href={`/service-areas/${loc.data.urlSlug}`}
-                class="block px-3 py-2 text-sm text-neutral-600 hover:text-primary-900 hover:bg-neutral-50 rounded-lg"
-              >
-                {loc.data.city}, {loc.data.state}
+          <div id="mobile-who" class="hidden pl-3 pb-1">
+            {audiences.map((seg) => (
+              <a href={`/who-we-help/${seg.slug}`} class="block px-3 py-2 text-sm text-neutral-600 hover:text-primary-900 rounded-lg">
+                {seg.name}
               </a>
             ))}
-            <a href="/service-areas" class="block px-3 py-2 text-sm font-semibold text-accent-700">
-              All Service Areas
-            </a>
+          </div>
+        </li>
+
+        <li>
+          <button type="button" data-accordion-toggle="mobile-tools" class="flex items-center justify-between w-full px-3 py-2.5 rounded-xl text-base font-medium text-neutral-800 hover:bg-neutral-100">
+            <span>Calculators & Assessment</span>
+            <Icon data-chevron name="lucide:chevron-down" class="w-4 h-4 text-neutral-500 transition-transform duration-200" />
+          </button>
+          <div id="mobile-tools" class="hidden pl-3 pb-1">
+            <a href="/tools/cost-estimator" class="block px-3 py-2 text-sm text-neutral-600 rounded-lg">Soft Wash Cost Estimator</a>
+            <a href="/quiz" class="block px-3 py-2 text-sm text-neutral-600 rounded-lg">Exterior Property Assessment</a>
+            <a href="/tools/savings-calculator" class="block px-3 py-2 text-sm text-neutral-600 rounded-lg">Maintenance Savings Calculator</a>
+            <a href="/tools/timeline-estimator" class="block px-3 py-2 text-sm text-neutral-600 rounded-lg">Project Timeline Estimator</a>
           </div>
         </li>
 
         {[
+          { title: "Service Areas (11)", path: "/service-areas" },
           { title: "Projects", path: "/gallery" },
+          { title: "Reviews & Proof", path: "/proof" },
           { title: "About", path: "/about" },
           { title: "Contact", path: "/contact" },
         ].map((item) => (
           <li>
-            <a
-              href={item.path}
-              class="block px-3 py-2.5 rounded-xl text-base font-medium text-neutral-800 hover:bg-neutral-100 transition-colors"
-            >
+            <a href={item.path} class="block px-3 py-2.5 rounded-xl text-base font-medium text-neutral-800 hover:bg-neutral-100">
               {item.title}
             </a>
           </li>
@@ -300,17 +366,11 @@ function isActive(path: string) {
       </ul>
 
       <div class="mt-5 pt-5 border-t border-neutral-200 flex flex-col gap-3">
-        <a
-          href={`tel:${business.phoneRaw}`}
-          class="flex items-center justify-center gap-2 w-full border border-neutral-300 text-primary-900 font-semibold py-3 rounded-xl hover:bg-neutral-50 transition-colors"
-        >
+        <a href={`tel:${business.phoneRaw}`} class="flex items-center justify-center gap-2 w-full border border-neutral-300 text-primary-900 font-semibold py-3 rounded-xl">
           <Icon name="lucide:phone" class="w-4 h-4 text-accent-600" />
           Call {business.phone}
         </a>
-        <a
-          href="/contact"
-          class="flex items-center justify-center w-full bg-accent-600 hover:bg-accent-700 text-white font-semibold py-3 rounded-xl transition-colors"
-        >
+        <a href="/contact" class="flex items-center justify-center w-full bg-accent-600 hover:bg-accent-700 text-white font-semibold py-3 rounded-xl">
           Request an Estimate
         </a>
       </div>
