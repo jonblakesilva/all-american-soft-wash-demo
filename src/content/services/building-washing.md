@@ -13,7 +13,7 @@ image:
 
 ## Commercial Building Soft Washing Engineered for Scale and Compliance
 
-Whether you manage a multi-building apartment complex in [Perrysburg](/service-areas/perrysburg-oh), a medical office park in [Sylvania](/service-areas/sylvania-oh), or an industrial steel facility in [Toledo](/service-areas/toledo-oh), clean exteriors protect asset value and tenant retention.
+Whether you manage a multi-building apartment complex in [Perrysburg](/near-me/perrysburg-oh-pressure-washing), a medical office park in [Sylvania](/near-me/sylvania-oh-pressure-washing), or an industrial steel facility in [Toledo](/near-me/toledo-oh-pressure-washing), clean exteriors protect asset value and tenant retention.
 
 ### Specialized Commercial Experience
 - **Multi-Story Apartment & Condo Exteriors:** Ground-controlled commercial soft wash rigs reach upper-story siding, EIFS, stucco, and brick cleanly without heavy lift disruption. See our [Condos & Apartments](/who-we-help/condos) program.

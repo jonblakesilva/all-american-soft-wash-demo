@@ -56,7 +56,7 @@ function isActive(path: string) {
             type="button"
             class:list={[
               "flex items-center gap-1 px-2.5 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-colors duration-150",
-              isActive("/services")
+              isActive("/residential-pressure-washing")
                 ? "text-accent-700 bg-accent-50"
                 : "text-neutral-700 hover:text-primary-900 hover:bg-neutral-100",
             ]}
@@ -70,7 +70,7 @@ function isActive(path: string) {
               <div class="grid grid-cols-2 gap-1">
                 {residentialServices.map((service) => (
                   <a
-                    href={`/services/${service.data.urlSlug}`}
+                    href={`${service.data.category === 'commercial' ? '/commercial-pressure-washing' : '/residential-pressure-washing'}/${service.data.urlSlug}`}
                     class="flex items-center gap-2.5 px-3 py-2 rounded-xl text-sm text-neutral-700 hover:text-primary-900 hover:bg-neutral-50 transition-colors"
                   >
                     <Icon name={service.data.icon || "lucide:sparkles"} class="w-4 h-4 text-accent-600 shrink-0" />
@@ -80,7 +80,7 @@ function isActive(path: string) {
               </div>
               <div class="my-2 border-t border-neutral-100"></div>
               <a
-                href="/services#residential"
+                href="/residential-pressure-washing"
                 class="flex items-center justify-between px-3 py-2 rounded-xl text-sm font-semibold text-accent-700 hover:bg-accent-50 transition-colors"
               >
                 <span>All 13 Residential Services</span>
@@ -104,7 +104,7 @@ function isActive(path: string) {
             <div class="bg-white rounded-2xl shadow-xl border border-neutral-200/80 p-2 min-w-64">
               {commercialServices.map((service) => (
                 <a
-                  href={`/services/${service.data.urlSlug}`}
+                  href={`${service.data.category === 'commercial' ? '/commercial-pressure-washing' : '/residential-pressure-washing'}/${service.data.urlSlug}`}
                   class="flex items-center gap-3 px-3 py-2 rounded-xl text-sm text-neutral-700 hover:text-primary-900 hover:bg-neutral-50 transition-colors"
                 >
                   <Icon name={service.data.icon || "lucide:building-2"} class="w-4 h-4 text-accent-600 shrink-0" />
@@ -113,7 +113,7 @@ function isActive(path: string) {
               ))}
               <div class="my-1.5 border-t border-neutral-100"></div>
               <a
-                href="/services#commercial"
+                href="/commercial-pressure-washing"
                 class="flex items-center justify-between px-3 py-2 rounded-xl text-sm font-semibold text-accent-700 hover:bg-accent-50 transition-colors"
               >
                 <span>Commercial Capabilities</span>
@@ -167,7 +167,7 @@ function isActive(path: string) {
             type="button"
             class:list={[
               "flex items-center gap-1 px-2.5 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-colors duration-150",
-              isActive("/service-areas")
+              isActive("/near-me")
                 ? "text-accent-700 bg-accent-50"
                 : "text-neutral-700 hover:text-primary-900 hover:bg-neutral-100",
             ]}
@@ -180,7 +180,7 @@ function isActive(path: string) {
             <div class="bg-white rounded-2xl shadow-xl border border-neutral-200/80 p-2 min-w-52">
               {topLocations.map((loc) => (
                 <a
-                  href={`/service-areas/${loc.data.urlSlug}`}
+                  href={`/near-me/${loc.data.urlSlug}-pressure-washing`}
                   class="flex items-center gap-2.5 px-3 py-2 rounded-xl text-sm text-neutral-700 hover:text-primary-900 hover:bg-neutral-50 transition-colors"
                 >
                   <Icon name="lucide:map-pin" class="w-3.5 h-3.5 text-neutral-400 shrink-0" />
@@ -189,7 +189,7 @@ function isActive(path: string) {
               ))}
               <div class="my-1.5 border-t border-neutral-100"></div>
               <a
-                href="/service-areas"
+                href="/near-me"
                 class="flex items-center justify-between px-3 py-2 rounded-xl text-sm font-semibold text-accent-700 hover:bg-accent-50 transition-colors"
               >
                 <span>All 11 Communities</span>
@@ -242,8 +242,8 @@ function isActive(path: string) {
         </li>
 
         {[
-          { title: "Projects", path: "/gallery" },
-          { title: "Reviews", path: "/proof" },
+          { title: "Projects", path: "/our-work" },
+          { title: "Reviews", path: "/reviews" },
         ].map((item) => (
           <li>
             <a
@@ -271,7 +271,7 @@ function isActive(path: string) {
           {business.phone}
         </a>
         <a
-          href="/contact"
+          href="/contact-us"
           class="inline-flex items-center justify-center bg-accent-600 hover:bg-accent-700 text-white text-sm font-semibold px-4 h-10 rounded-xl whitespace-nowrap transition-all duration-200 shadow-sm active:scale-[0.98]"
         >
           Request an Estimate
@@ -311,7 +311,7 @@ function isActive(path: string) {
           </button>
           <div id="mobile-residential" class="hidden pl-3 pb-1">
             {residentialServices.map((service) => (
-              <a href={`/services/${service.data.urlSlug}`} class="block px-3 py-2 text-sm text-neutral-600 hover:text-primary-900 rounded-lg">
+              <a href={`${service.data.category === 'commercial' ? '/commercial-pressure-washing' : '/residential-pressure-washing'}/${service.data.urlSlug}`} class="block px-3 py-2 text-sm text-neutral-600 hover:text-primary-900 rounded-lg">
                 {service.data.title}
               </a>
             ))}
@@ -325,7 +325,7 @@ function isActive(path: string) {
           </button>
           <div id="mobile-commercial" class="hidden pl-3 pb-1">
             {commercialServices.map((service) => (
-              <a href={`/services/${service.data.urlSlug}`} class="block px-3 py-2 text-sm text-neutral-600 hover:text-primary-900 rounded-lg">
+              <a href={`${service.data.category === 'commercial' ? '/commercial-pressure-washing' : '/residential-pressure-washing'}/${service.data.urlSlug}`} class="block px-3 py-2 text-sm text-neutral-600 hover:text-primary-900 rounded-lg">
                 {service.data.title}
               </a>
             ))}
@@ -360,11 +360,11 @@ function isActive(path: string) {
         </li>
 
         {[
-          { title: "Service Areas (11)", path: "/service-areas" },
-          { title: "Projects", path: "/gallery" },
-          { title: "Reviews & Proof", path: "/proof" },
-          { title: "About", path: "/about" },
-          { title: "Contact", path: "/contact" },
+          { title: "Service Areas (11)", path: "/near-me" },
+          { title: "Projects", path: "/our-work" },
+          { title: "Reviews & Proof", path: "/reviews" },
+          { title: "About", path: "/about-us" },
+          { title: "Contact", path: "/contact-us" },
         ].map((item) => (
           <li>
             <a href={item.path} class="block px-3 py-2.5 rounded-xl text-base font-medium text-neutral-800 hover:bg-neutral-100">
@@ -379,7 +379,7 @@ function isActive(path: string) {
           <Icon name="lucide:phone" class="w-4 h-4 text-accent-600" />
           Call {business.phone}
         </a>
-        <a href="/contact" class="flex items-center justify-center w-full bg-accent-600 hover:bg-accent-700 text-white font-semibold py-3 rounded-xl">
+        <a href="/contact-us" class="flex items-center justify-center w-full bg-accent-600 hover:bg-accent-700 text-white font-semibold py-3 rounded-xl">
           Request an Estimate
         </a>
       </div>

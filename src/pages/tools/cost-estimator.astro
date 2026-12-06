@@ -187,7 +187,7 @@ const steps = [
           <div class="mt-8 flex flex-col gap-3">
             <a
               id="sw-cta-link"
-              href="/contact"
+              href="/contact-us"
               class="flex items-center justify-center gap-2 w-full bg-accent-600 hover:bg-accent-500 text-white font-semibold h-12 rounded-xl transition-colors"
             >
               Lock In This Estimate
@@ -325,7 +325,7 @@ const steps = [
       const svcText = svc!.options[svc!.selectedIndex]?.text || "Soft Washing";
       const notes = `Estimator ballpark: ${rangeText} (${area.toLocaleString()} sq ft, ${svcText})`;
       if (ctaLink) {
-        ctaLink.href = `/contact?notes=${encodeURIComponent(notes)}`;
+        ctaLink.href = `/contact-us?notes=${encodeURIComponent(notes)}`;
       }
       if (smsLink) {
         const smsBody = `Hi All American Soft Wash, I used your online estimator and got ${rangeText} for ${svcText} (${area.toLocaleString()} sq ft). Can we confirm an exact quote?`;

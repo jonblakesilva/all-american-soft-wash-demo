@@ -1,0 +1,123 @@
+---
+import { getCollection } from "astro:content";
+import Layout from "@/layouts/Layout.astro";
+import FaqAccordion from "@/components/faqaccordion.astro";
+import Cta from "@/components/cta.astro";
+import { Icon } from "astro-icon/components";
+import { business } from "@/config/business";
+
+const residential = (
+  await getCollection("services", ({ data }) => !data.draft && data.category !== "commercial")
+).sort((a, b) => a.data.order - b.data.order);
+
+const faqs = [
+  {
+    question: "Can I bundle multiple residential services in one visit?",
+    answer:
+      "Yes. Combining house soft washing, roof cleaning, driveway washing, and exterior window rinsing in one visit saves setup time and leaves every exterior surface uniformly clean.",
+  },
+  {
+    question: "How do you protect siding, shingles, and landscaping?",
+    answer:
+      "We use low-pressure biodegradable soft washing on siding, roofs, wood decks, and fences, paired with thorough fresh-water plant pre-soaking and post-rinsing.",
+  },
+  {
+    question: "Which areas do you serve for residential washing?",
+    answer:
+      "From our Perrysburg base, we serve Toledo, Perrysburg, Maumee, Sylvania, Bowling Green, Monclova, Waterville, Ann Arbor, Temperance, Lambertville, and Bedford Township.",
+  },
+];
+---
+
+<Layout
+  title="Residential Pressure Washing"
+  description={`Plant-safe residential house washing, roof cleaning, driveway washing, wood staining, and painting across Toledo and Perrysburg, OH. Call ${business.phone}.`}
+>
+  <section class="bg-white pt-14 pb-16 lg:pt-20 lg:pb-20 border-b border-neutral-200/80">
+    <div class="max-w-[1440px] 2xl:max-w-[1600px] mx-auto px-5 sm:px-6 lg:px-10">
+      <nav class="text-xs font-medium text-neutral-500 mb-6 flex items-center gap-2">
+        <a href="/" class="hover:text-primary-900 transition-colors">Home</a>
+        <Icon name="lucide:chevron-right" class="w-3.5 h-3.5" />
+        <span class="text-primary-900">Residential Pressure Washing</span>
+      </nav>
+      <div class="max-w-2xl">
+        <p class="text-accent-700 font-semibold text-xs uppercase tracking-[0.18em] mb-4">
+          Residential Division
+        </p>
+        <h1 class="font-heading text-4xl sm:text-5xl font-bold text-primary-900 leading-[1.06] tracking-[-0.025em]">
+          Residential Soft Washing &amp; Exterior Care
+        </h1>
+        <p class="text-neutral-600 text-base sm:text-lg mt-4 leading-relaxed">
+          Plant-safe house washing, roof cleaning, driveway surface cleaning, deck restoration, wood staining, and painting across Greater Toledo and Southeast Michigan.
+        </p>
+        <div class="mt-7 flex flex-wrap gap-3.5">
+          <a
+            href="/contact-us"
+            class="inline-flex items-center gap-2 bg-accent-600 hover:bg-accent-700 text-white font-semibold px-6 h-12 rounded-xl text-sm transition-colors"
+          >
+            Get a Free Estimate
+            <Icon name="lucide:arrow-right" class="w-4 h-4" />
+          </a>
+          <a
+            href="/commercial-pressure-washing"
+            class="inline-flex items-center gap-2 border border-neutral-300 hover:border-primary-900 text-primary-900 font-semibold px-5 h-12 rounded-xl text-sm transition-colors"
+          >
+            View Commercial Services
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-20 lg:py-24 bg-neutral-50">
+    <div class="max-w-[1440px] 2xl:max-w-[1600px] mx-auto px-5 sm:px-6 lg:px-10">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {residential.map((service, i) => (
+          <a
+            href={`/residential-pressure-washing/${service.data.urlSlug}`}
+            class="group card-lift flex flex-col overflow-hidden rounded-2xl bg-white ring-1 ring-neutral-200/90"
+            data-aos="fade-up"
+            data-aos-delay={Math.min(i, 3) * 70}
+          >
+            {service.data.image?.src && (
+              <div class="aspect-[16/10] overflow-hidden bg-neutral-100">
+                <img
+                  src={service.data.image.src}
+                  alt={service.data.image.alt}
+                  width="800"
+                  height="500"
+                  loading="lazy"
+                  decoding="async"
+                  class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+              </div>
+            )}
+            <div class="p-6 flex flex-col flex-1 justify-between">
+              <div>
+                <h2 class="font-heading font-bold text-xl text-primary-900 group-hover:text-accent-700 transition-colors">
+                  {service.data.title}
+                </h2>
+                <p class="text-neutral-600 text-sm mt-2 leading-relaxed">{service.data.shortDesc}</p>
+              </div>
+              <span class="inline-flex items-center gap-1.5 text-sm font-semibold text-accent-700 mt-5">
+                Explore {service.data.title}
+                <Icon name="lucide:arrow-right" class="w-4 h-4" />
+              </span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="py-20 bg-white border-t border-neutral-200/80">
+    <div class="max-w-[1440px] 2xl:max-w-[1600px] mx-auto px-5 sm:px-6 lg:px-10">
+      <div class="max-w-3xl">
+        <h2 class="font-heading text-3xl font-bold text-primary-900 mb-6">Residential Exterior Questions</h2>
+        <FaqAccordion items={faqs} />
+      </div>
+    </div>
+  </section>
+
+  <Cta />
+</Layout>

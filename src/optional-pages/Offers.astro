@@ -13,7 +13,7 @@ const offers = [
       "First-time customers receive 10% off their first service. Mention this offer when you call or submit your request.",
     expires: "Expires end of month",
     cta: "Claim This Offer",
-    href: "/contact",
+    href: "/contact-us",
   },
   {
     enabled: true,
@@ -23,7 +23,7 @@ const offers = [
       "Book any qualifying job and we'll include full site cleanup at no additional charge, leaves, debris, and haul-away included.",
     expires: "While availability lasts",
     cta: "Get a Free Estimate",
-    href: "/contact",
+    href: "/contact-us",
   },
   {
     enabled: true,
@@ -33,7 +33,7 @@ const offers = [
       "Refer a friend or neighbor and you both save. They get $50 off their first service, you get a $50 credit toward your next.",
     expires: "No expiration",
     cta: "Refer Someone",
-    href: "/contact",
+    href: "/contact-us",
   },
   {
     enabled: false,
@@ -43,7 +43,7 @@ const offers = [
       "Get your property ready for the season. Call for current pricing on our spring cleanup packages.",
     expires: "Seasonal offer",
     cta: "Get Details",
-    href: "/contact",
+    href: "/contact-us",
   },
 ];
 
@@ -77,7 +77,7 @@ const activeOffers = offers.filter((o) => o.enabled);
         <div class="text-center py-16">
           <p class="text-neutral-500 text-lg">No active offers right now, check back soon or call us for current pricing.</p>
           <a
-            href="/contact"
+            href="/contact-us"
             class="inline-flex items-center gap-2 mt-6 bg-accent-500 hover:bg-accent-600 text-white font-bold px-7 py-3.5 rounded-xl transition-colors"
           >
             Get a Free Quote
@@ -150,7 +150,7 @@ const activeOffers = offers.filter((o) => o.enabled);
           Call {business.phone}
         </a>
         <a
-          href="/contact"
+          href="/contact-us"
           class="inline-flex items-center justify-center gap-2 border-2 border-white/40 hover:border-white text-white font-bold px-8 py-4 rounded-xl transition-colors text-base"
         >
           Request a Quote Online →

@@ -1,0 +1,320 @@
+﻿---
+import { getCollection, render } from "astro:content";
+import Layout from "@/layouts/Layout.astro";
+import ServiceSchema from "@/components/serviceschema.astro";
+import FaqAccordion from "@/components/faqaccordion.astro";
+import ServiceAreaMap from "@/components/serviceareamap.astro";
+import Cta from "@/components/cta.astro";
+import { Icon } from "astro-icon/components";
+import { business } from "@/config/business";
+
+export async function getStaticPaths() {
+  const services = await getCollection(
+    "services",
+    ({ data }) => !data.draft && data.category === "commercial"
+  );
+  return services.map((service) => ({
+    params: { slug: service.data.urlSlug },
+    props: { service },
+  }));
+}
+
+const { service } = Astro.props;
+const { Content } = await render(service);
+
+const allServices = (await getCollection("services", ({ data }) => !data.draft))
+  .filter((s) => s.data.urlSlug !== service.data.urlSlug && s.data.category === service.data.category)
+  .sort((a, b) => a.data.order - b.data.order)
+  .slice(0, 6);
+
+const locations = (await getCollection("locations", ({ data }) => !data.draft))
+  .sort((a, b) => a.data.order - b.data.order);
+
+// Match real action video when available for this service
+const SERVICE_VIDEOS: Record<string, { src: string; title: string }> = {
+  "house-washing": { src: "/videos/all-american-house-roof-wash.mp4", title: "House & Roof Soft Wash in Action" },
+  "roof-cleaning": { src: "/videos/all-american-house-roof-wash.mp4", title: "Roof Soft Washing in Action" },
+  "deck-cleaning": { src: "/videos/all-american-deck-washing.mp4", title: "Deck Washing & Brightening in Action" },
+  "wood-staining": { src: "/videos/all-american-deck-washing.mp4", title: "Wood Deck Preparation in Action" },
+  "patio-cleaning": { src: "/videos/all-american-pool-soft-wash.mp4", title: "Poolside & Patio Soft Wash in Action" },
+  "driveway-washing": { src: "/videos/all-american-driveway-sidewalk-wash.mp4", title: "Driveway & Sidewalk Surface Cleaning in Action" },
+  "concrete-sealing": { src: "/videos/all-american-driveway-sidewalk-wash.mp4", title: "Concrete Prep & Cleaning in Action" },
+};
+const serviceVideo = SERVICE_VIDEOS[service.data.urlSlug];
+
+const processSteps = [
+  {
+    step: "01",
+    title: "Surface & Plant Prep",
+    body: "We inspect material condition, pre-soak adjacent shrubs and flower beds with fresh water, and protect outlets and trim.",
+    icon: "lucide:leaf",
+  },
+  {
+    step: "02",
+    title: "Calibrated Treatment",
+    body: `Our crew applies the exact low-pressure chemistry or rotary surface method engineered for ${service.data.title.toLowerCase()}.`,
+    icon: "lucide:droplets",
+  },
+  {
+    step: "03",
+    title: "Spot-Free Rinse & Walkthrough",
+    body: "Every edge, glass surface, and border is rinsed clean and reviewed with you on site before we wrap up.",
+    icon: "lucide:sparkles",
+  },
+];
+
+const faqItems = [
+  {
+    question: `How much does ${service.data.title.toLowerCase()} cost in Perrysburg and Toledo?`,
+    answer: `Pricing depends on property size, access, and organic buildup. Use our free Cost Estimator or call ${business.phone} for an exact written estimate with zero obligation.`,
+  },
+  {
+    question: "How do you protect surrounding plants and landscaping?",
+    answer:
+      "Before any cleaning solution is applied, we saturate nearby shrubs, turf, and garden beds with fresh water and complete a thorough post-wash rinse.",
+  },
+  {
+    question: `Which cities do you cover for ${service.data.title.toLowerCase()}?`,
+    answer:
+      "Based in Perrysburg, OH, we serve Toledo, Sylvania, Maumee, Bowling Green, Monclova, Waterville, Ann Arbor, Temperance, Lambertville, and Bedford Township.",
+  },
+  {
+    question: "Can I bundle this with other exterior services?",
+    answer:
+      "Yes. Bundling house washing, roof cleaning, concrete washing, windows, or wood staining in one visit saves setup time and delivers a uniform exterior finish.",
+  },
+];
+---
+
+<Layout title={service.data.title} description={service.data.shortDesc}>
+  <Fragment slot="head">
+    <ServiceSchema
+      serviceName={service.data.title}
+      serviceDescription={service.data.shortDesc}
+    />
+  </Fragment>
+
+  <!-- Asymmetric Split Architectural Hero (never stretched or blurry on wide screens) -->
+  <section class="bg-white pt-10 pb-16 lg:pt-14 lg:pb-20 border-b border-neutral-200/80">
+    <div class="max-w-[1440px] 2xl:max-w-[1600px] mx-auto px-5 sm:px-6 lg:px-10">
+      <nav class="text-xs font-medium text-neutral-500 mb-6 flex items-center gap-2">
+        <a href="/" class="hover:text-primary-900 transition-colors">Home</a>
+        <Icon name="lucide:chevron-right" class="w-3.5 h-3.5" />
+        <a href="/commercial-pressure-washing" class="hover:text-primary-900 transition-colors">Commercial Pressure Washing</a>
+        <Icon name="lucide:chevron-right" class="w-3.5 h-3.5" />
+        <span class="text-primary-900">{service.data.title}</span>
+      </nav>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+        <div class="lg:col-span-6">
+          <p class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-accent-700 mb-4">
+            <Icon name={service.data.icon || "lucide:sparkles"} class="w-4 h-4 text-accent-600" />
+            {service.data.category === "commercial" ? "Commercial Exterior Service" : "Residential Exterior Service"}
+          </p>
+          <h1 class="font-heading text-4xl sm:text-5xl lg:text-[3.4rem] font-bold text-primary-900 leading-[1.05] tracking-[-0.025em]">
+            {service.data.title} in Toledo & Perrysburg
+          </h1>
+          <p class="text-neutral-600 text-base sm:text-lg mt-5 leading-relaxed max-w-xl">
+            {service.data.shortDesc}
+          </p>
+
+          <div class="mt-8 flex flex-wrap items-center gap-3.5">
+            <a
+              href="/contact-us"
+              class="inline-flex items-center justify-center gap-2 bg-accent-600 hover:bg-accent-700 text-white font-semibold px-7 h-13 rounded-xl whitespace-nowrap transition-all shadow-sm active:scale-[0.98]"
+            >
+              Request an Estimate
+              <Icon name="lucide:arrow-right" class="w-4 h-4" />
+            </a>
+            <a
+              href={`tel:${business.phoneRaw}`}
+              class="inline-flex items-center justify-center gap-2 border border-neutral-300 hover:border-primary-900 text-primary-900 font-semibold px-6 h-13 rounded-xl whitespace-nowrap transition-colors"
+            >
+              <Icon name="lucide:phone" class="w-4 h-4 text-accent-600" />
+              Call {business.phone}
+            </a>
+          </div>
+
+          <div class="mt-8 pt-6 border-t border-neutral-200 flex flex-wrap gap-x-6 gap-y-2.5 text-xs font-medium text-neutral-600">
+            <span class="inline-flex items-center gap-1.5">
+              <Icon name="lucide:check-circle-2" class="w-4 h-4 text-accent-600" />
+              Free Written Estimates
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <Icon name="lucide:check-circle-2" class="w-4 h-4 text-accent-600" />
+              Plant-Safe Soft Wash Protocol
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <Icon name="lucide:check-circle-2" class="w-4 h-4 text-accent-600" />
+              11 OH & MI Communities
+            </span>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6">
+          {service.data.image?.src && (
+            <div class="overflow-hidden rounded-2xl bg-neutral-100 ring-1 ring-neutral-200/90 shadow-[0_24px_60px_-20px_rgba(11,19,36,0.16)] aspect-[16/10]">
+              <img
+                src={service.data.image.src}
+                alt={service.data.image.alt}
+                width="1200"
+                height="750"
+                fetchpriority="high"
+                decoding="async"
+                class="h-full w-full object-cover"
+              />
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content + Sticky Estimate Card -->
+  <section class="py-16 lg:py-24 bg-neutral-50">
+    <div class="max-w-[1440px] 2xl:max-w-[1600px] mx-auto px-5 sm:px-6 lg:px-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+
+        <!-- Left: Rich Service Content + Visual 3-Step Process + Video + FAQs -->
+        <div class="lg:col-span-8 space-y-14">
+          <div class="rounded-2xl bg-white p-8 lg:p-10 ring-1 ring-neutral-200/90 shadow-xs">
+            <div class="prose prose-neutral prose-lg max-w-none prose-headings:font-heading prose-headings:text-primary-900 prose-a:text-accent-700">
+              <Content />
+            </div>
+          </div>
+
+          <!-- Visual 3-Step Process -->
+          <div>
+            <h2 class="font-heading text-2xl sm:text-3xl font-bold text-primary-900 mb-6">
+              What to Expect on Service Day
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+              {processSteps.map((s) => (
+                <div class="rounded-2xl bg-white p-6 ring-1 ring-neutral-200/90">
+                  <div class="flex items-center justify-between mb-4">
+                    <span class="grid h-10 w-10 place-items-center rounded-xl bg-primary-900 text-white font-heading font-bold text-sm">
+                      {s.step}
+                    </span>
+                    <Icon name={s.icon} class="w-5 h-5 text-accent-600" />
+                  </div>
+                  <h3 class="font-heading font-bold text-lg text-primary-900">{s.title}</h3>
+                  <p class="text-neutral-600 text-sm leading-relaxed mt-2">{s.body}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <!-- Embedded Real Action Video (when available for this service) -->
+          {serviceVideo && (
+            <div class="rounded-2xl bg-primary-900 text-white p-6 sm:p-8 overflow-hidden">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5">
+                <div>
+                  <p class="text-xs font-semibold uppercase tracking-wider text-accent-300">Real Local Footage</p>
+                  <h2 class="font-heading text-2xl font-bold text-white mt-1">{serviceVideo.title}</h2>
+                </div>
+                <a href="/our-work" class="inline-flex items-center gap-1.5 text-xs font-semibold text-accent-300 hover:text-white">
+                  More videos
+                  <Icon name="lucide:arrow-right" class="w-3.5 h-3.5" />
+                </a>
+              </div>
+              <div class="rounded-xl overflow-hidden bg-black/40 max-h-[480px] flex justify-center">
+                <video
+                  src={serviceVideo.src}
+                  controls
+                  playsinline
+                  preload="metadata"
+                  class="max-h-[480px] w-auto object-contain"
+                ></video>
+              </div>
+            </div>
+          )}
+
+          <!-- FAQs -->
+          <div>
+            <h2 class="font-heading text-2xl sm:text-3xl font-bold text-primary-900 mb-6">
+              {service.data.title} Questions
+            </h2>
+            <FaqAccordion items={faqItems} />
+          </div>
+        </div>
+
+        <!-- Right Sidebar: Sticky Estimate + Related Services + Service Areas -->
+        <aside class="lg:col-span-4 space-y-6 lg:sticky lg:top-24">
+          <div class="rounded-2xl bg-primary-900 text-white p-8 shadow-xl">
+            <h2 class="font-heading font-bold text-2xl text-white">Request an Estimate</h2>
+            <p class="text-white/75 text-sm mt-2 leading-relaxed">
+              Get a clear, itemized written quote for {service.data.title.toLowerCase()} in Perrysburg, Toledo, or Southeast Michigan.
+            </p>
+
+            <div class="mt-6 space-y-3">
+              <a
+                href={`tel:${business.phoneRaw}`}
+                class="flex items-center justify-center gap-2 w-full bg-accent-600 hover:bg-accent-500 text-white font-semibold h-12 rounded-xl transition-colors text-sm"
+              >
+                <Icon name="lucide:phone" class="w-4 h-4 shrink-0" />
+                Call {business.phone}
+              </a>
+              <a
+                href={`/contact-us?notes=${encodeURIComponent(`Interested in ${service.data.title}`)}`}
+                class="flex items-center justify-center gap-2 w-full border border-white/25 hover:bg-white/10 text-white font-semibold h-12 rounded-xl transition-colors text-sm"
+              >
+                Request Online
+                <Icon name="lucide:arrow-right" class="w-4 h-4 shrink-0" />
+              </a>
+              <a
+                href="/tools/cost-estimator"
+                class="flex items-center justify-center gap-2 w-full bg-white/10 hover:bg-white/15 text-accent-200 font-medium h-11 rounded-xl transition-colors text-xs"
+              >
+                <Icon name="lucide:calculator" class="w-4 h-4 shrink-0" />
+                Try 30-Second Cost Estimator
+              </a>
+            </div>
+          </div>
+
+          {allServices.length > 0 && (
+            <div class="rounded-2xl bg-white p-7 ring-1 ring-neutral-200/90">
+              <h3 class="font-heading font-bold text-base text-primary-900 mb-4">Related Services</h3>
+              <ul class="space-y-2">
+                {allServices.map((s) => (
+                  <li>
+                    <a
+                      href={`${s.data.category === 'commercial' ? '/commercial-pressure-washing' : '/residential-pressure-washing'}/${s.data.urlSlug}`}
+                      class="flex items-center justify-between px-3 py-2.5 rounded-xl text-sm text-neutral-700 hover:text-accent-700 hover:bg-neutral-50 transition-colors"
+                    >
+                      <span class="flex items-center gap-2.5">
+                        <Icon name={s.data.icon || "lucide:sparkles"} class="w-4 h-4 text-accent-600 shrink-0" />
+                        {s.data.title}
+                      </span>
+                      <Icon name="lucide:arrow-right" class="w-3.5 h-3.5 text-neutral-400" />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          <div class="rounded-2xl bg-white p-7 ring-1 ring-neutral-200/90">
+            <h3 class="font-heading font-bold text-base text-primary-900 mb-3">Service Areas</h3>
+            <div class="flex flex-wrap gap-2">
+              {locations.map((loc) => (
+                <a
+                  href={`/near-me/${loc.data.urlSlug}-pressure-washing`}
+                  class="px-3 py-1.5 rounded-lg bg-neutral-100 hover:bg-accent-50 text-xs font-medium text-neutral-700 hover:text-accent-700 transition-colors"
+                >
+                  {loc.data.city}, {loc.data.state}
+                </a>
+              ))}
+            </div>
+          </div>
+        </aside>
+
+      </div>
+    </div>
+  </section>
+
+  <ServiceAreaMap
+    heading={`${service.data.title} Across Northwest Ohio & Southeast Michigan`}
+    subheading={`From our Perrysburg home base, we dispatch commercial soft wash rigs for ${service.data.title.toLowerCase()} across all 11 communities below.`}
+  />
+  <Cta />
+</Layout>

@@ -20,4 +20,4 @@ Studies consistently show that removing graffiti within 24 to 48 hours dramatica
 - **Painted Metal Doors & Utility Boxes:** Mild, non-stripping removers lift marker and spray paint while preserving factory coatings.
 - **Concrete Walls & Civic Structures:** Ideal for retail plazas, alleys, and [Municipalities & Public Facilities](/who-we-help/municipalities).
 
-Need fast response in [Toledo](/service-areas/toledo-oh), [Sylvania](/service-areas/sylvania-oh), or [Bowling Green](/service-areas/bowling-green-oh)? Text photos directly to (419) 705-1144 for priority dispatch.
+Need fast response in [Toledo](/near-me/toledo-oh-pressure-washing), [Sylvania](/near-me/sylvania-oh-pressure-washing), or [Bowling Green](/near-me/bowling-green-oh-pressure-washing)? Text photos directly to (419) 705-1144 for priority dispatch.

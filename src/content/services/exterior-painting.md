@@ -19,7 +19,7 @@ Most premature exterior paint failure happens because coatings were rolled over 
 - **Full Siding & Wood Clapboard Repaints:** Thorough washing, scraping, sanding, priming, and weather-rated finish coats.
 - **Trim, Fascia, Soffits & Shutters:** Crisp architectural lines that frame brick and stone homes cleanly.
 - **Front Entry Doors & Garage Trim:** Durable satin or semi-gloss finishes that elevate curb appeal immediately.
-- **Minor Carpentry & Caulking:** Gap sealing and trim touch-ups handled seamlessly alongside [Handyman Services](/services/handyman-services).
+- **Minor Carpentry & Caulking:** Gap sealing and trim touch-ups handled seamlessly alongside [Handyman Services](/residential-pressure-washing/handyman-services).
 
 ### One Crew From Wash to Finish Coat
-Save time coordinating separate contractors. We handle the initial [House Washing](/services/house-washing), exterior painting, and optional [Interior Painting](/services/interior-painting) across [Perrysburg](/service-areas/perrysburg-oh), [Maumee](/service-areas/maumee-oh), and [Toledo](/service-areas/toledo-oh).
+Save time coordinating separate contractors. We handle the initial [House Washing](/residential-pressure-washing/house-washing), exterior painting, and optional [Interior Painting](/residential-pressure-washing/interior-painting) across [Perrysburg](/near-me/perrysburg-oh-pressure-washing), [Maumee](/near-me/maumee-oh-pressure-washing), and [Toledo](/near-me/toledo-oh-pressure-washing).

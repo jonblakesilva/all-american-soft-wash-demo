@@ -21,4 +21,4 @@ Refreshing living rooms, foyers, hallways, or bedrooms should leave you with sha
 - **Drywall Patching & Nail-Pop Repair:** Minor wall imperfections and settling cracks are skimmed and sanded smooth prior to priming.
 
 ### Pair With Handyman & Exterior Services
-Need light fixtures swapped or trim repaired before painting? Bundle with our [Handyman Services](/services/handyman-services) or coordinate seasonal [Exterior Painting](/services/exterior-painting) and [House Washing](/services/house-washing) with one dependable Perrysburg team.
+Need light fixtures swapped or trim repaired before painting? Bundle with our [Handyman Services](/residential-pressure-washing/handyman-services) or coordinate seasonal [Exterior Painting](/residential-pressure-washing/exterior-painting) and [House Washing](/residential-pressure-washing/house-washing) with one dependable Perrysburg team.

@@ -21,4 +21,4 @@ Tap water in Northwest Ohio contains dissolved calcium and magnesium that leave 
 - **Spot-Free Clarity:** Ideal for sunrooms, transom windows, French panes, and commercial storefront glass.
 
 ### Bundle With Your Seasonal Wash
-Adding window cleaning right after [House Washing](/services/house-washing) or [Gutter Cleaning](/services/gutter-cleaning) transforms natural daylight inside your home. Serving [Perrysburg](/service-areas/perrysburg-oh), [Toledo](/service-areas/toledo-oh), [Sylvania](/service-areas/sylvania-oh), and [Ann Arbor](/service-areas/ann-arbor-mi). Check bundled pricing in our [Cost Estimator](/tools/cost-estimator).
+Adding window cleaning right after [House Washing](/residential-pressure-washing/house-washing) or [Gutter Cleaning](/residential-pressure-washing/gutter-cleaning) transforms natural daylight inside your home. Serving [Perrysburg](/near-me/perrysburg-oh-pressure-washing), [Toledo](/near-me/toledo-oh-pressure-washing), [Sylvania](/near-me/sylvania-oh-pressure-washing), and [Ann Arbor](/near-me/ann-arbor-mi-pressure-washing). Check bundled pricing in our [Cost Estimator](/tools/cost-estimator).

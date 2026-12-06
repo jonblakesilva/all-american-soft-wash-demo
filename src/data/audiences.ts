@@ -37,12 +37,12 @@ export const audiences: AudienceSegment[] = [
       "Gray, sun-weathered cedar decks, fences, and pergolas needing restoration",
     ],
     services: [
-      { label: "House Washing", href: "/services/house-washing" },
-      { label: "Roof Cleaning", href: "/services/roof-cleaning" },
-      { label: "Driveway Washing", href: "/services/driveway-washing" },
-      { label: "Window Cleaning", href: "/services/window-cleaning" },
-      { label: "Wood Staining", href: "/services/wood-staining" },
-      { label: "Exterior Painting", href: "/services/exterior-painting" },
+      { label: "House Washing", href: "/residential-pressure-washing/house-washing" },
+      { label: "Roof Cleaning", href: "/residential-pressure-washing/roof-cleaning" },
+      { label: "Driveway Washing", href: "/residential-pressure-washing/driveway-washing" },
+      { label: "Window Cleaning", href: "/residential-pressure-washing/window-cleaning" },
+      { label: "Wood Staining", href: "/residential-pressure-washing/wood-staining" },
+      { label: "Exterior Painting", href: "/residential-pressure-washing/exterior-painting" },
     ],
     steps: [
       {
@@ -95,12 +95,12 @@ export const audiences: AudienceSegment[] = [
       "Road salt and diesel film dulling branded commercial delivery fleets",
     ],
     services: [
-      { label: "Commercial Building Washing", href: "/services/building-washing" },
-      { label: "Storefront Washing", href: "/services/storefront-washing" },
-      { label: "Dumpster Pad Cleaning", href: "/services/dumpster-pad-cleaning" },
-      { label: "Graffiti Removal", href: "/services/graffiti-removal" },
-      { label: "Commercial Painting", href: "/services/commercial-painting" },
-      { label: "Commercial Fleet Washing", href: "/services/truck-washing" },
+      { label: "Commercial Building Washing", href: "/commercial-pressure-washing/building-washing" },
+      { label: "Storefront Washing", href: "/commercial-pressure-washing/storefront-washing" },
+      { label: "Dumpster Pad Cleaning", href: "/commercial-pressure-washing/dumpster-pad-cleaning" },
+      { label: "Graffiti Removal", href: "/commercial-pressure-washing/graffiti-removal" },
+      { label: "Commercial Painting", href: "/commercial-pressure-washing/commercial-painting" },
+      { label: "Commercial Fleet Washing", href: "/commercial-pressure-washing/truck-washing" },
     ],
     steps: [
       {
@@ -153,12 +153,12 @@ export const audiences: AudienceSegment[] = [
       "Needing one vendor for soft washing, wood staining, and exterior touch-up painting",
     ],
     services: [
-      { label: "House Washing", href: "/services/house-washing" },
-      { label: "Fence Cleaning", href: "/services/fence-cleaning" },
-      { label: "Patio Cleaning", href: "/services/patio-cleaning" },
-      { label: "Concrete Sealing", href: "/services/concrete-sealing" },
-      { label: "Wood Staining", href: "/services/wood-staining" },
-      { label: "Commercial Building Washing", href: "/services/building-washing" },
+      { label: "House Washing", href: "/residential-pressure-washing/house-washing" },
+      { label: "Fence Cleaning", href: "/residential-pressure-washing/fence-cleaning" },
+      { label: "Patio Cleaning", href: "/residential-pressure-washing/patio-cleaning" },
+      { label: "Concrete Sealing", href: "/residential-pressure-washing/concrete-sealing" },
+      { label: "Wood Staining", href: "/residential-pressure-washing/wood-staining" },
+      { label: "Commercial Building Washing", href: "/commercial-pressure-washing/building-washing" },
     ],
     steps: [
       {
@@ -211,12 +211,12 @@ export const audiences: AudienceSegment[] = [
       "Keeping parking areas accessible and residents informed throughout project days",
     ],
     services: [
-      { label: "Commercial Building Washing", href: "/services/building-washing" },
-      { label: "Gutter Cleaning", href: "/services/gutter-cleaning" },
-      { label: "Driveway Washing", href: "/services/driveway-washing" },
-      { label: "Window Cleaning", href: "/services/window-cleaning" },
-      { label: "Dumpster Pad Cleaning", href: "/services/dumpster-pad-cleaning" },
-      { label: "Commercial Painting", href: "/services/commercial-painting" },
+      { label: "Commercial Building Washing", href: "/commercial-pressure-washing/building-washing" },
+      { label: "Gutter Cleaning", href: "/residential-pressure-washing/gutter-cleaning" },
+      { label: "Driveway Washing", href: "/residential-pressure-washing/driveway-washing" },
+      { label: "Window Cleaning", href: "/residential-pressure-washing/window-cleaning" },
+      { label: "Dumpster Pad Cleaning", href: "/commercial-pressure-washing/dumpster-pad-cleaning" },
+      { label: "Commercial Painting", href: "/commercial-pressure-washing/commercial-painting" },
     ],
     steps: [
       {
@@ -269,12 +269,12 @@ export const audiences: AudienceSegment[] = [
       "Road grime and salt corrosion on public-works trucks and utility fleets",
     ],
     services: [
-      { label: "Commercial Building Washing", href: "/services/building-washing" },
-      { label: "Graffiti Removal", href: "/services/graffiti-removal" },
-      { label: "Commercial Fleet Washing", href: "/services/truck-washing" },
-      { label: "Patio Cleaning", href: "/services/patio-cleaning" },
-      { label: "Concrete Sealing", href: "/services/concrete-sealing" },
-      { label: "Commercial Painting", href: "/services/commercial-painting" },
+      { label: "Commercial Building Washing", href: "/commercial-pressure-washing/building-washing" },
+      { label: "Graffiti Removal", href: "/commercial-pressure-washing/graffiti-removal" },
+      { label: "Commercial Fleet Washing", href: "/commercial-pressure-washing/truck-washing" },
+      { label: "Patio Cleaning", href: "/residential-pressure-washing/patio-cleaning" },
+      { label: "Concrete Sealing", href: "/residential-pressure-washing/concrete-sealing" },
+      { label: "Commercial Painting", href: "/commercial-pressure-washing/commercial-painting" },
     ],
     steps: [
       {

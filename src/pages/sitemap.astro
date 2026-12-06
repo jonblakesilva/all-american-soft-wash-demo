@@ -1,0 +1,163 @@
+---
+import { getCollection } from "astro:content";
+import Layout from "@/layouts/Layout.astro";
+import { projectsData } from "@/data/projects";
+import { audiences } from "@/data/audiences";
+import { business } from "@/config/business";
+
+const residential = (
+  await getCollection("services", ({ data }) => !data.draft && data.category !== "commercial")
+).sort((a, b) => a.data.order - b.data.order);
+
+const commercial = (
+  await getCollection("services", ({ data }) => !data.draft && data.category === "commercial")
+).sort((a, b) => a.data.order - b.data.order);
+
+const locations = (await getCollection("locations", ({ data }) => !data.draft)).sort(
+  (a, b) => a.data.order - b.data.order
+);
+
+const blogPosts = (await getCollection("blog", ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.publishDate.valueOf() - a.data.publishDate.valueOf()
+);
+---
+
+<Layout
+  title="HTML Sitemap"
+  description={`Browse every residential service, commercial service, service area, completed project, blog guide, and calculator on ${business.shortName}.`}
+>
+  <section class="bg-white pt-14 pb-16 lg:pt-20 lg:pb-20 border-b border-neutral-200/80">
+    <div class="max-w-[1440px] 2xl:max-w-[1600px] mx-auto px-5 sm:px-6 lg:px-10">
+      <div class="max-w-2xl">
+        <p class="text-accent-700 font-semibold text-xs uppercase tracking-[0.18em] mb-4">
+          Site Directory
+        </p>
+        <h1 class="font-heading text-4xl sm:text-5xl font-bold text-primary-900 leading-[1.06] tracking-[-0.025em]">
+          Website Sitemap
+        </h1>
+        <p class="text-neutral-600 text-base sm:text-lg mt-4 leading-relaxed">
+          Quick directory of every service, city served, completed project, guide, and free estimator on {business.name}.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-16 lg:py-24 bg-neutral-50">
+    <div class="max-w-[1440px] 2xl:max-w-[1600px] mx-auto px-5 sm:px-6 lg:px-10 space-y-14">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+        <!-- Core Pages -->
+        <div class="rounded-2xl bg-white p-7 ring-1 ring-neutral-200/90">
+          <h2 class="font-heading font-bold text-xl text-primary-900 mb-4">Main Pages</h2>
+          <ul class="space-y-2 text-sm text-neutral-700">
+            <li><a href="/" class="hover:text-accent-700 hover:underline">Home</a></li>
+            <li><a href="/about-us" class="hover:text-accent-700 hover:underline">About Us</a></li>
+            <li><a href="/contact-us" class="hover:text-accent-700 hover:underline">Contact Us</a></li>
+            <li><a href="/our-work" class="hover:text-accent-700 hover:underline">Our Work &amp; Gallery</a></li>
+            <li><a href="/reviews" class="hover:text-accent-700 hover:underline">Reviews &amp; Proof</a></li>
+            <li><a href="/near-me" class="hover:text-accent-700 hover:underline">Service Areas Near Me</a></li>
+            <li><a href="/pressure-washing-blog" class="hover:text-accent-700 hover:underline">Pressure Washing Blog</a></li>
+            <li><a href="/who-we-help" class="hover:text-accent-700 hover:underline">Who We Help</a></li>
+            <li><a href="/privacy" class="hover:text-accent-700 hover:underline">Privacy Policy</a></li>
+            <li><a href="/terms" class="hover:text-accent-700 hover:underline">Terms of Service</a></li>
+            <li><a href="/disclaimer" class="hover:text-accent-700 hover:underline">Disclaimer</a></li>
+            <li><a href="/accessibility" class="hover:text-accent-700 hover:underline">Accessibility</a></li>
+          </ul>
+        </div>
+
+        <!-- Residential Services -->
+        <div class="rounded-2xl bg-white p-7 ring-1 ring-neutral-200/90">
+          <h2 class="font-heading font-bold text-xl text-primary-900 mb-4">
+            <a href="/residential-pressure-washing" class="hover:text-accent-700">Residential Services</a>
+          </h2>
+          <ul class="space-y-2 text-sm text-neutral-700">
+            {residential.map((s) => (
+              <li>
+                <a href={`/residential-pressure-washing/${s.data.urlSlug}`} class="hover:text-accent-700 hover:underline">
+                  {s.data.title}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <!-- Commercial Services & Tools -->
+        <div class="space-y-6">
+          <div class="rounded-2xl bg-white p-7 ring-1 ring-neutral-200/90">
+            <h2 class="font-heading font-bold text-xl text-primary-900 mb-4">
+              <a href="/commercial-pressure-washing" class="hover:text-accent-700">Commercial Services</a>
+            </h2>
+            <ul class="space-y-2 text-sm text-neutral-700">
+              {commercial.map((s) => (
+                <li>
+                  <a href={`/commercial-pressure-washing/${s.data.urlSlug}`} class="hover:text-accent-700 hover:underline">
+                    {s.data.title}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div class="rounded-2xl bg-white p-7 ring-1 ring-neutral-200/90">
+            <h2 class="font-heading font-bold text-xl text-primary-900 mb-4">Free Calculators &amp; Sectors</h2>
+            <ul class="space-y-2 text-sm text-neutral-700">
+              <li><a href="/tools" class="hover:text-accent-700 hover:underline">All Calculators</a></li>
+              <li><a href="/tools/cost-estimator" class="hover:text-accent-700 hover:underline">Soft Wash Cost Estimator</a></li>
+              <li><a href="/tools/savings-calculator" class="hover:text-accent-700 hover:underline">Preventative Savings Calculator</a></li>
+              <li><a href="/tools/timeline-estimator" class="hover:text-accent-700 hover:underline">Project Timeline Estimator</a></li>
+              <li><a href="/quiz" class="hover:text-accent-700 hover:underline">Exterior Assessment Quiz</a></li>
+              {audiences.map((a) => (
+                <li>
+                  <a href={`/who-we-help/${a.slug}`} class="hover:text-accent-700 hover:underline">
+                    {a.name}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Service Areas -->
+      <div class="rounded-2xl bg-white p-7 ring-1 ring-neutral-200/90">
+        <h2 class="font-heading font-bold text-xl text-primary-900 mb-4">Service Areas Near Me</h2>
+        <ul class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-2 text-sm text-neutral-700">
+          {locations.map((l) => (
+            <li>
+              <a href={`/near-me/${l.data.urlSlug}-pressure-washing`} class="hover:text-accent-700 hover:underline">
+                {l.data.city}, {l.data.state} Pressure Washing
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <!-- Completed Projects (All 39) -->
+      <div class="rounded-2xl bg-white p-7 ring-1 ring-neutral-200/90">
+        <h2 class="font-heading font-bold text-xl text-primary-900 mb-4">Completed Projects ({projectsData.length})</h2>
+        <ul class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-2 text-sm text-neutral-700">
+          {projectsData.map((p) => (
+            <li>
+              <a href={`/our-work/${p.slug}`} class="hover:text-accent-700 hover:underline">
+                {p.title}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <!-- Blog Guides -->
+      <div class="rounded-2xl bg-white p-7 ring-1 ring-neutral-200/90">
+        <h2 class="font-heading font-bold text-xl text-primary-900 mb-4">Pressure Washing Blog ({blogPosts.length})</h2>
+        <ul class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2 text-sm text-neutral-700">
+          {blogPosts.map((post) => (
+            <li>
+              <a href={`/pressure-washing-blog/${post.id}`} class="hover:text-accent-700 hover:underline">
+                {post.data.title}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+</Layout>

@@ -17,8 +17,8 @@ Small exterior and interior repairs often sit unfinished for months because larg
 
 ### Common Handyman Projects We Handle
 - **Exterior & Interior Light Fixtures:** Swapping weathered porch sconces, entry pendants, and garage coach lights.
-- **Drywall Repair & Patching:** Seamless patching for plumbing cutouts, nail pops, and hallway dings, ready for [Interior Painting](/services/interior-painting).
+- **Drywall Repair & Patching:** Seamless patching for plumbing cutouts, nail pops, and hallway dings, ready for [Interior Painting](/residential-pressure-washing/interior-painting).
 - **Trim, Hardware & Door Adjustments:** Replacing damaged trim boards, exterior caulking, and aligning sticky doors or storm hardware.
-- **Pre-Sale & Seasonal Punch Lists:** Combining minor repairs with [House Washing](/services/house-washing) and [Driveway Washing](/services/driveway-washing) before listing a home.
+- **Pre-Sale & Seasonal Punch Lists:** Combining minor repairs with [House Washing](/residential-pressure-washing/house-washing) and [Driveway Washing](/residential-pressure-washing/driveway-washing) before listing a home.
 
-Request an itemized punch-list quote on our [Contact Page](/contact) or call (419) 705-1144.
+Request an itemized punch-list quote on our [Contact Page](/contact-us) or call (419) 705-1144.

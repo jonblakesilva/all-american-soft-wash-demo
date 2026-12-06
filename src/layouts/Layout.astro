@@ -19,8 +19,12 @@ export interface Props {
   minimal?: boolean;
 }
 
-const canonicalURL = new URL(Astro.url.pathname, Astro.site).toString();
-const isHome = Astro.url.pathname === "/";
+const cleanPath =
+  Astro.url.pathname === "/" || Astro.url.pathname === "/index.html"
+    ? "/"
+    : Astro.url.pathname.replace(/\.html$/, "").replace(/\/+$/, "");
+const canonicalURL = new URL(cleanPath, Astro.site).toString();
+const isHome = cleanPath === "/";
 const resolvedImageWithDomain = new URL(
   business.heroImage || "/images/all-american-hero-estate.webp",
   Astro.site

@@ -2,9 +2,9 @@
 import { Icon } from "astro-icon/components";
 import { projectsData } from "@/data/projects";
 
-const roofJob = projectsData.find((p) => p.slug === "roof-soft-washing-toledo")!;
-const fleetJob = projectsData.find((p) => p.slug === "1500-vehicle-fleet-wash-toledo")!;
-const brickJob = projectsData.find((p) => p.slug === "brick-retaining-wall-toledo")!;
+const roofJob = projectsData.find((p) => p.slug === "roof-cleaning-in-toledo-ohio")!;
+const fleetJob = projectsData.find((p) => p.slug === "truck-washing-in-toledo-ohio")!;
+const brickJob = projectsData.find((p) => p.slug === "stone-oak-concrete-wall-holland-ohio")!;
 ---
 
 <section class="py-24 lg:py-32 bg-neutral-50 border-b border-neutral-200/80">
@@ -19,7 +19,7 @@ const brickJob = projectsData.find((p) => p.slug === "brick-retaining-wall-toled
         </p>
       </div>
       <a
-        href="/gallery"
+        href="/our-work"
         class="inline-flex items-center gap-2 text-accent-700 font-semibold hover:text-accent-800 transition-colors text-sm sm:text-base shrink-0"
       >
         See all completed jobs
@@ -30,7 +30,7 @@ const brickJob = projectsData.find((p) => p.slug === "brick-retaining-wall-toled
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 mt-14">
       <!-- Lead Left: Large Roof Wash Before & After -->
       <a
-        href={`/projects/${roofJob.slug}`}
+        href={`/our-work/${roofJob.slug}`}
         data-media-reveal
         class="group flex flex-col overflow-hidden rounded-2xl bg-white lg:col-span-7 ring-1 ring-neutral-200/90 shadow-[var(--shadow-card)] hover:shadow-[var(--shadow-card-hover)] transition-shadow duration-300"
       >
@@ -71,7 +71,7 @@ const brickJob = projectsData.find((p) => p.slug === "brick-retaining-wall-toled
       <div class="lg:col-span-5 flex flex-col gap-6">
         {[fleetJob, brickJob].map((job) => (
           <a
-            href={`/projects/${job.slug}`}
+            href={`/our-work/${job.slug}`}
             data-media-reveal
             class="group flex flex-col overflow-hidden rounded-2xl bg-white flex-1 ring-1 ring-neutral-200/90 shadow-[var(--shadow-card)] hover:shadow-[var(--shadow-card-hover)] transition-shadow duration-300"
           >

@@ -42,7 +42,7 @@ export const business = {
     "Freshly soft-washed luxury brick and white siding home in Perrysburg, Ohio",
 
   // ── Links ──
-  bookingUrl: "/contact",
+  bookingUrl: "/contact-us",
   reviewUrl: "https://g.page/r/CdWQ5KYrPYFfEBM/review",
   storeUrl: "",
 

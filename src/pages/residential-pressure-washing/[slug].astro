@@ -1,4 +1,4 @@
----
+﻿---
 import { getCollection, render } from "astro:content";
 import Layout from "@/layouts/Layout.astro";
 import ServiceSchema from "@/components/serviceschema.astro";
@@ -9,7 +9,10 @@ import { Icon } from "astro-icon/components";
 import { business } from "@/config/business";
 
 export async function getStaticPaths() {
-  const services = await getCollection("services", ({ data }) => !data.draft);
+  const services = await getCollection(
+    "services",
+    ({ data }) => !data.draft && data.category !== "commercial"
+  );
   return services.map((service) => ({
     params: { slug: service.data.urlSlug },
     props: { service },
@@ -97,7 +100,7 @@ const faqItems = [
       <nav class="text-xs font-medium text-neutral-500 mb-6 flex items-center gap-2">
         <a href="/" class="hover:text-primary-900 transition-colors">Home</a>
         <Icon name="lucide:chevron-right" class="w-3.5 h-3.5" />
-        <a href="/services" class="hover:text-primary-900 transition-colors">Services</a>
+        <a href="/residential-pressure-washing" class="hover:text-primary-900 transition-colors">Residential Pressure Washing</a>
         <Icon name="lucide:chevron-right" class="w-3.5 h-3.5" />
         <span class="text-primary-900">{service.data.title}</span>
       </nav>
@@ -117,7 +120,7 @@ const faqItems = [
 
           <div class="mt-8 flex flex-wrap items-center gap-3.5">
             <a
-              href="/contact"
+              href="/contact-us"
               class="inline-flex items-center justify-center gap-2 bg-accent-600 hover:bg-accent-700 text-white font-semibold px-7 h-13 rounded-xl whitespace-nowrap transition-all shadow-sm active:scale-[0.98]"
             >
               Request an Estimate
@@ -209,7 +212,7 @@ const faqItems = [
                   <p class="text-xs font-semibold uppercase tracking-wider text-accent-300">Real Local Footage</p>
                   <h2 class="font-heading text-2xl font-bold text-white mt-1">{serviceVideo.title}</h2>
                 </div>
-                <a href="/gallery" class="inline-flex items-center gap-1.5 text-xs font-semibold text-accent-300 hover:text-white">
+                <a href="/our-work" class="inline-flex items-center gap-1.5 text-xs font-semibold text-accent-300 hover:text-white">
                   More videos
                   <Icon name="lucide:arrow-right" class="w-3.5 h-3.5" />
                 </a>
@@ -252,7 +255,7 @@ const faqItems = [
                 Call {business.phone}
               </a>
               <a
-                href={`/contact?notes=${encodeURIComponent(`Interested in ${service.data.title}`)}`}
+                href={`/contact-us?notes=${encodeURIComponent(`Interested in ${service.data.title}`)}`}
                 class="flex items-center justify-center gap-2 w-full border border-white/25 hover:bg-white/10 text-white font-semibold h-12 rounded-xl transition-colors text-sm"
               >
                 Request Online
@@ -275,7 +278,7 @@ const faqItems = [
                 {allServices.map((s) => (
                   <li>
                     <a
-                      href={`/services/${s.data.urlSlug}`}
+                      href={`${s.data.category === 'commercial' ? '/commercial-pressure-washing' : '/residential-pressure-washing'}/${s.data.urlSlug}`}
                       class="flex items-center justify-between px-3 py-2.5 rounded-xl text-sm text-neutral-700 hover:text-accent-700 hover:bg-neutral-50 transition-colors"
                     >
                       <span class="flex items-center gap-2.5">
@@ -295,7 +298,7 @@ const faqItems = [
             <div class="flex flex-wrap gap-2">
               {locations.map((loc) => (
                 <a
-                  href={`/service-areas/${loc.data.urlSlug}`}
+                  href={`/near-me/${loc.data.urlSlug}-pressure-washing`}
                   class="px-3 py-1.5 rounded-lg bg-neutral-100 hover:bg-accent-50 text-xs font-medium text-neutral-700 hover:text-accent-700 transition-colors"
                 >
                   {loc.data.city}, {loc.data.state}

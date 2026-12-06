@@ -30,7 +30,7 @@ const SPANS = [2, 1, 1, 2, 1, 2];
 
         return (
           <a
-            href={`/services/${service.data.urlSlug}`}
+            href={`${service.data.category === 'commercial' ? '/commercial-pressure-washing' : '/residential-pressure-washing'}/${service.data.urlSlug}`}
             class:list={[
               "group card-lift relative flex flex-col justify-between overflow-hidden rounded-2xl min-h-[20rem] lg:min-h-[22rem]",
               isWide ? "lg:col-span-2" : "lg:col-span-1",
@@ -109,7 +109,7 @@ const SPANS = [2, 1, 1, 2, 1, 2];
 
     <div class="mt-10 flex flex-wrap items-center gap-6" data-aos="fade-up">
       <a
-        href="/services"
+        href="/residential-pressure-washing"
         class="inline-flex items-center gap-2 text-accent-700 font-semibold hover:text-accent-800 transition-colors text-sm sm:text-base"
       >
         Explore all residential and commercial services

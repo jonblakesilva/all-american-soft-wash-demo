@@ -18,6 +18,6 @@ Fresh, durable coatings protect commercial walls from heavy foot traffic while r
 ### Commercial Spaces We Paint
 - **Offices, Lobbies & Conference Suites:** Low-VOC interior paints that cure quickly with minimal odor.
 - **Multi-Family Hallways & Breezeways:** Scuff-resistant coatings for [Condo & Apartment](/who-we-help/condos) common areas and exterior trim.
-- **Retail Facades & Metal Doors:** Prep-first exterior coatings backed by our own [Commercial Building Washing](/services/building-washing) crew.
+- **Retail Facades & Metal Doors:** Prep-first exterior coatings backed by our own [Commercial Building Washing](/commercial-pressure-washing/building-washing) crew.
 
-Request a phased commercial proposal across [Toledo](/service-areas/toledo-oh), [Perrysburg](/service-areas/perrysburg-oh), and [Ann Arbor, MI](/service-areas/ann-arbor-mi).
+Request a phased commercial proposal across [Toledo](/near-me/toledo-oh-pressure-washing), [Perrysburg](/near-me/perrysburg-oh-pressure-washing), and [Ann Arbor, MI](/near-me/ann-arbor-mi-pressure-washing).

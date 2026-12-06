@@ -11,7 +11,7 @@ const quickPrompts = [
 ];
 ---
 
-<div id="demo-chat-root" class="fixed bottom-20 right-4 md:bottom-6 md:right-6 z-40 flex flex-col items-end">
+<div id="demo-chat-root" class="fixed bottom-20 right-4 md:bottom-6 md:right-6 z-40 flex flex-col items-end opacity-0 pointer-events-none translate-y-3 transition-all duration-300">
   <!-- Chat Panel -->
   <div
     id="demo-chat-panel"
@@ -126,6 +126,7 @@ const quickPrompts = [
 
 <script>
   function initDemoChatbot() {
+    const root = document.getElementById("demo-chat-root");
     const toggleBtn = document.getElementById("demo-chat-toggle") as HTMLButtonElement | null;
     const closeBtn = document.getElementById("demo-chat-close") as HTMLButtonElement | null;
     const panel = document.getElementById("demo-chat-panel");
@@ -134,9 +135,22 @@ const quickPrompts = [
     const messages = document.getElementById("demo-chat-messages");
     const chips = document.querySelectorAll<HTMLButtonElement>("[data-chat-prompt]");
 
-    if (!toggleBtn || !closeBtn || !panel || !form || !input || !messages) return;
+    if (!root || !toggleBtn || !closeBtn || !panel || !form || !input || !messages) return;
     if (toggleBtn.dataset.wired) return;
     toggleBtn.dataset.wired = "1";
+
+    // Reveal floating chat launcher only after scrolling 25% down the page
+    function updateChatVisibility() {
+      const scrollable = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      const pct = window.scrollY / scrollable;
+      const isOpen = !panel!.classList.contains("hidden");
+      const show = pct >= 0.25 || isOpen;
+      root!.classList.toggle("opacity-0", !show);
+      root!.classList.toggle("pointer-events-none", !show);
+      root!.classList.toggle("translate-y-3", !show);
+    }
+    window.addEventListener("scroll", updateChatVisibility, { passive: true });
+    updateChatVisibility();
 
     function setOpen(open: boolean) {
       panel!.classList.toggle("hidden", !open);
@@ -178,8 +192,8 @@ const quickPrompts = [
         return {
           text: "Yes! We use zero high pressure on roofs and siding. Our biodegradable soft wash eliminates black roof streaks and green algae at the root, and we pre-soak and post-rinse all shrubs and flower beds with fresh water.",
           links: [
-            { label: "Roof Cleaning Details", href: "/services/roof-cleaning" },
-            { label: "House Washing Details", href: "/services/house-washing" },
+            { label: "Roof Cleaning Details", href: "/residential-pressure-washing/roof-cleaning" },
+            { label: "House Washing Details", href: "/residential-pressure-washing/house-washing" },
           ],
         };
       }
@@ -188,7 +202,7 @@ const quickPrompts = [
         return {
           text: "We handle commercial buildings, storefronts, HOAs, multi-story apartments, no-drain industrial steel facilities, and commercial fleets, including a documented 1,500-vehicle fleet wash & interior detail in Toledo.",
           links: [
-            { label: "View 1,500-Vehicle Project", href: "/projects/1500-vehicle-fleet-wash-toledo" },
+            { label: "View 1,500-Vehicle Project", href: "/our-work/truck-washing-in-toledo-ohio" },
             { label: "Commercial Services", href: "/who-we-help/commercial" },
           ],
         };
@@ -198,7 +212,7 @@ const quickPrompts = [
         return {
           text: "Based in Perrysburg, OH, we serve 11 communities across Northwest Ohio and Southeast Michigan: Toledo, Perrysburg, Maumee, Sylvania, Bowling Green, Monclova, Waterville, Ann Arbor, Temperance, Lambertville, and Bedford Township.",
           links: [
-            { label: "View Service Area Map", href: "/service-areas" },
+            { label: "View Service Area Map", href: "/near-me" },
           ],
         };
       }
@@ -207,8 +221,8 @@ const quickPrompts = [
         return {
           text: "For concrete driveways and sidewalks, we use commercial rotary surface cleaners with organic pre-treatment so there are zero zebra stripes. For brick and mortar, we use gentle masonry soft washing.",
           links: [
-            { label: "Driveway Washing", href: "/services/driveway-washing" },
-            { label: "See Before & Afters", href: "/gallery" },
+            { label: "Driveway Washing", href: "/residential-pressure-washing/driveway-washing" },
+            { label: "See Before & Afters", href: "/our-work" },
           ],
         };
       }
@@ -217,7 +231,7 @@ const quickPrompts = [
         return {
           text: "Along with soft washing, our crew handles deck cleaning & wood staining, gutter cleaning, exterior window rinsing, concrete sealing, and interior/exterior painting.",
           links: [
-            { label: "Browse All 19 Services", href: "/services" },
+            { label: "Browse All 19 Services", href: "/residential-pressure-washing" },
           ],
         };
       }
@@ -226,7 +240,7 @@ const quickPrompts = [
         return {
           text: "The fastest way to get a free written estimate is to fill out our 30-second form or call/text photos directly to (419) 705-1144.",
           links: [
-            { label: "Get a Free Estimate", href: "/contact" },
+            { label: "Get a Free Estimate", href: "/contact-us" },
             { label: "Call (419) 705-1144", href: "tel:4197051144" },
           ],
         };
@@ -235,7 +249,7 @@ const quickPrompts = [
       return {
         text: "Great question! In this demo preview I can answer common questions about pricing, roofs, siding, commercial fleets, and service areas. For an exact answer on your property, call or text photos to (419) 705-1144.",
         links: [
-          { label: "Request Free Estimate", href: "/contact" },
+          { label: "Request Free Estimate", href: "/contact-us" },
           { label: "Text Us a Photo", href: "sms:+14197051144" },
         ],
       };

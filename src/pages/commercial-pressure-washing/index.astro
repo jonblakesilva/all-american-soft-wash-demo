@@ -1,0 +1,123 @@
+---
+import { getCollection } from "astro:content";
+import Layout from "@/layouts/Layout.astro";
+import FaqAccordion from "@/components/faqaccordion.astro";
+import Cta from "@/components/cta.astro";
+import { Icon } from "astro-icon/components";
+import { business } from "@/config/business";
+
+const commercial = (
+  await getCollection("services", ({ data }) => !data.draft && data.category === "commercial")
+).sort((a, b) => a.data.order - b.data.order);
+
+const faqs = [
+  {
+    question: "Can you schedule commercial washing outside business hours?",
+    answer:
+      "Yes. We routinely complete retail storefront, sidewalk, apartment, and facility washing during early-morning, evening, or weekend windows to avoid disrupting tenants and customers.",
+  },
+  {
+    question: "How large of a commercial fleet or facility can you handle?",
+    answer:
+      "Our crew has documented on-site capacity up to 1,500 commercial vehicles in a single Toledo project, as well as controlled-water interior and exterior washing in no-drain steel facilities.",
+  },
+  {
+    question: "Do you offer recurring maintenance plans for HOAs and commercial properties?",
+    answer:
+      "Yes. Monthly, quarterly, and seasonal commercial maintenance schedules keep entryways, dumpster pads, buildings, and fleets clean year-round.",
+  },
+];
+---
+
+<Layout
+  title="Commercial Pressure Washing"
+  description={`Commercial building washing, storefront cleaning, dumpster pads, graffiti removal, and fleet washing in Toledo, OH. Call ${business.phone}.`}
+>
+  <section class="bg-white pt-14 pb-16 lg:pt-20 lg:pb-20 border-b border-neutral-200/80">
+    <div class="max-w-[1440px] 2xl:max-w-[1600px] mx-auto px-5 sm:px-6 lg:px-10">
+      <nav class="text-xs font-medium text-neutral-500 mb-6 flex items-center gap-2">
+        <a href="/" class="hover:text-primary-900 transition-colors">Home</a>
+        <Icon name="lucide:chevron-right" class="w-3.5 h-3.5" />
+        <span class="text-primary-900">Commercial Pressure Washing</span>
+      </nav>
+      <div class="max-w-2xl">
+        <p class="text-accent-700 font-semibold text-xs uppercase tracking-[0.18em] mb-4">
+          Commercial &amp; Fleet Division
+        </p>
+        <h1 class="font-heading text-4xl sm:text-5xl font-bold text-primary-900 leading-[1.06] tracking-[-0.025em]">
+          Commercial Pressure Washing &amp; Fleet Cleaning
+        </h1>
+        <p class="text-neutral-600 text-base sm:text-lg mt-4 leading-relaxed">
+          Dependable off-hours building washing, retail storefronts, dumpster pads, graffiti removal, commercial painting, and on-site truck fleet washing across Northwest Ohio and Southeast Michigan.
+        </p>
+        <div class="mt-7 flex flex-wrap gap-3.5">
+          <a
+            href="/contact-us"
+            class="inline-flex items-center gap-2 bg-accent-600 hover:bg-accent-700 text-white font-semibold px-6 h-12 rounded-xl text-sm transition-colors"
+          >
+            Request Commercial Estimate
+            <Icon name="lucide:arrow-right" class="w-4 h-4" />
+          </a>
+          <a
+            href="/our-work/truck-washing-in-toledo-ohio"
+            class="inline-flex items-center gap-2 border border-neutral-300 hover:border-primary-900 text-primary-900 font-semibold px-5 h-12 rounded-xl text-sm transition-colors"
+          >
+            See 1,500-Vehicle Fleet Project
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-20 lg:py-24 bg-neutral-50">
+    <div class="max-w-[1440px] 2xl:max-w-[1600px] mx-auto px-5 sm:px-6 lg:px-10">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {commercial.map((service, i) => (
+          <a
+            href={`/commercial-pressure-washing/${service.data.urlSlug}`}
+            class="group card-lift flex flex-col overflow-hidden rounded-2xl bg-white ring-1 ring-neutral-200/90"
+            data-aos="fade-up"
+            data-aos-delay={Math.min(i, 3) * 70}
+          >
+            {service.data.image?.src && (
+              <div class="aspect-[16/10] overflow-hidden bg-neutral-100">
+                <img
+                  src={service.data.image.src}
+                  alt={service.data.image.alt}
+                  width="800"
+                  height="500"
+                  loading="lazy"
+                  decoding="async"
+                  class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+              </div>
+            )}
+            <div class="p-6 flex flex-col flex-1 justify-between">
+              <div>
+                <h2 class="font-heading font-bold text-xl text-primary-900 group-hover:text-accent-700 transition-colors">
+                  {service.data.title}
+                </h2>
+                <p class="text-neutral-600 text-sm mt-2 leading-relaxed">{service.data.shortDesc}</p>
+              </div>
+              <span class="inline-flex items-center gap-1.5 text-sm font-semibold text-accent-700 mt-5">
+                Explore {service.data.title}
+                <Icon name="lucide:arrow-right" class="w-4 h-4" />
+              </span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="py-20 bg-white border-t border-neutral-200/80">
+    <div class="max-w-[1440px] 2xl:max-w-[1600px] mx-auto px-5 sm:px-6 lg:px-10">
+      <div class="max-w-3xl">
+        <h2 class="font-heading text-3xl font-bold text-primary-900 mb-6">Commercial Cleaning Questions</h2>
+        <FaqAccordion items={faqs} />
+      </div>
+    </div>
+  </section>
+
+  <Cta />
+</Layout>

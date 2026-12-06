@@ -22,17 +22,17 @@ export const GET: APIRoute = async ({ site }) => {
     "",
     "## Services",
     ...services.map(
-      (s) => `- [${s.data.title}](${siteUrl}/services/${s.data.urlSlug}): ${s.data.shortDesc}`
+      (s) => `- [${s.data.title}](${siteUrl}/${s.data.category === 'commercial' ? 'commercial-pressure-washing' : 'residential-pressure-washing'}/${s.data.urlSlug}): ${s.data.shortDesc}`
     ),
     "",
     "## Completed Local Projects",
     ...projectsData.map(
-      (p) => `- [${p.title} (${p.city})](${siteUrl}/projects/${p.slug}): ${p.summary}`
+      (p) => `- [${p.title} (${p.city})](${siteUrl}/our-work/${p.slug}): ${p.summary}`
     ),
     "",
     "## Service Areas",
     ...locations.map(
-      (l) => `- [${l.data.city}, ${l.data.state}](${siteUrl}/service-areas/${l.data.urlSlug}): Local soft washing and exterior cleaning in ${l.data.city}, ${l.data.state}`
+      (l) => `- [${l.data.city}, ${l.data.state}](${siteUrl}/near-me/${l.data.urlSlug}-pressure-washing): Local soft washing and exterior cleaning in ${l.data.city}, ${l.data.state}`
     ),
     "",
     "## Interactive Tools",
@@ -41,9 +41,9 @@ export const GET: APIRoute = async ({ site }) => {
     `- [Project Timeline Estimator](${siteUrl}/tools/timeline-estimator): Estimate crew size and duration`,
     "",
     "## Contact & Proof",
-    `- [Request a Free Written Estimate](${siteUrl}/contact): Online estimate form, or call/text photos to ${business.phone}`,
-    `- [Project Gallery](${siteUrl}/gallery): Before-and-after photos and job-site videos`,
-    `- [Reviews & Track Record](${siteUrl}/proof): BBB A+ rated, documented 1,500-vehicle fleet wash & industrial facility capacity`,
+    `- [Request a Free Written Estimate](${siteUrl}/contact-us): Online estimate form, or call/text photos to ${business.phone}`,
+    `- [Project Gallery](${siteUrl}/our-work): Before-and-after photos and job-site videos`,
+    `- [Reviews & Track Record](${siteUrl}/reviews): BBB A+ rated, documented 1,500-vehicle fleet wash & industrial facility capacity`,
     ...(business.googleMapsUrl
       ? [`- [Google Business Profile](${business.googleMapsUrl}): Directions and live customer reviews`]
       : []),

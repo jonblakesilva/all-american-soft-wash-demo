@@ -21,7 +21,7 @@ Replacing a pitted concrete driveway costs thousands of dollars. Most surface fl
 - **Breathable Vapor Release:** Allows subsurface moisture to escape cleanly without peeling, yellowing, or flaking.
 
 ### Our Prep-First Sealing Workflow
-1. **Commercial Surface Wash:** Every slab begins with thorough [Driveway Washing](/services/driveway-washing) or [Patio Cleaning](/services/patio-cleaning) to open clean pores.
+1. **Commercial Surface Wash:** Every slab begins with thorough [Driveway Washing](/residential-pressure-washing/driveway-washing) or [Patio Cleaning](/residential-pressure-washing/patio-cleaning) to open clean pores.
 2. **Moisture Verification:** We allow proper drying time so the penetrating sealer absorbs deeply and evenly.
 3. **Uniform Commercial Application:** Even coverage across driveways, garage aprons, sidewalks, and pool decks.
 

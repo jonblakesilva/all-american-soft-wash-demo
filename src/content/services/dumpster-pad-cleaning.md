@@ -21,4 +21,4 @@ Leaking compactor bins and restaurant waste lines leave thick layers of rancid g
 3. **Deodorizing Rinse:** Leaves waste areas visibly cleaner, safer for staff footwear, and ready for health or corporate brand inspections.
 
 ### Pair With Recurring Commercial Care
-Restaurants, grocery plazas, and [Condo & Apartment Managers](/who-we-help/condos) bundle dumpster pad sanitation with [Storefront Washing](/services/storefront-washing) and [Commercial Building Washing](/services/building-washing) for predictable quarterly upkeep.
+Restaurants, grocery plazas, and [Condo & Apartment Managers](/who-we-help/condos) bundle dumpster pad sanitation with [Storefront Washing](/commercial-pressure-washing/storefront-washing) and [Commercial Building Washing](/commercial-pressure-washing/building-washing) for predictable quarterly upkeep.

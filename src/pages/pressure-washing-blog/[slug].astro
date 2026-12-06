@@ -1,4 +1,4 @@
----
+﻿---
 import { getCollection, render } from "astro:content";
 import Layout from "@/layouts/Layout.astro";
 import ArticleSchema from "@/components/articleschema.astro";
@@ -27,7 +27,7 @@ const formattedDate = entry.data.publishDate.toLocaleDateString("en-US", {
 // Link to the service pages that actually exist (src/content/services), so the sidebar never 404s.
 const serviceLinks = (await getCollection("services", ({ data }) => !data.draft))
   .sort((a, b) => a.data.order - b.data.order)
-  .map((s) => ({ label: s.data.title, href: `/services/${s.data.urlSlug}/` }));
+  .map((s) => ({ label: s.data.title, href: `${s.data.category === 'commercial' ? '/commercial-pressure-washing' : '/residential-pressure-washing'}/${s.data.urlSlug}` }));
 ---
 
 <Layout title={entry.data.title} description={entry.data.snippet}>
@@ -139,7 +139,7 @@ const serviceLinks = (await getCollection("services", ({ data }) => !data.draft)
               {business.phone}
             </a>
             <a
-              href="/contact"
+              href="/contact-us"
               class="inline-flex items-center justify-center gap-2 border-2 border-white/30 hover:border-white/70 text-white font-semibold px-7 py-3.5 rounded-xl transition-colors"
             >
               Free Estimate Online →
@@ -149,7 +149,7 @@ const serviceLinks = (await getCollection("services", ({ data }) => !data.draft)
 
         <!-- Back link -->
         <div class="not-prose mt-8">
-          <a href="/blog" class="inline-flex items-center gap-2 text-sm text-neutral-500 hover:text-primary-900 transition-colors">
+          <a href="/pressure-washing-blog" class="inline-flex items-center gap-2 text-sm text-neutral-500 hover:text-primary-900 transition-colors">
             <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
               <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
             </svg>
@@ -179,7 +179,7 @@ const serviceLinks = (await getCollection("services", ({ data }) => !data.draft)
               {business.phone}
             </a>
             <a
-              href="/contact"
+              href="/contact-us"
               class="flex items-center justify-center w-full border border-white/30 hover:border-white/60 text-white text-sm font-medium py-2.5 rounded-xl transition-colors"
             >
               Get Quote Online →
@@ -265,7 +265,7 @@ const serviceLinks = (await getCollection("services", ({ data }) => !data.draft)
               <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24 11.5 11.5 0 003.6.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1 11.5 11.5 0 00.57 3.6 1 1 0 01-.24 1.01l-2.21 2.18z"/></svg>
               ${phone}
             </a>
-            <a href="/contact" class="inline-flex items-center justify-center border border-accent-400 text-accent-700 hover:bg-accent-100 font-semibold px-5 py-2.5 rounded-xl text-sm transition-colors whitespace-nowrap">
+            <a href="/contact-us" class="inline-flex items-center justify-center border border-accent-400 text-accent-700 hover:bg-accent-100 font-semibold px-5 py-2.5 rounded-xl text-sm transition-colors whitespace-nowrap">
               Free Quote →
             </a>
           </div>

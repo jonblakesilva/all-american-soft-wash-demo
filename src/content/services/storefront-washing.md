@@ -21,4 +21,4 @@ Customers judge a restaurant, boutique, or medical clinic before they ever touch
 - **Off-Hours Scheduling:** Early-morning or evening dispatches keep entrances completely open during business hours.
 
 ### Recurring Retail & Restaurant Plans
-Pair storefront washing with [Dumpster Pad Cleaning](/services/dumpster-pad-cleaning) and [Graffiti Removal](/services/graffiti-removal) on monthly, quarterly, or seasonal billing across [Perrysburg](/service-areas/perrysburg-oh), [Sylvania](/service-areas/sylvania-oh), and [Toledo](/service-areas/toledo-oh).
+Pair storefront washing with [Dumpster Pad Cleaning](/commercial-pressure-washing/dumpster-pad-cleaning) and [Graffiti Removal](/commercial-pressure-washing/graffiti-removal) on monthly, quarterly, or seasonal billing across [Perrysburg](/near-me/perrysburg-oh-pressure-washing), [Sylvania](/near-me/sylvania-oh-pressure-washing), and [Toledo](/near-me/toledo-oh-pressure-washing).

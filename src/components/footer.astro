@@ -21,14 +21,14 @@ const lastUpdated = buildDate.toLocaleDateString("en-US", {
 });
 
 const companyLinks = [
-  { title: "About Us", path: "/about" },
+  { title: "About Us", path: "/about-us" },
   { title: "Who We Help", path: "/who-we-help" },
-  { title: "Project Gallery", path: "/gallery" },
-  { title: "Reviews & Proof", path: "/proof" },
+  { title: "Project Gallery", path: "/our-work" },
+  { title: "Reviews & Proof", path: "/reviews" },
   { title: "Free Calculators", path: "/tools" },
   { title: "Exterior Assessment", path: "/quiz" },
-  { title: "Blog & Guides", path: "/blog" },
-  { title: "Contact", path: "/contact" },
+  { title: "Blog & Guides", path: "/pressure-washing-blog" },
+  { title: "Contact", path: "/contact-us" },
 ];
 ---
 
@@ -170,13 +170,13 @@ const companyLinks = [
         <ul class="space-y-2.5">
           {services.map((service) => (
             <li>
-              <a href={`/services/${service.data.urlSlug}`} class="text-white/70 hover:text-white text-sm transition-colors">
+              <a href={`${service.data.category === 'commercial' ? '/commercial-pressure-washing' : '/residential-pressure-washing'}/${service.data.urlSlug}`} class="text-white/70 hover:text-white text-sm transition-colors">
                 {service.data.title}
               </a>
             </li>
           ))}
           <li>
-            <a href="/services" class="inline-flex items-center gap-1.5 text-accent-300 hover:text-white text-sm font-medium transition-colors">
+            <a href="/residential-pressure-washing" class="inline-flex items-center gap-1.5 text-accent-300 hover:text-white text-sm font-medium transition-colors">
               All Services
               <Icon name="lucide:arrow-right" class="w-3.5 h-3.5" />
             </a>
@@ -190,13 +190,13 @@ const companyLinks = [
         <ul class="space-y-2.5">
           {locations.map((location) => (
             <li>
-              <a href={`/service-areas/${location.data.urlSlug}`} class="text-white/70 hover:text-white text-sm transition-colors">
+              <a href={`/near-me/${location.data.urlSlug}-pressure-washing`} class="text-white/70 hover:text-white text-sm transition-colors">
                 {location.data.city}, {location.data.state}
               </a>
             </li>
           ))}
           <li>
-            <a href="/service-areas" class="inline-flex items-center gap-1.5 text-accent-300 hover:text-white text-sm font-medium transition-colors">
+            <a href="/near-me" class="inline-flex items-center gap-1.5 text-accent-300 hover:text-white text-sm font-medium transition-colors">
               All 11 Communities
               <Icon name="lucide:arrow-right" class="w-3.5 h-3.5" />
             </a>
@@ -220,7 +220,8 @@ const companyLinks = [
         <a href="/terms" class="text-white/60 hover:text-white text-xs transition-colors">Terms of Service</a>
         <a href="/disclaimer" class="text-white/60 hover:text-white text-xs transition-colors">Disclaimer</a>
         <a href="/accessibility" class="text-white/60 hover:text-white text-xs transition-colors">Accessibility</a>
-        <a href="/sitemap-index.xml" class="text-white/60 hover:text-white text-xs transition-colors">Sitemap</a>
+        <a href="/sitemap" class="text-white/60 hover:text-white text-xs transition-colors">Sitemap</a>
+        <a href="/sitemap-index.xml" class="text-white/60 hover:text-white text-xs transition-colors">XML Sitemap</a>
         <a href="/llms.txt" class="text-white/60 hover:text-white text-xs transition-colors">LLMs.txt</a>
       </div>
       <a

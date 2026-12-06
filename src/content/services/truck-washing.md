@@ -18,7 +18,7 @@ Ohio winter brine, diesel exhaust soot, and highway grime corrode aluminum tanks
 ### Fleets & Equipment We Maintain
 - **Fuel Tankers, Semis & Box Trucks:** Two-step acid-and-alkaline neutralization strips heavy winter salt film cleanly without dulling polished aluminum or custom vinyl wraps.
 - **Commercial Service Vans & Utility Fleets:** Ideal for regional delivery fleets, contractors, and [Municipal Public-Works Fleets](/who-we-help/municipalities).
-- **Heavy Equipment & Trailers:** Degreasing and mud removal for construction and industrial equipment across [Toledo](/service-areas/toledo-oh) and [Perrysburg](/service-areas/perrysburg-oh).
+- **Heavy Equipment & Trailers:** Degreasing and mud removal for construction and industrial equipment across [Toledo](/near-me/toledo-oh-pressure-washing) and [Perrysburg](/near-me/perrysburg-oh-pressure-washing).
 
 ### Reliable Yard Schedules
-Choose weekly, bi-weekly, or monthly yard service with consistent invoicing and zero driver downtime. View our recent Sheetz tanker transformation in the [Project Gallery](/gallery) or request a fleet quote on our [Contact Page](/contact).
+Choose weekly, bi-weekly, or monthly yard service with consistent invoicing and zero driver downtime. View our recent Sheetz tanker transformation in the [Project Gallery](/our-work) or request a fleet quote on our [Contact Page](/contact-us).

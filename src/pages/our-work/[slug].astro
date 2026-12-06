@@ -1,4 +1,4 @@
----
+﻿---
 import Layout from "@/layouts/Layout.astro";
 import Cta from "@/components/cta.astro";
 import { Icon } from "astro-icon/components";
@@ -22,12 +22,12 @@ const relatedProjects = projectsData
   .slice(0, 3);
 
 const estimateNote = `Hi ${business.shortName}, I saw your "${project.title}" project (${project.city}) and would like an estimate for similar work.`;
-const contactHref = `/contact?notes=${encodeURIComponent(estimateNote)}`;
+const contactHref = `/contact-us?notes=${encodeURIComponent(estimateNote)}`;
 const smsHref = `sms:+1${business.phoneRaw}?&body=${encodeURIComponent(estimateNote)}`;
 const seoTitle =
   project.title.length <= 35
     ? project.title
-    : `${project.serviceLabel.slice(0, 26).trim()} Project`;
+    : `${project.serviceLabel.slice(0, 26).trim()} Job`;
 const seoDesc =
   `${project.summary} (${project.city})`.length > 155
     ? `${project.summary.slice(0, 140).trim()}...`
@@ -43,7 +43,7 @@ const seoDesc =
       <nav class="text-xs font-medium text-neutral-500 mb-6 flex flex-wrap items-center gap-2">
         <a href="/" class="hover:text-primary-900 transition-colors">Home</a>
         <Icon name="lucide:chevron-right" class="w-3.5 h-3.5" />
-        <a href="/gallery" class="hover:text-primary-900 transition-colors">Projects</a>
+        <a href="/our-work" class="hover:text-primary-900 transition-colors">Projects</a>
         <Icon name="lucide:chevron-right" class="w-3.5 h-3.5" />
         <span class="text-primary-900">{project.title}</span>
       </nav>
@@ -189,7 +189,7 @@ const seoDesc =
           More Completed Local Jobs
         </h2>
         <a
-          href="/gallery"
+          href="/our-work"
           class="inline-flex items-center gap-1.5 text-sm font-semibold text-accent-700 hover:text-accent-800"
         >
           View all projects
@@ -200,7 +200,7 @@ const seoDesc =
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
         {relatedProjects.map((item) => (
           <a
-            href={`/projects/${item.slug}`}
+            href={`/our-work/${item.slug}`}
             class="group card-lift flex flex-col overflow-hidden rounded-2xl bg-white ring-1 ring-neutral-200/90"
           >
             <div class="aspect-[4/3] overflow-hidden bg-neutral-100">

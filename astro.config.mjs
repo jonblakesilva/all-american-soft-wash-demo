@@ -7,7 +7,9 @@ import icon from "astro-icon";
 // https://astro.build/config
 export default defineConfig({
   site: "https://www.allamericansoftwashllc.com",
+  trailingSlash: "never",
   build: {
+    format: "file",
     inlineStylesheets: "always",
   },
   // /survey and /links are noindex, so keep them out of the sitemap too.
