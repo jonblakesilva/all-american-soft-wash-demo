@@ -131,7 +131,21 @@ const makeDescription =
           for (var j = 0; j < revealEls.length; j++) ro.observe(revealEls[j]);
         }
 
-        // 3. Lightweight numeric stat count-up
+        // 3. Lightweight numeric stat count-up (block-scoped per element)
+        function animateCounter(el) {
+          var target = parseInt(el.getAttribute("data-counter") || "0", 10);
+          var suffix = el.getAttribute("data-suffix") || "";
+          var start = performance.now();
+          var dur = 1000;
+          function tick(now) {
+            var p = Math.min(1, (now - start) / dur);
+            var eased = 1 - Math.pow(1 - p, 3);
+            el.textContent = Math.round(target * eased).toLocaleString() + suffix;
+            if (p < 1) requestAnimationFrame(tick);
+          }
+          requestAnimationFrame(tick);
+        }
+
         var counters = document.querySelectorAll("[data-counter]");
         if (counters.length) {
           var co = new IntersectionObserver(
@@ -140,19 +154,10 @@ const makeDescription =
                 if (!entries[i].isIntersecting) continue;
                 var el = entries[i].target;
                 co.unobserve(el);
-                var target = parseInt(el.getAttribute("data-counter") || "0", 10);
-                var suffix = el.getAttribute("data-suffix") || "";
-                var start = performance.now();
-                var dur = 900;
-                (function tick(now) {
-                  var p = Math.min(1, (now - start) / dur);
-                  var eased = 1 - Math.pow(1 - p, 3);
-                  el.textContent = Math.round(target * eased).toLocaleString() + suffix;
-                  if (p < 1) requestAnimationFrame(tick);
-                })(start);
+                animateCounter(el);
               }
             },
-            { threshold: 0.3 }
+            { threshold: 0.2 }
           );
           for (var k = 0; k < counters.length; k++) co.observe(counters[k]);
         }
