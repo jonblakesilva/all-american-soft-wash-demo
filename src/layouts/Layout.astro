@@ -1,6 +1,5 @@
 ---
 import { SEO } from "astro-seo";
-import { ClientRouter } from "astro:transitions";
 import DemoBanner from "@/components/demobanner.astro";
 import DemoChatbot from "@/components/demochatbot.astro";
 import ExitPopup from "@/components/exitpopup.astro";
@@ -21,6 +20,7 @@ export interface Props {
 }
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site).toString();
+const isHome = Astro.url.pathname === "/";
 const resolvedImageWithDomain = new URL(
   business.heroImage || "/images/all-american-hero-estate.webp",
   Astro.site
@@ -43,6 +43,15 @@ const makeDescription =
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    {isHome && (
+      <link
+        rel="preload"
+        as="image"
+        href="/images/all-american-hero-estate-mobile.webp"
+        media="(max-width: 767px)"
+        fetchpriority="high"
+      />
+    )}
     <SEO
       title={makeTitle}
       description={makeDescription}
@@ -61,16 +70,9 @@ const makeDescription =
     />
     <slot name="head" />
     <OrganizationSchema />
-    <ClientRouter />
-    <script is:inline>
-      if ("scrollRestoration" in history) history.scrollRestoration = "manual";
-      document.addEventListener("DOMContentLoaded", function () {
-        if (!location.hash) window.scrollTo(0, 0);
-      });
-    </script>
   </head>
   <body class="bg-white text-neutral-900 antialiased selection:bg-accent-100 selection:text-accent-900">
-    <!-- Top sentinel for IntersectionObserver-driven sticky nav shadow (zero scroll event listeners) -->
+    <!-- Top sentinel for IntersectionObserver-driven sticky nav shadow (zero scroll listeners, zero forced reflow) -->
     <div id="nav-sentinel" class="h-px w-full pointer-events-none" aria-hidden="true"></div>
     <div class="sticky top-0 z-50">
       <DemoBanner />
@@ -84,146 +86,19 @@ const makeDescription =
     {!minimal && <DemoChatbot />}
     {!minimal && <ExitPopup />}
 
-    <script>
-      import { animate, inView } from "motion";
-
-      const OFFSETS: Record<string, [number, number]> = {
-        "fade-up": [0, 24],
-        "fade-down": [0, -24],
-        "fade-left": [24, 0],
-        "fade-right": [-24, 0],
-      };
-      const LUXURY_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
-
-      let navObserver: IntersectionObserver | null = null;
-      let counterObserver: IntersectionObserver | null = null;
-
-      function initInteractions() {
-        // 1. Sticky nav shadow via IntersectionObserver (no window scroll listener)
-        navObserver?.disconnect();
-        const nav = document.getElementById("site-nav");
-        const sentinel = document.getElementById("nav-sentinel");
-        if (nav && sentinel) {
-          navObserver = new IntersectionObserver(
-            ([entry]) => {
-              nav.classList.toggle("scrolled", !entry.isIntersecting);
+    <script is:inline>
+      (function () {
+        var nav = document.getElementById("site-nav");
+        var sentinel = document.getElementById("nav-sentinel");
+        if (nav && sentinel && "IntersectionObserver" in window) {
+          new IntersectionObserver(
+            function (entries) {
+              nav.classList.toggle("scrolled", !entries[0].isIntersecting);
             },
             { threshold: 0 }
-          );
-          navObserver.observe(sentinel);
+          ).observe(sentinel);
         }
-
-        const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-        // 2. Numeric counters on scroll
-        counterObserver?.disconnect();
-        const counters = document.querySelectorAll<HTMLElement>("[data-counter]");
-        if (counters.length) {
-          if (reducedMotion) {
-            counters.forEach((el) => {
-              const target = parseInt(el.getAttribute("data-counter") || "0", 10);
-              const suffix = el.getAttribute("data-suffix") || "";
-              el.textContent = target.toLocaleString() + suffix;
-            });
-          } else {
-            counterObserver = new IntersectionObserver(
-              (entries) => {
-                entries.forEach((entry) => {
-                  if (!entry.isIntersecting) return;
-                  const el = entry.target as HTMLElement;
-                  const target = parseInt(el.getAttribute("data-counter") || "0", 10);
-                  const suffix = el.getAttribute("data-suffix") || "";
-                  animate(0, target, {
-                    duration: 1.35,
-                    ease: LUXURY_EASE,
-                    onUpdate: (latest) => {
-                      el.textContent = Math.round(latest).toLocaleString() + suffix;
-                    },
-                  });
-                  counterObserver?.unobserve(el);
-                });
-              },
-              { threshold: 0.35 }
-            );
-            counters.forEach((el) => counterObserver?.observe(el));
-          }
-        }
-
-        if (reducedMotion) return;
-
-        // 3. Scroll-triggered Motion reveals for content below the fold
-        const belowFold = (el: Element) => el.getBoundingClientRect().top > innerHeight * 0.94;
-
-        document.querySelectorAll<HTMLElement>("[data-aos]").forEach((el) => {
-          if (el.dataset.motion || !belowFold(el)) return;
-          el.dataset.motion = "1";
-          const [x, y] = OFFSETS[el.dataset.aos ?? ""] ?? [0, 24];
-          el.style.opacity = "0";
-          el.style.transform = `translate3d(${x}px, ${y}px, 0)`;
-          inView(
-            el,
-            () => {
-              animate(
-                el,
-                { opacity: 1, transform: "translate3d(0px, 0px, 0)" },
-                {
-                  duration: 0.65,
-                  delay: Number(el.dataset.aosDelay || 0) / 1000,
-                  ease: LUXURY_EASE,
-                }
-              ).then(() => {
-                el.style.transform = "";
-              });
-            },
-            { margin: "0px 0px -8% 0px" }
-          );
-        });
-
-        // 4. Subtle architectural scale-settle for photography frames
-        document.querySelectorAll<HTMLElement>("[data-media-reveal]").forEach((el) => {
-          if (el.dataset.motion || !belowFold(el)) return;
-          el.dataset.motion = "1";
-          el.style.opacity = "0";
-          el.style.transform = "scale(1.04)";
-          inView(
-            el,
-            () => {
-              animate(
-                el,
-                { opacity: 1, transform: "scale(1)" },
-                { duration: 0.85, ease: LUXURY_EASE }
-              ).then(() => {
-                el.style.transform = "";
-              });
-            },
-            { margin: "0px 0px -8% 0px" }
-          );
-        });
-
-        // 5. Spring pop-in for Lucide icons inside main content
-        document.querySelectorAll<SVGElement>("main svg[data-icon]").forEach((icon) => {
-          if (icon.dataset.motion || !belowFold(icon)) return;
-          icon.dataset.motion = "1";
-          icon.style.opacity = "0";
-          icon.style.transform = "scale(0.65)";
-          inView(
-            icon,
-            () => {
-              animate(
-                icon,
-                { opacity: 1, transform: "scale(1)" },
-                { type: "spring", stiffness: 260, damping: 18, delay: 0.1 }
-              ).then(() => {
-                icon.style.transform = "";
-              });
-            },
-            { margin: "0px 0px -4% 0px" }
-          );
-        });
-      }
-
-      document.addEventListener("astro:page-load", initInteractions);
-      initInteractions();
+      })();
     </script>
   </body>
 </html>

@@ -54,6 +54,8 @@ const galleryFaqs = [
         {categories.map((cat, idx) => (
           <button
             type="button"
+            role="tab"
+            aria-selected={idx === 0 ? "true" : "false"}
             data-filter={cat.id}
             class:list={[
               "px-4 py-2 rounded-full text-sm font-semibold transition-all duration-200 cursor-pointer",
@@ -219,6 +221,7 @@ const galleryFaqs = [
         const target = btn.dataset.filter || "all";
         buttons.forEach((b) => {
           const active = b === btn;
+          b.setAttribute("aria-selected", String(active));
           b.classList.toggle("bg-primary-900", active);
           b.classList.toggle("text-white", active);
           b.classList.toggle("bg-neutral-100", !active);

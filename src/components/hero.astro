@@ -4,24 +4,26 @@ import { business } from "@/config/business";
 ---
 
 <section class="relative isolate overflow-hidden bg-primary-900 text-white min-h-[72dvh] lg:min-h-[78dvh] flex items-center">
-  <!-- Full-bleed Looping Hero Video on md+ with Fast WebP Poster on Mobile & Reduced Motion -->
+  <!-- Full-bleed Looping Hero Video on md+ (hydrated after paint; 0 bytes downloaded on mobile) -->
   <video
+    id="hero-bg-video"
     autoplay
     muted
     loop
     playsinline
-    preload="metadata"
+    preload="none"
     poster={business.heroImage}
+    data-src="/videos/all-american-hero-bg.mp4"
     class="hidden md:block motion-reduce:hidden absolute inset-0 -z-20 h-full w-full object-cover object-center"
     aria-hidden="true"
-  >
-    <source src="/videos/all-american-hero-bg.mp4" type="video/mp4" />
-  </video>
+  ></video>
   <img
-    src={business.heroImage}
+    src="/images/all-american-hero-estate-mobile.webp"
+    srcset="/images/all-american-hero-estate-mobile.webp 800w, /images/all-american-hero-estate.webp 1600w"
+    sizes="100vw"
     alt={business.heroImageAlt}
-    width="1600"
-    height="1000"
+    width="800"
+    height="500"
     fetchpriority="high"
     decoding="async"
     class="block md:hidden motion-reduce:block absolute inset-0 -z-20 h-full w-full object-cover object-center"
@@ -92,3 +94,22 @@ import { business } from "@/config/business";
     </div>
   </div>
 </section>
+
+<script is:inline>
+  (function () {
+    if (!window.matchMedia("(min-width: 768px)").matches) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var v = document.getElementById("hero-bg-video");
+    if (!v || !v.dataset.src || v.src) return;
+    var load = function () {
+      v.src = v.dataset.src;
+      v.load();
+      v.play().catch(function () {});
+    };
+    if ("requestIdleCallback" in window) {
+      requestIdleCallback(load, { timeout: 1200 });
+    } else {
+      setTimeout(load, 200);
+    }
+  })();
+</script>

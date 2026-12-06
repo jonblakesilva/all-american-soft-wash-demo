@@ -56,6 +56,8 @@ const slides = [
           {slides.map((s, idx) => (
             <button
               type="button"
+              role="tab"
+              aria-selected={idx === 0 ? "true" : "false"}
               data-bas-tab={idx}
               data-title={s.title}
               data-city={s.city}
@@ -206,6 +208,7 @@ const slides = [
       tab.addEventListener("click", () => {
         tabs.forEach((t) => {
           const active = t === tab;
+          t.setAttribute("aria-selected", String(active));
           t.classList.toggle("bg-primary-900", active);
           t.classList.toggle("text-white", active);
           t.classList.toggle("shadow-xs", active);

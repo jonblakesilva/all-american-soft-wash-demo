@@ -3,7 +3,7 @@ import { getCollection } from "astro:content";
 import { business } from "@/config/business";
 import { projectsData } from "@/data/projects";
 
-// Generated from src/config/business.ts, services, locations, and projects so it never goes stale.
+// Generated from src/config/business.ts, services, locations, and projects in llmstxt.org Markdown format.
 export const GET: APIRoute = async ({ site }) => {
   const siteUrl = site?.toString().replace(/\/$/, "") ?? "";
   const services = (await getCollection("services", (s) => !s.data.draft)).sort(
@@ -14,47 +14,39 @@ export const GET: APIRoute = async ({ site }) => {
   );
 
   const lines = [
-    `# ${business.name}: ${business.niche}`,
+    `# ${business.name}`,
     "",
     `> ${business.tagline}`,
     "",
-    "## About",
     `${business.name} is a ${business.niche.toLowerCase()} company founded by ${business.founder} in ${business.yearFounded} and based in ${business.city}, ${business.state}. We serve residential and commercial properties across ${business.serviceRadius} using a ${business.guaranteeText.toLowerCase()}.`,
     "",
     "## Services",
     ...services.map(
-      (s) => `- ${s.data.title}: ${s.data.shortDesc} (${siteUrl}/services/${s.data.urlSlug})`
+      (s) => `- [${s.data.title}](${siteUrl}/services/${s.data.urlSlug}): ${s.data.shortDesc}`
     ),
     "",
     "## Completed Local Projects",
     ...projectsData.map(
-      (p) => `- ${p.title} (${p.city}): ${p.summary} (${siteUrl}/projects/${p.slug})`
+      (p) => `- [${p.title} (${p.city})](${siteUrl}/projects/${p.slug}): ${p.summary}`
     ),
     "",
-    "## Service Area",
-    `Based in ${business.city}, ${business.state}, serving ${business.serviceRadius}:`,
+    "## Service Areas",
     ...locations.map(
-      (l) => `- ${l.data.city}, ${l.data.state} (${siteUrl}/service-areas/${l.data.urlSlug})`
+      (l) => `- [${l.data.city}, ${l.data.state}](${siteUrl}/service-areas/${l.data.urlSlug}): Local soft washing and exterior cleaning in ${l.data.city}, ${l.data.state}`
     ),
     "",
-    "## Free Interactive Tools",
-    `- Soft Wash Cost Estimator: Instant ballpark price range by service and square footage (${siteUrl}/tools/cost-estimator)`,
-    `- Preventative Soft Wash Savings Calculator: Compare scheduled maintenance vs. premature replacement (${siteUrl}/tools/savings-calculator)`,
-    `- Project Timeline Estimator: Estimate crew size and duration (${siteUrl}/tools/timeline-estimator)`,
+    "## Interactive Tools",
+    `- [Soft Wash Cost Estimator](${siteUrl}/tools/cost-estimator): Instant ballpark price range by service and square footage`,
+    `- [Preventative Soft Wash Savings Calculator](${siteUrl}/tools/savings-calculator): Compare scheduled maintenance vs. premature replacement`,
+    `- [Project Timeline Estimator](${siteUrl}/tools/timeline-estimator): Estimate crew size and duration`,
     "",
-    "## Contact",
-    `- Phone & Text Photos: ${business.phone}`,
-    `- Email: ${business.email}`,
-    `- Free Written Estimate: ${siteUrl}/contact`,
-    ...(business.googleMapsUrl ? [`- Google Business Profile: ${business.googleMapsUrl}`] : []),
-    ...(business.hours.length ? ["", "## Hours", ...business.hours.map((h) => `- ${h}`)] : []),
-    "",
-    "## Verifiable Proof & Standards",
-    "- BBB A+ Rated local business (founded in Perrysburg, OH in 2021)",
-    "- Documented commercial capacity: 1,500-vehicle fleet wash & interior detail in a single Toledo project",
-    "- Industrial facility experience including controlled-water washing in no-drain steel plants",
-    `- ${business.guaranteeText}`,
-    ...business.ctaProof.map((c) => `- ${c}`),
+    "## Contact & Proof",
+    `- [Request a Free Written Estimate](${siteUrl}/contact): Online estimate form, or call/text photos to ${business.phone}`,
+    `- [Project Gallery](${siteUrl}/gallery): Before-and-after photos and job-site videos`,
+    `- [Reviews & Track Record](${siteUrl}/proof): BBB A+ rated, documented 1,500-vehicle fleet wash & industrial facility capacity`,
+    ...(business.googleMapsUrl
+      ? [`- [Google Business Profile](${business.googleMapsUrl}): Directions and live customer reviews`]
+      : []),
     "",
   ];
 
