@@ -4,19 +4,7 @@ import { business } from "@/config/business";
 ---
 
 <section class="relative isolate overflow-hidden bg-primary-900 text-white min-h-[72dvh] lg:min-h-[78dvh] flex items-center">
-  <!-- Full-bleed Looping Hero Video on md+ (hydrated after paint; 0 bytes downloaded on mobile) -->
-  <video
-    id="hero-bg-video"
-    autoplay
-    muted
-    loop
-    playsinline
-    preload="none"
-    poster={business.heroImage}
-    data-src="/videos/all-american-hero-bg.mp4"
-    class="hidden md:block motion-reduce:hidden absolute inset-0 -z-20 h-full w-full object-cover object-center"
-    aria-hidden="true"
-  ></video>
+  <!-- Fast WebP Poster Layer (renders immediately for fast LCP on mobile & desktop) -->
   <img
     src="/images/all-american-hero-estate-mobile.webp"
     srcset="/images/all-american-hero-estate-mobile.webp 680w, /images/all-american-hero-estate.webp 1600w"
@@ -26,8 +14,21 @@ import { business } from "@/config/business";
     height="425"
     fetchpriority="high"
     decoding="async"
-    class="block md:hidden motion-reduce:block absolute inset-0 -z-20 h-full w-full object-cover object-center"
+    class="absolute inset-0 -z-20 h-full w-full object-cover object-center"
   />
+
+  <!-- Full-bleed Looping Hero Video on ALL screen sizes (hydrated after load & fades in smoothly) -->
+  <video
+    id="hero-bg-video"
+    autoplay
+    muted
+    loop
+    playsinline
+    preload="none"
+    data-src="/videos/all-american-hero-bg.mp4"
+    class="motion-reduce:hidden absolute inset-0 -z-20 h-full w-full object-cover object-center opacity-0 transition-opacity duration-700"
+    aria-hidden="true"
+  ></video>
 
   <!-- Directional Heritage Navy Scrim (keeps left copy crisp while letting the video shine) -->
   <div
@@ -74,6 +75,9 @@ import { business } from "@/config/business";
           Text Us a Photo
         </a>
       </div>
+      <p class="hero-4 text-xs text-white/70 mt-3">
+        Free written estimate · No obligation · Most replies same business day.
+      </p>
 
       <div class="hero-4 mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-white/85">
         <a
@@ -91,25 +95,59 @@ import { business } from "@/config/business";
           Or call {business.phone}
         </a>
       </div>
+
+      <!-- Verified Social Proof Pill Bar -->
+      <div class="hero-4 mt-8 pt-6 border-t border-white/15 flex flex-wrap items-center gap-x-5 gap-y-2.5 text-xs sm:text-sm text-white/90">
+        <a
+          href={business.googleMapsUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-1.5 font-semibold hover:text-primary-200 transition-colors"
+        >
+          <span class="inline-flex items-center text-amber-400" aria-hidden="true">★★★★★</span>
+          <span>35+ 5-Star Google Reviews</span>
+        </a>
+        <span class="text-white/30 hidden sm:inline" aria-hidden="true">·</span>
+        <span class="inline-flex items-center gap-1.5 font-medium text-white/85">
+          <Icon name="lucide:users" class="w-4 h-4 text-accent-400 shrink-0" />
+          100+ Families &amp; Businesses Helped
+        </span>
+        <span class="text-white/30 hidden sm:inline" aria-hidden="true">·</span>
+        <span class="inline-flex items-center gap-1.5 font-medium text-white/85">
+          <Icon name="lucide:shield-check" class="w-4 h-4 text-emerald-400 shrink-0" />
+          BBB A+ Rated
+        </span>
+      </div>
     </div>
   </div>
 </section>
 
 <script is:inline>
   (function () {
-    if (!window.matchMedia("(min-width: 768px)").matches) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     var v = document.getElementById("hero-bg-video");
     if (!v || !v.dataset.src || v.src) return;
-    var load = function () {
+    var loadVideo = function () {
+      v.muted = true;
+      v.playsInline = true;
       v.src = v.dataset.src;
+      v.addEventListener(
+        "playing",
+        function () {
+          v.classList.remove("opacity-0");
+          v.classList.add("opacity-100");
+        },
+        { once: true }
+      );
       v.load();
       v.play().catch(function () {});
     };
-    if ("requestIdleCallback" in window) {
-      requestIdleCallback(load, { timeout: 1200 });
+    if (document.readyState === "complete") {
+      setTimeout(loadVideo, 150);
     } else {
-      setTimeout(load, 200);
+      window.addEventListener("load", function () {
+        setTimeout(loadVideo, 150);
+      });
     }
   })();
 </script>

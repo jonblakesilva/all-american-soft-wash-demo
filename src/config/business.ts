@@ -59,15 +59,17 @@ export const business = {
 
   // ── Trust / SEO signals ──
   // Keep showRatingInSchema false until live Google count and rating are verified by owner.
-  reviewCount: 100,
+  reviewCount: 35,
   rating: "5.0",
   showRatingInSchema: false,
   priceRange: "$$",
   guaranteeText: "Plant-Safe Soft Wash Process",
-  ctaProof: ["Free Written Estimates", "Residential & Commercial", "Founded in Perrysburg"],
+  ctaProof: ["35+ 5-Star Google Reviews", "100+ Families & Businesses Helped", "Free Written Estimates"],
 
   // ── Quick-stats (verifiable business facts) ──
   stats: {
+    familiesAndBusinessesHelped: 100,
+    fiveStarGoogleReviews: 35,
     fleetVehiclesSingleProject: 1500,
     servicesOffered: 19,
     yearsInBusiness: 5,

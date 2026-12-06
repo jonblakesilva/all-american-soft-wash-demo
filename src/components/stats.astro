@@ -4,29 +4,28 @@ import { business } from "@/config/business";
 
 const metrics = [
   {
+    value: business.stats.familiesAndBusinessesHelped,
+    suffix: "+",
+    label: "Families & Businesses Helped",
+    icon: "lucide:users",
+  },
+  {
+    value: business.stats.fiveStarGoogleReviews,
+    suffix: "+",
+    label: "5-Star Google Reviews",
+    icon: "lucide:star",
+  },
+  {
     value: business.stats.fleetVehiclesSingleProject,
     suffix: "+",
     label: "Vehicles in One Fleet Project",
     icon: "lucide:truck",
   },
   {
-    value: business.stats.servicesOffered,
-    suffix: "",
-    label: "Residential & Commercial Services",
-    icon: "lucide:layers",
-  },
-  {
     value: business.stats.citiesServed,
     suffix: "",
     label: "Ohio & Michigan Cities",
     icon: "lucide:map-pin",
-  },
-  {
-    value: business.yearFounded,
-    suffix: "",
-    label: "Serving Perrysburg & Toledo Since",
-    icon: "lucide:calendar-check",
-    noComma: true,
   },
 ];
 ---
@@ -45,13 +44,9 @@ const metrics = [
             <span>{stat.label}</span>
           </dt>
           <dd class="order-first font-heading font-bold text-4xl sm:text-5xl lg:text-6xl text-primary-900 leading-none tracking-tight">
-            {stat.noComma ? (
-              <span>{stat.value}</span>
-            ) : (
-              <span data-counter={stat.value} data-suffix={stat.suffix}>
-                {stat.value.toLocaleString()}{stat.suffix}
-              </span>
-            )}
+            <span data-counter={stat.value} data-suffix={stat.suffix}>
+              {stat.value.toLocaleString()}{stat.suffix}
+            </span>
           </dd>
         </div>
       ))}
