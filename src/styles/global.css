@@ -173,6 +173,38 @@ img { content-visibility: auto; }
   .group:hover svg[data-icon] { transform: none; }
 }
 
+/* ── Zero-Reflow CSS Scroll Reveals ─────────────────────────────── */
+html.reveal-ready [data-aos] {
+  opacity: 0;
+  transform: translate3d(0, 20px, 0);
+  transition:
+    opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+html.reveal-ready [data-aos].is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+html.reveal-ready [data-media-reveal] {
+  opacity: 0;
+  transform: scale(1.03);
+  transition:
+    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+html.reveal-ready [data-media-reveal].is-visible {
+  opacity: 1;
+  transform: scale(1);
+}
+@media (prefers-reduced-motion: reduce) {
+  html.reveal-ready [data-aos],
+  html.reveal-ready [data-media-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
 /* High-contrast crimson CTA buttons always use crisp white text */
 :is(a, button).bg-accent-600,
 :is(a, button).bg-accent-500 {

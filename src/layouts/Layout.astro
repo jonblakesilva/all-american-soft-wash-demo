@@ -70,6 +70,13 @@ const makeDescription =
     />
     <slot name="head" />
     <OrganizationSchema />
+    <script is:inline>
+      if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+      if (!location.hash) window.scrollTo(0, 0);
+      document.addEventListener("DOMContentLoaded", function () {
+        if (!location.hash) window.scrollTo(0, 0);
+      });
+    </script>
   </head>
   <body class="bg-white text-neutral-900 antialiased selection:bg-accent-100 selection:text-accent-900">
     <!-- Top sentinel for IntersectionObserver-driven sticky nav shadow (zero scroll listeners, zero forced reflow) -->
@@ -88,15 +95,66 @@ const makeDescription =
 
     <script is:inline>
       (function () {
+        if (!("IntersectionObserver" in window)) return;
+
+        // 1. Sticky nav shadow
         var nav = document.getElementById("site-nav");
         var sentinel = document.getElementById("nav-sentinel");
-        if (nav && sentinel && "IntersectionObserver" in window) {
+        if (nav && sentinel) {
           new IntersectionObserver(
             function (entries) {
               nav.classList.toggle("scrolled", !entries[0].isIntersecting);
             },
             { threshold: 0 }
           ).observe(sentinel);
+        }
+
+        if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+        // 2. Zero-reflow CSS scroll reveals
+        document.documentElement.classList.add("reveal-ready");
+        var revealEls = document.querySelectorAll("[data-aos], [data-media-reveal]");
+        if (revealEls.length) {
+          var ro = new IntersectionObserver(
+            function (entries) {
+              for (var i = 0; i < entries.length; i++) {
+                if (!entries[i].isIntersecting) continue;
+                var el = entries[i].target;
+                var delay = Number(el.getAttribute("data-aos-delay") || 0);
+                if (delay) el.style.transitionDelay = delay + "ms";
+                el.classList.add("is-visible");
+                ro.unobserve(el);
+              }
+            },
+            { rootMargin: "0px 0px -6% 0px", threshold: 0.01 }
+          );
+          for (var j = 0; j < revealEls.length; j++) ro.observe(revealEls[j]);
+        }
+
+        // 3. Lightweight numeric stat count-up
+        var counters = document.querySelectorAll("[data-counter]");
+        if (counters.length) {
+          var co = new IntersectionObserver(
+            function (entries) {
+              for (var i = 0; i < entries.length; i++) {
+                if (!entries[i].isIntersecting) continue;
+                var el = entries[i].target;
+                co.unobserve(el);
+                var target = parseInt(el.getAttribute("data-counter") || "0", 10);
+                var suffix = el.getAttribute("data-suffix") || "";
+                var start = performance.now();
+                var dur = 900;
+                (function tick(now) {
+                  var p = Math.min(1, (now - start) / dur);
+                  var eased = 1 - Math.pow(1 - p, 3);
+                  el.textContent = Math.round(target * eased).toLocaleString() + suffix;
+                  if (p < 1) requestAnimationFrame(tick);
+                })(start);
+              }
+            },
+            { threshold: 0.3 }
+          );
+          for (var k = 0; k < counters.length; k++) co.observe(counters[k]);
         }
       })();
     </script>
