@@ -24,10 +24,7 @@ const relatedProjects = projectsData
 const estimateNote = `Hi ${business.shortName}, I saw your "${project.title}" project (${project.city}) and would like an estimate for similar work.`;
 const contactHref = `/contact-us?notes=${encodeURIComponent(estimateNote)}`;
 const smsHref = `sms:+1${business.phoneRaw}?&body=${encodeURIComponent(estimateNote)}`;
-const seoTitle =
-  project.title.length <= 35
-    ? project.title
-    : `${project.serviceLabel.slice(0, 26).trim()} Job`;
+const seoTitle = project.seoTitle;
 const seoDesc =
   `${project.summary} (${project.city})`.length > 155
     ? `${project.summary.slice(0, 140).trim()}...`

@@ -1,6 +1,7 @@
 export interface ProjectItem {
   slug: string;
   title: string;
+  seoTitle: string;
   city: string;
   category: "residential" | "commercial" | "wood";
   categoryLabel: string;
@@ -23,6 +24,7 @@ export const projectsData: ProjectItem[] = [
   {
     slug: "roof-cleaning-in-toledo-ohio",
     title: "Asphalt Shingle Roof Cleaning in Toledo, OH",
+    seoTitle: "Toledo Shingle Roof Soft Wash",
     city: "Toledo, OH",
     category: "residential",
     categoryLabel: "Residential Washing",
@@ -46,6 +48,7 @@ export const projectsData: ProjectItem[] = [
   {
     slug: "truck-washing-in-toledo-ohio",
     title: "1,500-Vehicle Commercial Fleet & Truck Washing in Toledo, OH",
+    seoTitle: "1,500-Vehicle Fleet Wash Toledo",
     city: "Toledo, OH",
     category: "commercial",
     categoryLabel: "Commercial & Fleet",
@@ -69,6 +72,7 @@ export const projectsData: ProjectItem[] = [
   {
     slug: "house-wash-in-maumee-oh",
     title: "Vinyl Siding House Wash in Maumee, OH",
+    seoTitle: "Vinyl Siding Wash in Maumee, OH",
     city: "Maumee, OH",
     category: "residential",
     categoryLabel: "Residential Washing",
@@ -94,6 +98,7 @@ export const projectsData: ProjectItem[] = [
   {
     slug: "driveway-cleaning-in-maumee-ohio",
     title: "Driveway Cleaning in Maumee, OH",
+    seoTitle: "Driveway Cleaning in Maumee, OH",
     city: "Maumee, OH",
     category: "residential",
     categoryLabel: "Residential Washing",
@@ -119,6 +124,7 @@ export const projectsData: ProjectItem[] = [
   {
     slug: "deck-restoration-perrysburg-ohio",
     title: "Deck Restoration in Perrysburg, OH",
+    seoTitle: "Deck Restoration Perrysburg, OH",
     city: "Perrysburg, OH",
     category: "wood",
     categoryLabel: "Wood & Painting",
@@ -144,6 +150,7 @@ export const projectsData: ProjectItem[] = [
   {
     slug: "store-front-washing-in-sylvania-ohio",
     title: "Storefront Washing in Sylvania, OH",
+    seoTitle: "Storefront Wash in Sylvania, OH",
     city: "Sylvania, OH",
     category: "commercial",
     categoryLabel: "Commercial & Fleet",
@@ -170,6 +177,7 @@ export const projectsData: ProjectItem[] = [
   {
     slug: "stone-oak-concrete-wall-holland-ohio",
     title: "Brick & Concrete Retaining Wall Soft Wash in Holland, OH",
+    seoTitle: "Stone Oak Wall Wash Holland, OH",
     city: "Holland, OH",
     category: "residential",
     categoryLabel: "Residential Washing",
@@ -195,6 +203,7 @@ export const projectsData: ProjectItem[] = [
   {
     slug: "roof-cleaning-in-perrysburg-ohio",
     title: "Roof Cleaning in Perrysburg, OH",
+    seoTitle: "Roof Cleaning in Perrysburg, OH",
     city: "Perrysburg, OH",
     category: "residential",
     categoryLabel: "Residential Washing",
@@ -218,6 +227,7 @@ export const projectsData: ProjectItem[] = [
   {
     slug: "house-wash-in-perrysburg-ohio",
     title: "House Wash in Perrysburg, OH",
+    seoTitle: "House Wash in Perrysburg, OH",
     city: "Perrysburg, OH",
     category: "residential",
     categoryLabel: "Residential Washing",
@@ -240,6 +250,7 @@ export const projectsData: ProjectItem[] = [
   {
     slug: "exterior-painting-in-perrysburg-oh",
     title: "Exterior Painting in Perrysburg, OH",
+    seoTitle: "Exterior Painting Perrysburg, OH",
     city: "Perrysburg, OH",
     category: "wood",
     categoryLabel: "Wood & Painting",
@@ -262,6 +273,7 @@ export const projectsData: ProjectItem[] = [
   {
     slug: "wood-cleaning-in-lambertville-mi",
     title: "Wood Cleaning in Lambertville, MI",
+    seoTitle: "Wood Cleaning Lambertville, MI",
     city: "Lambertville, MI",
     category: "wood",
     categoryLabel: "Wood & Painting",
@@ -284,6 +296,7 @@ export const projectsData: ProjectItem[] = [
   {
     slug: "deck-staining-in-maumee-ohio",
     title: "Deck Staining in Maumee, OH",
+    seoTitle: "Deck Staining in Maumee, OH",
     city: "Maumee, OH",
     category: "wood",
     categoryLabel: "Wood & Painting",
@@ -306,6 +319,7 @@ export const projectsData: ProjectItem[] = [
   {
     slug: "cleaning-black-streaks-on-chimney-in-bowling-green-ohio",
     title: "Cleaning Black Streaks on Chimney in Bowling Green, OH",
+    seoTitle: "Chimney Soft Wash Bowling Green",
     city: "Bowling Green, OH",
     category: "residential",
     categoryLabel: "Residential Washing",
@@ -330,6 +344,7 @@ export const projectsData: ProjectItem[] = [
   {
     slug: "restoration-mold-removal-",
     title: "Exterior Restoration & Mold Removal",
+    seoTitle: "Exterior Mold Removal & Wash",
     city: "Perrysburg & Toledo, OH",
     category: "residential",
     categoryLabel: "Residential Washing",
@@ -352,6 +367,7 @@ export const projectsData: ProjectItem[] = [
   {
     slug: "equipment-washing-in-toledo-ohio",
     title: "Heavy Equipment Washing in Toledo, OH",
+    seoTitle: "Equipment Washing in Toledo, OH",
     city: "Toledo, OH",
     category: "commercial",
     categoryLabel: "Commercial & Fleet",
@@ -374,6 +390,7 @@ export const projectsData: ProjectItem[] = [
   {
     slug: "car-wash-cleaning-in-toledo-ohio",
     title: "Commercial Car Wash Bay Cleaning in Toledo, OH",
+    seoTitle: "Car Wash Bay Cleaning in Toledo",
     city: "Toledo, OH",
     category: "commercial",
     categoryLabel: "Commercial & Fleet",
@@ -396,6 +413,7 @@ export const projectsData: ProjectItem[] = [
   {
     slug: "driveway-washing-in-perrysburg-ohio",
     title: "Driveway Washing in Perrysburg, OH",
+    seoTitle: "Driveway Wash in Perrysburg, OH",
     city: "Perrysburg, OH",
     category: "residential",
     categoryLabel: "Residential Washing",
@@ -418,6 +436,7 @@ export const projectsData: ProjectItem[] = [
   {
     slug: "house-washing-in-perrysburg-ohio",
     title: "House Washing in Perrysburg, OH",
+    seoTitle: "House Soft Wash Perrysburg, OH",
     city: "Perrysburg, OH",
     category: "residential",
     categoryLabel: "Residential Washing",
@@ -440,6 +459,7 @@ export const projectsData: ProjectItem[] = [
   {
     slug: "drywall-repair-in-maumee-ohio",
     title: "Drywall Repair & Interior Prep in Maumee, OH",
+    seoTitle: "Drywall Repair in Maumee, OH",
     city: "Maumee, OH",
     category: "wood",
     categoryLabel: "Wood & Painting",
@@ -462,6 +482,7 @@ export const projectsData: ProjectItem[] = [
   {
     slug: "house-washing-in-sylvania-ohio",
     title: "House Washing in Sylvania, OH",
+    seoTitle: "House Washing in Sylvania, OH",
     city: "Sylvania, OH",
     category: "residential",
     categoryLabel: "Residential Washing",
@@ -484,6 +505,7 @@ export const projectsData: ProjectItem[] = [
   {
     slug: "gutter-cleaning-in-perrysburg-ohio",
     title: "Gutter Cleaning & Brightening in Perrysburg, OH",
+    seoTitle: "Gutter Cleaning Perrysburg, OH",
     city: "Perrysburg, OH",
     category: "residential",
     categoryLabel: "Residential Washing",
@@ -506,6 +528,7 @@ export const projectsData: ProjectItem[] = [
   {
     slug: "commercial-building-wash-in-toledo-ohio",
     title: "Commercial Building & Steel Plant Wash in Toledo, OH",
+    seoTitle: "Toledo Commercial Building Wash",
     city: "Toledo, OH",
     category: "commercial",
     categoryLabel: "Commercial & Fleet",
@@ -529,6 +552,7 @@ export const projectsData: ProjectItem[] = [
   {
     slug: "wood-staining-in-perrysburg-ohio",
     title: "Wood Staining in Perrysburg, OH",
+    seoTitle: "Wood Staining in Perrysburg, OH",
     city: "Perrysburg, OH",
     category: "wood",
     categoryLabel: "Wood & Painting",
@@ -551,6 +575,7 @@ export const projectsData: ProjectItem[] = [
   {
     slug: "handyman-services-in-perrysburg-ohio",
     title: "Handyman Services in Perrysburg, OH",
+    seoTitle: "Handyman Work in Perrysburg, OH",
     city: "Perrysburg, OH",
     category: "wood",
     categoryLabel: "Wood & Painting",
@@ -573,6 +598,7 @@ export const projectsData: ProjectItem[] = [
   {
     slug: "truck-washing-in-perrysburg-ohio",
     title: "Commercial Truck Washing in Perrysburg, OH",
+    seoTitle: "Truck Washing in Perrysburg, OH",
     city: "Perrysburg, OH",
     category: "commercial",
     categoryLabel: "Commercial & Fleet",
@@ -595,6 +621,7 @@ export const projectsData: ProjectItem[] = [
   {
     slug: "commercial-building-wash-in-sylvania-ohio",
     title: "Commercial Building Wash in Sylvania, OH",
+    seoTitle: "Sylvania Building Soft Wash",
     city: "Sylvania, OH",
     category: "commercial",
     categoryLabel: "Commercial & Fleet",
@@ -617,6 +644,7 @@ export const projectsData: ProjectItem[] = [
   {
     slug: "wood-staining-a-pergola-in-sylvania-ohio",
     title: "Wood Staining a Pergola in Sylvania, OH",
+    seoTitle: "Pergola Staining in Sylvania, OH",
     city: "Sylvania, OH",
     category: "wood",
     categoryLabel: "Wood & Painting",
@@ -639,6 +667,7 @@ export const projectsData: ProjectItem[] = [
   {
     slug: "roof-cleaning-in-perrysburg-ohio-1",
     title: "Shingle Roof Soft Wash in Perrysburg, OH (Project 2)",
+    seoTitle: "Perrysburg Shingle Roof Wash #2",
     city: "Perrysburg, OH",
     category: "residential",
     categoryLabel: "Residential Washing",
@@ -661,6 +690,7 @@ export const projectsData: ProjectItem[] = [
   {
     slug: "house-wash-and-window-cleaning-in-perrysburg-ohio",
     title: "House Wash & Window Cleaning in Perrysburg, OH",
+    seoTitle: "Perrysburg House & Window Wash",
     city: "Perrysburg, OH",
     category: "residential",
     categoryLabel: "Residential Washing",
@@ -683,6 +713,7 @@ export const projectsData: ProjectItem[] = [
   {
     slug: "property-management-concrete-cleaning-and-window-cleaning-in-perrysburg-ohio",
     title: "Property Management Concrete & Window Cleaning in Perrysburg, OH",
+    seoTitle: "Perrysburg HOA Concrete & Glass",
     city: "Perrysburg, OH",
     category: "commercial",
     categoryLabel: "Commercial & Fleet",
@@ -705,6 +736,7 @@ export const projectsData: ProjectItem[] = [
   {
     slug: "soft-washing-apartment-buildings-in-perrysburg-ohio",
     title: "Soft Washing Apartment Buildings in Perrysburg, OH",
+    seoTitle: "Perrysburg Apartment Soft Wash",
     city: "Perrysburg, OH",
     category: "commercial",
     categoryLabel: "Commercial & Fleet",
@@ -727,6 +759,7 @@ export const projectsData: ProjectItem[] = [
   {
     slug: "truck-washing-in-toledo-ohio-1",
     title: "Commercial Tanker & Fleet Washing in Toledo, OH",
+    seoTitle: "Toledo Tanker & Fleet Washing",
     city: "Toledo, OH",
     category: "commercial",
     categoryLabel: "Commercial & Fleet",
@@ -750,6 +783,7 @@ export const projectsData: ProjectItem[] = [
   {
     slug: "post-construction-clean-up-commercial-building-wash-",
     title: "Post-Construction Commercial Building Wash",
+    seoTitle: "Post-Construction Building Wash",
     city: "Toledo & Perrysburg, OH",
     category: "commercial",
     categoryLabel: "Commercial & Fleet",
@@ -772,6 +806,7 @@ export const projectsData: ProjectItem[] = [
   {
     slug: "roof-cleaning-in-perrysburg-ohio-2",
     title: "Roof Cleaning in Perrysburg, OH (Project 3)",
+    seoTitle: "Perrysburg Moss & Roof Wash #3",
     city: "Perrysburg, OH",
     category: "residential",
     categoryLabel: "Residential Washing",
@@ -794,6 +829,7 @@ export const projectsData: ProjectItem[] = [
   {
     slug: "roof-cleaning-in-sylvania-ohio",
     title: "Roof Cleaning in Sylvania, OH",
+    seoTitle: "Roof Cleaning in Sylvania, OH",
     city: "Sylvania, OH",
     category: "residential",
     categoryLabel: "Residential Washing",
@@ -816,6 +852,7 @@ export const projectsData: ProjectItem[] = [
   {
     slug: "graffiti-removal-in-sylvania-ohio-",
     title: "Graffiti Removal in Sylvania, OH",
+    seoTitle: "Graffiti Removal Sylvania, OH",
     city: "Sylvania, OH",
     category: "commercial",
     categoryLabel: "Commercial & Fleet",
@@ -838,6 +875,7 @@ export const projectsData: ProjectItem[] = [
   {
     slug: "truck-washing-in-toledo-ohio-2",
     title: "Commercial Semi & Trailer Washing in Toledo, OH",
+    seoTitle: "Toledo Semi & Trailer Washing",
     city: "Toledo, OH",
     category: "commercial",
     categoryLabel: "Commercial & Fleet",
@@ -860,6 +898,7 @@ export const projectsData: ProjectItem[] = [
   {
     slug: "truck-washing-in-toledo-ohio-3",
     title: "Commercial Fleet Maintenance Wash in Toledo, OH",
+    seoTitle: "Toledo Fleet Maintenance Wash",
     city: "Toledo, OH",
     category: "commercial",
     categoryLabel: "Commercial & Fleet",
@@ -882,6 +921,7 @@ export const projectsData: ProjectItem[] = [
   {
     slug: "roof-cleaning-in-toledo-ohio-1",
     title: "Roof Cleaning in Toledo, OH (Project 2)",
+    seoTitle: "Toledo Algae Roof Soft Wash #2",
     city: "Toledo, OH",
     category: "residential",
     categoryLabel: "Residential Washing",
