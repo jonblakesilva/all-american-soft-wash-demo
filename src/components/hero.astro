@@ -4,20 +4,21 @@ import { business } from "@/config/business";
 ---
 
 <section class="relative isolate overflow-hidden bg-primary-900 text-white min-h-[72dvh] lg:min-h-[78dvh] flex items-center">
-  <!-- Fast WebP Poster Layer (renders immediately for fast LCP on mobile & desktop) -->
-  <img
-    src="/images/all-american-hero-estate-mobile.webp"
-    srcset="/images/all-american-hero-estate-mobile.webp 680w, /images/all-american-hero-estate.webp 1600w"
-    sizes="100vw"
-    alt={business.heroImageAlt}
-    width="680"
-    height="425"
-    fetchpriority="high"
-    decoding="async"
-    class="absolute inset-0 -z-20 h-full w-full object-cover object-center"
-  />
+  <!-- Fast WebP Poster Layer (<picture> guarantees 31 KB mobile file even on high-DPR phones) -->
+  <picture class="absolute inset-0 -z-20 h-full w-full">
+    <source media="(max-width: 767px)" srcset="/images/all-american-hero-estate-mobile.webp" type="image/webp" />
+    <img
+      src="/images/all-american-hero-estate.webp"
+      alt={business.heroImageAlt}
+      width="1280"
+      height="800"
+      fetchpriority="high"
+      decoding="async"
+      class="h-full w-full object-cover object-center"
+    />
+  </picture>
 
-  <!-- Full-bleed Looping Hero Video on ALL screen sizes (hydrated after load & fades in smoothly) -->
+  <!-- Full-bleed Looping Hero Video (331 KB on mobile, 1.28 MB on desktop; hydrated after load) -->
   <video
     id="hero-bg-video"
     autoplay
@@ -25,7 +26,8 @@ import { business } from "@/config/business";
     loop
     playsinline
     preload="none"
-    data-src="/videos/all-american-hero-bg.mp4"
+    data-src-mobile="/videos/all-american-hero-bg-mobile.mp4"
+    data-src-desktop="/videos/all-american-hero-bg.mp4"
     class="motion-reduce:hidden absolute inset-0 -z-20 h-full w-full object-cover object-center opacity-0 transition-opacity duration-700"
     aria-hidden="true"
   ></video>
@@ -126,11 +128,14 @@ import { business } from "@/config/business";
   (function () {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     var v = document.getElementById("hero-bg-video");
-    if (!v || !v.dataset.src || v.src) return;
+    if (!v || v.src) return;
+    var isDesktop = window.matchMedia("(min-width: 768px)").matches;
+    var chosen = isDesktop ? v.dataset.srcDesktop : v.dataset.srcMobile;
+    if (!chosen) return;
     var loadVideo = function () {
       v.muted = true;
       v.playsInline = true;
-      v.src = v.dataset.src;
+      v.src = chosen;
       v.addEventListener(
         "playing",
         function () {
@@ -143,10 +148,10 @@ import { business } from "@/config/business";
       v.play().catch(function () {});
     };
     if (document.readyState === "complete") {
-      setTimeout(loadVideo, 150);
+      setTimeout(loadVideo, 200);
     } else {
       window.addEventListener("load", function () {
-        setTimeout(loadVideo, 150);
+        setTimeout(loadVideo, 200);
       });
     }
   })();

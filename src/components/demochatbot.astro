@@ -150,7 +150,6 @@ const quickPrompts = [
       root!.classList.toggle("translate-y-3", !show);
     }
     window.addEventListener("scroll", updateChatVisibility, { passive: true });
-    updateChatVisibility();
 
     function setOpen(open: boolean) {
       panel!.classList.toggle("hidden", !open);
